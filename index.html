@@ -326,7 +326,7 @@ button:active{transform:scale(.985)}
 /* Subtle two-way archive switch */
 .archive-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:14px 0 10px;background:#eef3fa;border:1px solid #e2eaf4;border-radius:13px}
 .archive-tab{border:0;background:transparent;color:#65758e;border-radius:10px;min-height:40px;padding:9px 8px;font-size:13px;font-weight:850}
-.archive-tab.active{background:#fff;color:#0756c8;box-shadow:0 2px 8px rgba(12,70,150,.10)}
+.archive-tab.active{background:var(--blue);color:#fff;box-shadow:0 3px 12px rgba(18,100,216,.20)}
 #history .history-item{padding:14px 0}
 #history .history-players{line-height:1.6;overflow-wrap:anywhere}
   /* Guest count is the final leaderboard column. */
@@ -357,7 +357,87 @@ button:active{transform:scale(.985)}
   .credit-summary{background:#eaf2ff;color:#084dae;border-radius:13px;padding:13px;margin:0 0 13px;font-size:13px;font-weight:850}
   .credit-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px}
   @media(max-width:420px){.credit-head,.credit-row{grid-template-columns:minmax(55px,1.2fr) repeat(4,minmax(38px,1fr));gap:2px}.credit-row{font-size:11px;padding:12px 4px}.credit-head{font-size:9px}.credit-row .balance{font-size:15px}}
-  </style>
+  
+/* Credit overview: visual KPI card */
+.credit-summary{position:relative;overflow:hidden;background:linear-gradient(125deg,#073f96,#1264d8 65%,#2586f4);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:19px;margin:0 0 18px;box-shadow:0 12px 28px rgba(8,77,174,.20)}
+.credit-summary:after{content:"";position:absolute;right:-55px;top:-65px;width:170px;height:170px;border:25px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+.credit-summary-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;position:relative;z-index:1}
+.credit-summary-title{font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#dceaff}
+.credit-summary-year{font-size:12px;font-weight:900;padding:5px 10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.credit-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.credit-kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px 12px;min-width:0}
+.credit-kpi.highlight{background:#fff;color:#084dae;border-color:#fff}
+.credit-kpi-number{display:block;font-size:clamp(27px,6.5vw,40px);font-weight:950;letter-spacing:-1.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.credit-kpi-label{display:block;margin-top:6px;font-size:11px;line-height:1.35;font-weight:750;opacity:.9}
+.credit-progress{height:7px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:16px;overflow:hidden;position:relative;z-index:1}
+.credit-progress-fill{height:100%;width:0;background:var(--brand-green);border-radius:99px;transition:width .35s ease}
+.credit-summary-foot{margin-top:7px;font-size:11px;color:#e1edff;position:relative;z-index:1}
+@media(max-width:380px){.credit-summary{padding:14px}.credit-kpi{padding:11px 9px}.credit-kpi-label{font-size:10px}}
+
+/* Personal credits: responsive, scannable mini dashboard cards */
+#rankingCredits .credit-head{display:none}
+#rankingCredits #creditRows{display:grid;grid-template-columns:1fr;gap:11px}
+#rankingCredits .credit-row{display:block;margin:0;padding:15px 16px 13px;border:1px solid #dfebf8;border-radius:17px;background:linear-gradient(150deg,#fff,#f7faff);box-shadow:0 4px 13px rgba(8,77,174,.055);text-align:left;font-size:inherit;transition:box-shadow .2s,transform .2s}
+#rankingCredits .credit-row:hover{box-shadow:0 8px 22px rgba(8,77,174,.12);transform:translateY(-1px)}
+.credit-person-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.credit-person{display:flex;align-items:center;gap:10px;min-width:0}
+.credit-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#e8f1ff;color:#0b57ba;font-size:15px;font-weight:950}
+.credit-person-name{display:block;color:#172c49;font-size:16px;font-weight:900;overflow-wrap:anywhere}
+.credit-person-caption{display:block;color:#78879a;font-size:10px;font-weight:750;margin-top:1px}
+.credit-balance{text-align:right;flex:0 0 auto}
+.credit-balance-number{display:block;color:#08794a;font-size:25px;font-weight:950;letter-spacing:-.8px;line-height:1.1;font-variant-numeric:tabular-nums}
+.credit-balance-number.negative{color:#ce3e48}
+.credit-balance-label{display:block;color:#728197;font-size:10px;font-weight:800;margin-top:3px}
+.credit-person-progress{height:5px;border-radius:10px;background:#e5edf7;margin:13px 0 11px;overflow:hidden}
+.credit-person-progress-fill{height:100%;background:linear-gradient(90deg,#1264d8,#69b4ff);border-radius:10px}
+.credit-person-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.credit-person-metric{display:flex;justify-content:space-between;align-items:center;gap:5px;min-width:0;padding:9px 10px;background:#f0f5fc;border-radius:9px}
+.credit-person-metric-label{font-size:11px;color:#60738d;font-weight:750;white-space:nowrap}
+.credit-person-metric-value{font-size:13px;color:#153d78;font-weight:950;font-variant-numeric:tabular-nums}
+.credit-person-metric.future{background:#eaf3ff}
+.credit-person-metric.future .credit-person-metric-value{color:#1264d8}
+@media(min-width:760px){#rankingCredits #creditRows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#rankingCredits .credit-row{padding:12px 11px}.credit-person-metric{padding:8px 6px;gap:3px}.credit-person-metric-label{font-size:10px}.credit-person-metric-value{font-size:12px}}
+
+/* Compact player credit cards: start budget only shown once */
+#rankingCredits #creditRows{gap:7px}
+#rankingCredits .credit-row{padding:10px 12px 9px;border-radius:13px}
+.credit-person-top{gap:8px}
+.credit-person{gap:8px}
+.credit-avatar{width:30px;height:30px;flex-basis:30px;border-radius:9px;font-size:13px}
+.credit-person-name{font-size:14px;line-height:1.15}
+.credit-balance-number{font-size:21px;line-height:1}
+.credit-balance-label{font-size:9px;margin-top:2px}
+.credit-person-progress{height:4px;margin:9px 0 8px}
+.credit-person-metrics{gap:5px}
+.credit-person-metric{padding:6px 8px;border-radius:8px}
+.credit-person-metric-label{font-size:10px}
+.credit-person-metric-value{font-size:12px}
+@media(max-width:380px){#rankingCredits .credit-row{padding:9px 9px 8px}.credit-person-metric{padding:6px 5px}}
+
+/* Single-line player credit summary, progress directly underneath */
+#rankingCredits #creditRows{gap:6px}
+#rankingCredits .credit-row{padding:9px 12px 8px;border-radius:12px}
+#rankingCredits .credit-person-top{display:grid;grid-template-columns:minmax(65px,1fr) minmax(132px,1.7fr) 53px;align-items:center;gap:8px}
+#rankingCredits .credit-person-name{font-size:14px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rankingCredits .credit-person-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+#rankingCredits .credit-person-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;background:#f0f5fc;border-radius:7px;min-width:0}
+#rankingCredits .credit-person-metric-label{font-size:9px;line-height:1.1;color:#65758e}
+#rankingCredits .credit-person-metric-value{font-size:12px;line-height:1.1;color:#164a95}
+#rankingCredits .credit-balance{text-align:right}
+#rankingCredits .credit-balance-number{font-size:20px}
+#rankingCredits .credit-balance-label{font-size:9px}
+#rankingCredits .credit-person-progress{height:4px;margin:7px 0 0}
+@media(max-width:380px){#rankingCredits .credit-row{padding:8px 8px 7px}#rankingCredits .credit-person-top{grid-template-columns:minmax(52px,1fr) minmax(112px,1.65fr) 48px;gap:5px}#rankingCredits .credit-person-name{font-size:12px}#rankingCredits .credit-person-metric-label{font-size:8px}#rankingCredits .credit-balance-number{font-size:18px}}
+
+/* Remaining-credit visualization: Thursday lime, both bars deplete */
+#rankingCredits .credit-balance-number:not(.negative){color:#5e9a00}
+#rankingCredits .credit-person-progress-fill{background:var(--brand-green)}
+#rankingCredits .credit-person-percent{font-size:9px;color:#78889d;text-align:right;margin-top:3px;font-weight:750;line-height:1}
+#rankingCredits .credit-person-progress{background:#e6edf5;margin-top:6px}
+#rankingCredits .credit-summary-foot{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#rankingCredits .credit-group-percent{white-space:nowrap;color:var(--brand-green);font-size:11px;font-weight:900}
+</style>
 </head>
 <body>
 <div id="loginScreen" class="login-screen">
@@ -542,10 +622,27 @@ async function saveMatch(){if(!requireEdit())return;const vals=[$('#t11').value,
           totals[name][date<today?'past':'future']++;
         });
       });
-      const rows=Object.entries(totals).sort((a,b)=>(30-b[1].past-b[1].future)-(30-a[1].past-a[1].future)||a[0].localeCompare(b[0]));
-      list.innerHTML=rows.map(([name,v])=>{const remaining=30-v.past-v.future;return `<div class="credit-row"><strong>${escapeHtml(name)}</strong><span>30</span><span>${v.past}</span><span>${v.future}</span><span class="balance ${remaining<0?'negative':''}">${remaining>0?'+':''}${remaining}</span></div>`}).join('');
+      const rows=Object.entries(totals).sort((a,b)=>a[0].localeCompare(b[0],'nl',{sensitivity:'base'}));
+      list.innerHTML=rows.map(([name,v])=>{
+          const remaining=30-v.past-v.future;
+          const consumed=v.past+v.future;
+          const percentage=Math.max(0,Math.min(100,remaining/30*100));
+          const remainingPercent=Math.round(remaining/30*100);
+          return `<article class="credit-row" aria-label="${escapeHtml(name)}: ${remaining} credits over, ${v.past} gespeeld, ${v.future} gepland">
+            <div class="credit-person-top">
+              <strong class="credit-person-name">${escapeHtml(name)}</strong>
+              <div class="credit-person-metrics">
+                <span class="credit-person-metric"><span class="credit-person-metric-label">Gespeeld</span><b class="credit-person-metric-value">${v.past}</b></span>
+                <span class="credit-person-metric future"><span class="credit-person-metric-label">Gepland</span><b class="credit-person-metric-value">${v.future}</b></span>
+              </div>
+              <div class="credit-balance"><strong class="credit-balance-number ${remaining<0?'negative':''}">${remaining>0?'+':''}${remaining}</strong><span class="credit-balance-label">Over</span></div>
+            </div>
+            <div class="credit-person-progress" role="progressbar" aria-label="Resterende credits van ${escapeHtml(name)}" aria-valuemin="0" aria-valuemax="30" aria-valuenow="${Math.max(0,Math.min(30,remaining))}"><div class="credit-person-progress-fill" style="width:${percentage}%"></div></div><div class="credit-person-percent">${remainingPercent}% over</div>
+          </article>`;
+        }).join('');
       const used=rows.reduce((sum,[,v])=>sum+v.past+v.future,0);
-      summary.textContent=`2027 · ${used} speelplekken verbruikt of gereserveerd · ${210-used} credits gezamenlijk over`;
+      const remainingTotal=210-used;
+        summary.innerHTML=`<div class="credit-summary-top"><span class="credit-summary-title">🎾 Groepscredits</span><span class="credit-summary-year">2027</span></div><div class="credit-summary-grid"><div class="credit-kpi"><span class="credit-kpi-number">${used}</span><span class="credit-kpi-label">Verbruikt & gereserveerd</span></div><div class="credit-kpi highlight"><span class="credit-kpi-number">${remainingTotal}</span><span class="credit-kpi-label">Credits beschikbaar</span></div></div><div class="credit-progress" role="progressbar" aria-label="Aandeel beschikbare groepscredits" aria-valuemin="0" aria-valuemax="210" aria-valuenow="${Math.max(0,Math.min(210,remainingTotal))}"><div class="credit-progress-fill" style="width:${Math.max(0,Math.min(100,remainingTotal/210*100))}%"></div></div><div class="credit-summary-foot"><span>Totaal startbudget: 210 credits · 7 spelers</span><span class="credit-group-percent">${Math.round(remainingTotal/210*100)}% over</span></div>`;
     }catch(e){console.error('Credits:',e);summary.textContent='Credits konden niet worden geladen.';list.innerHTML='';}
   }
 let lbPeriod='all',lbData=[],lbStats={},lbMatches=[];
