@@ -163,6 +163,15 @@ button:active{transform:scale(.985)}
 .next-session .segmented{transform:translateY(12px)!important;margin-bottom:12px!important}
 @media(max-width:420px){.next-session .session-tabs{transform:translateY(10px)!important}.next-session .segmented{transform:translateY(10px)!important;margin-bottom:10px!important}.session-kicker{padding-left:6px!important;padding-right:6px!important}}
 @media(min-width:700px){.next-session .session-tabs{transform:translateY(15px)!important}.next-session .segmented{transform:translateY(15px)!important;margin-bottom:15px!important}}
+
+/* Compact header and selected session date */
+.hero{min-height:120px!important;padding:34px 16px 16px!important}
+.logo{font-size:clamp(27px,7.5vw,49px)!important;line-height:1.05!important}
+.sublogo{display:inline-block;align-self:center;width:max-content;white-space:nowrap;font-size:clamp(9px,2.4vw,12px)!important;letter-spacing:1.2px!important;margin-top:6px!important;transform-origin:center}
+.session-kicker{padding:4px!important;text-align:center!important}
+.session-day{display:block;color:var(--brand-green);font-size:clamp(43px,9vw,64px);font-weight:950;line-height:1;letter-spacing:-2px}
+@media(max-width:420px){.hero{min-height:108px!important;padding:30px 12px 13px!important}.logo{font-size:clamp(26px,7.2vw,32px)!important}.session-day{font-size:46px}}
+@media(min-width:900px){.hero{min-height:145px!important;padding:42px 30px 20px!important}.logo{font-size:55px!important}.session-day{font-size:66px}}
 </style>
 </head>
 <body>
@@ -177,7 +186,7 @@ button:active{transform:scale(.985)}
   <main>
     <section id="week" class="view active">
       <div class="card next-session">
-        <div class="session-summary"><div class="session-kicker"><span>VOLGENDE<br>SESSIE</span></div><div class="session-info"><div id="dateTitle" class="date-title"></div><div class="time"><span class="mini-clock" aria-hidden="true"></span><span>20:00 – 21:30 uur</span></div></div></div>
+        <div class="session-summary"><div class="session-kicker" aria-label="Dag van geselecteerde sessie"><span id="sessionDay" class="session-day"></span></div><div class="session-info"><div id="dateTitle" class="date-title"></div><div class="time"><span class="mini-clock" aria-hidden="true"></span><span>20:00 – 21:30 uur</span></div></div></div>
         <div id="sessionTabs" class="session-tabs"></div>
         <div class="segmented"><button id="trainingBtn" class="active">🎾 Training</button><button id="matchBtn">🏆 Match</button></div>
       </div>
@@ -240,7 +249,7 @@ async function openAdminSession(id){if(!isAdmin)return;let s=sessions.find(x=>x.
 
 async function ensureSessions(){const dates=nextThursdays().map(iso);if(!configured){sessions=dates.map((d,i)=>({id:i+1,session_date:d,session_type:'training'}));return}
  const {data:existing,error}=await db.from('sessions').select('*').in('session_date',dates);if(error)throw error;const found=new Set(existing.map(x=>x.session_date));const missing=dates.filter(x=>!found.has(x)).map(session_date=>({session_date,session_type:'training'}));if(missing.length){const {error:e}=await db.from('sessions').insert(missing);if(e)throw e}const {data,error:e}=await db.from('sessions').select('*').in('session_date',dates).order('session_date');if(e)throw e;sessions=data}
-async function loadSession(id){activeSession=sessions.find(x=>x.id==id);if(!activeSession)return;$('#dateTitle').textContent=longDate(activeSession.session_date);renderTabs();
+async function loadSession(id){activeSession=sessions.find(x=>x.id==id);if(!activeSession)return;$('#dateTitle').textContent=new Date(activeSession.session_date+'T12:00:00').toLocaleDateString('nl-NL',{month:'long',year:'numeric'});$('#sessionDay').textContent=Number(activeSession.session_date.slice(8,10));renderTabs();
  if(configured){const {data,error}=await db.from('participants').select('*').eq('session_id',activeSession.id).order('created_at');if(error)throw error;participants=data;const {data:m}=await db.from('matches').select('*').eq('session_id',activeSession.id).maybeSingle();matchData=m;if(m){const {data:s}=await db.from('sets').select('*').eq('match_id',m.id).order('set_number');setData=s||[]}else setData=[]}else{participants=JSON.parse(localStorage.getItem('p_'+id)||'[]');matchData=JSON.parse(localStorage.getItem('m_'+id)||'null');setData=JSON.parse(localStorage.getItem('s_'+id)||'[]')}
  renderSession()}
 function badgeClass(n){if(n===0)return 'zero';if(n<=3)return 'low';if(n===4)return 'ready';return 'over'}
@@ -261,6 +270,9 @@ function subscribe(){if(!configured)return;db.channel('padel-live').on('postgres
 $$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='leaderboard')loadLeaderboard();if(b.dataset.view==='history')loadHistory()});$('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#addGuest').onclick=addGuest;$('#guestName').onkeydown=e=>{if(e.key==='Enter')addGuest()};$('#saveMatch').onclick=saveMatch;$('#loginBtn').onclick=signIn;$('#loginPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};$('#logoutBtn').onclick=signOut;
 let appStarted=false;async function startApp(){try{if(!configured)throw new Error('Supabase niet ingesteld');await ensureSessions();await refreshSessionCounts();await loadSession(sessions[0].id);await loadLeaderboard();if(!appStarted){subscribe();appStarted=true}$('#status').textContent=isAdmin?'Live verbonden · Adminmodus':'Live verbonden · Groepsaccount';}catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis. Typisch donderdag.')}}
 (async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}const {data:{session}}=await db.auth.getSession();await setAuth(session);db.auth.onAuthStateChange(async(_event,session)=>{await setAuth(session)})})();
+
+function alignSubtitle(){const logo=document.querySelector('.logo'),sub=document.querySelector('.sublogo');if(!logo||!sub)return;sub.style.transform='none';const titleWidth=logo.getBoundingClientRect().width;const textWidth=sub.getBoundingClientRect().width;if(textWidth>0)sub.style.transform=`scaleX(${titleWidth/textWidth})`;}
+window.addEventListener('resize',alignSubtitle);window.addEventListener('load',alignSubtitle);
 </script>
 </body>
 </html>
