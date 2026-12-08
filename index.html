@@ -293,6 +293,35 @@ button:active{transform:scale(.985)}
 #week .date-carousel{display:block!important;grid-column:1/-1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-bottom:10px}
 #week .date-carousel .date-selector{width:100%;margin:0!important}
 #week.match-theme .next-session .mode-switch button.active{color:#a72032!important}
+
+/* Seamless native horizontal date strip: exactly four cards in viewport */
+#week .date-carousel{display:block!important;width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-snap-type:x proximity;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;user-select:auto;-webkit-user-select:auto;margin-bottom:10px!important;border-radius:15px;background:#e8f0fb;border:1px solid #d7e5f6;padding:5px}
+#week .date-carousel::-webkit-scrollbar{display:none}
+#week .date-carousel .date-selector{display:flex!important;grid-template-columns:none!important;width:max-content!important;min-width:100%!important;gap:5px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+#week .date-carousel .session-tab{flex:0 0 calc((100cqw - 15px)/4);scroll-snap-align:start;box-sizing:border-box}
+#week .date-carousel{container-type:inline-size}
+/* Integrated header and navigation: one continuous blue unit */
+.hero{overflow:visible!important;padding-bottom:0!important;border-radius:0 0 20px 20px!important}
+.hero .nav{position:relative!important;top:auto!important;z-index:3;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important;max-width:900px!important;margin:14px auto 0!important;padding:6px!important;background:rgba(4,43,109,.26)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:15px 15px 0 0!important;box-shadow:none!important}
+.hero .nav button{min-height:48px!important;border:1px solid transparent!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:none!important;border-radius:11px!important}
+.hero .nav button.active{background:#fff!important;color:#0756c8!important;border-color:#fff!important;box-shadow:0 4px 12px rgba(0,35,90,.13)!important}
+.hero .nav button .nav-svg{color:inherit!important;width:27px!important;height:27px!important;flex-basis:27px!important}
+.hero .nav button span:last-child{color:inherit!important}
+@media(max-width:420px){.hero .nav{margin-top:12px!important;gap:4px!important;padding:5px!important}.hero .nav button{min-height:44px!important;gap:4px!important;padding:6px 2px!important}.hero .nav button .nav-svg{width:23px!important;height:23px!important;flex-basis:23px!important}}
+@media(min-width:700px){.hero .nav{margin-top:18px!important}}
+/* Match red stays exclusively within Week */
+#week.match-theme .date-carousel{background:#fff0f1!important;border-color:#f0cdd2!important}
+#week.match-theme .date-carousel .session-tab{color:#a72032!important}
+#week.match-theme .date-carousel .session-tab.active{background:#d83c47!important;color:#fff!important}
+
+/* Sticky navigation visually continuous with the header */
+#mainApp>.nav{position:sticky!important;top:0!important;z-index:80!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:6px 10px!important;background:linear-gradient(100deg,#08499f,#1264d8 65%,#2176e7)!important;border:0!important;border-radius:0 0 15px 15px!important;box-shadow:0 5px 16px rgba(5,50,125,.18)!important}
+#mainApp>.nav button{min-height:48px!important;border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:none!important;border-radius:11px!important}
+#mainApp>.nav button.active{background:#fff!important;color:#0756c8!important;border-color:#fff!important;box-shadow:0 4px 12px rgba(0,35,90,.13)!important}
+#mainApp>.nav button .nav-svg{color:inherit!important;width:27px!important;height:27px!important;flex-basis:27px!important}
+#mainApp>.nav button span:last-child{color:inherit!important}
+.hero{border-radius:0!important;padding-bottom:10px!important}
+@media(max-width:420px){#mainApp>.nav{gap:4px!important;padding:5px 8px!important}#mainApp>.nav button{min-height:44px!important;gap:4px!important;padding:6px 2px!important}#mainApp>.nav button .nav-svg{width:23px!important;height:23px!important;flex-basis:23px!important}}
 </style>
 </head>
 <body>
@@ -300,10 +329,10 @@ button:active{transform:scale(.985)}
   <div class="login-card"><img src="app-icon.png" class="login-icon" alt="Padel Thursday"><h1>Padel Thursday</h1><p>Alleen voor mensen met een racket en het groepswachtwoord.</p><input id="loginUsername" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Gebruikersnaam"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Wachtwoord"><button id="loginBtn" class="primary">Inloggen</button><div id="loginError" class="login-error"></div></div>
 </div>
 <div id="mainApp" class="app hidden">
-  <header class="hero"><div class="logo">PADEL <span>THURSDAY</span></div><div class="sublogo">Serieuze sport. Twijfelachtige techniek.</div></header>
+  <header class="hero"><div class="logo">PADEL <span>THURSDAY</span></div><div class="sublogo">Serieuze sport. Twijfelachtige techniek.</div></header><nav class="nav" aria-label="Hoofdnavigatie"><button class="active" data-view="week" aria-label="Week"><svg class="nav-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="9" width="32" height="31" rx="5" stroke="currentColor" stroke-width="2.8"/><path d="M6 19h32M15 5v9M29 5v9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M14 25h4m5 0h4m-13 6h4m5 0h4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="36" cy="35" r="10" fill="#1673EB" stroke="#EAF3FF" stroke-width="2"/><path d="m31.8 35 3 3 5.7-6.1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Week</span></button><button data-view="leaderboard" aria-label="Ranking"><svg class="nav-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 7h20v13c0 9-4 14-10 14S14 29 14 20V7Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M14 11H6v5c0 8 5 12 12 12M34 11h8v5c0 8-5 12-12 12M24 34v6m-9 2h18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m24 12 2.1 4.5 5 .6-3.6 3.5.9 5-4.4-2.3-4.4 2.3.9-5-3.6-3.5 5-.6L24 12Z" fill="#1673EB"/></svg><span>Ranking</span></button><button data-view="history" aria-label="Archief"><svg class="nav-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 17a18 18 0 1 1-2 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M8 8v11h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v12l8 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Archief</span></button></nav>
   
   <div id="setupWarning" class="setup hidden"><b>Nog één servicebeurt:</b> vul bovenin de HTML je Supabase URL en publishable key in.</div>
-  <nav class="nav" aria-label="Hoofdnavigatie"><button class="active" data-view="week" aria-label="Week"><svg class="nav-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="9" width="32" height="31" rx="5" stroke="currentColor" stroke-width="2.8"/><path d="M6 19h32M15 5v9M29 5v9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M14 25h4m5 0h4m-13 6h4m5 0h4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="36" cy="35" r="10" fill="#1673EB" stroke="#EAF3FF" stroke-width="2"/><path d="m31.8 35 3 3 5.7-6.1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Week</span></button><button data-view="leaderboard" aria-label="Ranking"><svg class="nav-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 7h20v13c0 9-4 14-10 14S14 29 14 20V7Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M14 11H6v5c0 8 5 12 12 12M34 11h8v5c0 8-5 12-12 12M24 34v6m-9 2h18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m24 12 2.1 4.5 5 .6-3.6 3.5.9 5-4.4-2.3-4.4 2.3.9-5-3.6-3.5 5-.6L24 12Z" fill="#1673EB"/></svg><span>Ranking</span></button><button data-view="history" aria-label="Archief"><svg class="nav-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 17a18 18 0 1 1-2 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M8 8v11h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v12l8 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Archief</span></button></nav>
+  
   <main>
     <section id="week" class="view active">
       <div class="date-carousel" aria-label="Swipe horizontaal om andere datums te bekijken"><div id="sessionTabs" class="session-tabs date-selector"></div></div>
@@ -376,21 +405,27 @@ async function loadSession(id){activeSession=sessions.find(x=>x.id==id);if(!acti
  renderSession()}
 function badgeClass(n){if(n===0)return 'zero';if(n<=3)return 'low';if(n===4)return 'ready';return 'over'}
   async function refreshSessionCounts(){sessionCounts={};sessions.forEach(s=>sessionCounts[s.id]=0);if(configured&&sessions.length){const {data,error}=await db.from('participants').select('session_id').in('session_id',sessions.map(s=>s.id));if(!error)(data||[]).forEach(p=>sessionCounts[p.session_id]=(sessionCounts[p.session_id]||0)+1)}renderTabs()}
-      let datePage=0;
-    function renderTabs(){
-      const selectedIndex=sessions.findIndex(s=>s.id==activeSession?.id);
       
-      const shown=sessions.slice(datePage*4,datePage*4+4);
-      $('#sessionTabs').innerHTML=shown.map(s=>{const n=sessionCounts[s.id]||0;return `<button class="session-tab ${s.id==activeSession?.id?'active':''}" data-id="${s.id}" aria-label="${longDate(s.session_date)}">${shortDate(s.session_date)}<span class="signup-badge ${badgeClass(n)}">${n}</span></button>`}).join('');
-      $$('.session-tab').forEach(b=>b.onclick=()=>loadSession(b.dataset.id));
+    function renderTabs(){
+      const strip=$('#sessionTabs');
+      const needsBuild=strip.children.length!==sessions.length || [...strip.children].some((el,i)=>el.dataset.id!==String(sessions[i]?.id));
+      if(needsBuild){
+        strip.innerHTML=sessions.map(s=>{const n=sessionCounts[s.id]||0;return `<button class="session-tab ${s.id==activeSession?.id?'active':''}" data-id="${s.id}" aria-label="${longDate(s.session_date)}">${shortDate(s.session_date)}<span class="signup-badge ${badgeClass(n)}">${n}</span></button>`}).join('');
+        strip.querySelectorAll('.session-tab').forEach(b=>b.onclick=()=>loadSession(b.dataset.id));
+      }else{
+        strip.querySelectorAll('.session-tab').forEach(b=>{
+          b.classList.toggle('active',b.dataset.id===String(activeSession?.id));
+          const n=sessionCounts[b.dataset.id]||0,badge=b.querySelector('.signup-badge');
+          badge.textContent=n;badge.className='signup-badge '+badgeClass(n);
+        });
+      }
     }
+    // Native horizontal scrolling supports smooth finger swipes, inertia and trackpads.
     const dateCarousel=document.querySelector('.date-carousel');
-    let swipeStartX=0,swipeStartY=0,swipeMoved=false;
-    dateCarousel.addEventListener('touchstart',e=>{swipeStartX=e.touches[0].clientX;swipeStartY=e.touches[0].clientY;swipeMoved=false},{passive:true});
-    dateCarousel.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-swipeStartX,dy=e.changedTouches[0].clientY-swipeStartY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25){swipeMoved=true;datePage=Math.max(0,Math.min(Math.ceil(sessions.length/4)-1,datePage+(dx<0?1:-1)));renderTabs();}},{passive:true});
-    dateCarousel.addEventListener('click',e=>{if(swipeMoved){e.preventDefault();e.stopPropagation();swipeMoved=false;}},true);
-    // Desktop trackpads can swipe horizontally too.
-    dateCarousel.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>20&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();datePage=Math.max(0,Math.min(Math.ceil(sessions.length/4)-1,datePage+(e.deltaX>0?1:-1)));renderTabs();}},{passive:false});
+    dateCarousel.addEventListener('wheel',e=>{
+      if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+      if(e.shiftKey){e.preventDefault();dateCarousel.scrollLeft+=e.deltaY;}
+    },{passive:false});
 function renderSession(){sessionCounts[activeSession.id]=participants.length;const signupEl=document.getElementById("sessionSignupCount");if(signupEl)signupEl.textContent=participants.length+" "+(participants.length===1?"aanmelding":"aanmeldingen");renderTabs();const orderedParticipants=[...participants].sort((a,b)=>{const ta=a.created_at||'',tb=b.created_at||'';return ta.localeCompare(tb)||String(a.id??'').localeCompare(String(b.id??''))});const reserveNames=new Set(orderedParticipants.slice(4).filter(p=>!p.is_guest).map(p=>p.player_name));const selected=new Set(participants.filter(p=>!p.is_guest).map(p=>p.player_name));$('#players').innerHTML=fixedPlayers.map(n=>`<button class="player ${selected.has(n)?(reserveNames.has(n)?'selected reserve':'selected'):''}" data-name="${n}" ${reserveNames.has(n)?'title="Reserve: vijfde of latere aanmelding"':''}>${n}${reserveNames.has(n)?'<small class="reserve-label">Reserve</small>':''}</button>`).join('')+`<button id="guestToggle" class="player guest-player" type="button">+ Gast</button>`;$$('.player[data-name]').forEach(b=>b.onclick=()=>togglePlayer(b.dataset.name));$('#guestToggle').onclick=()=>{const row=$('.guest-row');row.classList.toggle('open');$('#guestToggle').classList.toggle('active',row.classList.contains('open'));if(row.classList.contains('open'))setTimeout(()=>$('#guestName').focus(),50)};
  const guests=participants.filter(p=>p.is_guest);const reserveIds=new Set(orderedParticipants.slice(4).filter(p=>p.is_guest).map(p=>String(p.id)));$('#guestList').innerHTML=guests.map(g=>`<button class="guest-chip ${reserveIds.has(String(g.id))?'reserve':''}" data-id="${g.id}">✕ ${g.player_name}${reserveIds.has(String(g.id))?' · Reserve':''}</button>`).join('');$$('.guest-chip').forEach(b=>b.onclick=()=>removeGuest(b.dataset.id));$('#counter').textContent=`${participants.length} speler${participants.length==1?'':'s'}`;const occ=occupancyMessage(participants.length);$('#occupancy').className='occupancy '+occ.c;$('#occupancy').textContent=occ.t;
  const isMatch=activeSession.session_type==='match';$('#week').classList.toggle('match-theme',isMatch);$('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);$('#matchBox').classList.toggle('show',isMatch);if(isMatch)renderMatch();const editable=canEdit();$$('#players button,#trainingBtn,#matchBtn,#addGuest,#guestName,#guestList button,#saveMatch,#teams select,#sets input,#randomTeams,#balancedTeams').forEach(x=>x.classList.toggle('is-disabled',!editable));let note=$('#lockNote');if(!note){note=document.createElement('div');note.id='lockNote';note.className='locked-note';$('#week').insertBefore(note,$('#week').children[1])}note.classList.toggle('hidden',editable);note.textContent='🔒 Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.'}
