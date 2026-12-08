@@ -193,6 +193,21 @@ button:active{transform:scale(.985)}
 .nav button span:last-child{font-size:13px!important;line-height:1.1!important;letter-spacing:-.15px!important}
 @media(max-width:420px){.nav{gap:5px!important;padding:7px 5px!important}.nav button{gap:4px!important;padding:7px 2px!important;min-height:57px!important}.nav button .nav-svg{width:27px!important;height:27px!important;flex-basis:27px!important}.nav button span:last-child{font-size:clamp(9px,2.8vw,12px)!important}}
 @media(min-width:700px){.nav{max-width:820px!important;margin:10px auto 0!important;border-radius:16px!important}.nav button{min-height:64px!important}.nav button .nav-svg{width:36px!important;height:36px!important;flex-basis:36px!important}.nav button span:last-child{font-size:15px!important}}
+
+/* Inline SVG training / match controls */
+.next-session .mode-switch{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;gap:4px!important;padding:4px!important;border-radius:14px!important;background:rgba(4,55,143,.38)!important}
+.next-session .mode-switch button{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:0!important;min-height:46px!important;padding:8px 10px!important;border-radius:11px!important;font-weight:900!important;line-height:1.1!important}
+.next-session .mode-switch button.active{background:#fff!important;color:#0755bd!important;box-shadow:0 4px 13px rgba(0,31,95,.23)!important}
+.next-session .mode-switch button:not(.active){color:#fff!important}
+.mode-switch .mode-icon{display:block;width:29px;height:29px;flex:0 0 29px;overflow:visible;color:inherit}
+.mode-switch button span{font-size:15px}
+@media(max-width:420px){.next-session .mode-switch button{gap:6px!important;padding:7px 5px!important}.mode-switch .mode-icon{width:26px;height:26px;flex-basis:26px}.mode-switch button span{font-size:14px}}
+
+/* Grotere Padel Thursday-titel, responsive zonder afsnijden */
+.hero .logo{font-size:clamp(32px,9.2vw,66px)!important;letter-spacing:-1.8px!important;line-height:1.04!important;white-space:nowrap!important}
+.hero{padding-top:36px!important;padding-bottom:18px!important;min-height:120px!important}
+@media(max-width:420px){.hero .logo{font-size:clamp(29px,8.65vw,37px)!important;letter-spacing:-1.45px!important}.hero{padding:32px 8px 16px!important;min-height:112px!important}}
+@media(min-width:700px){.hero .logo{font-size:clamp(58px,6.4vw,74px)!important}.hero{min-height:150px!important;padding:40px 16px 20px!important}}
 </style>
 </head>
 <body>
@@ -209,7 +224,7 @@ button:active{transform:scale(.985)}
       <div class="card next-session">
         <div class="session-summary"><div class="session-kicker" aria-label="Dag van geselecteerde sessie"><span id="sessionDay" class="session-day"></span></div><div class="session-info"><div id="dateTitle" class="date-title"></div><div class="time"><span class="mini-clock" aria-hidden="true"></span><span>20:00 – 21:30 uur</span></div></div></div>
         <div id="sessionTabs" class="session-tabs"></div>
-        <div class="segmented"><button id="trainingBtn" class="active">🎾 Training</button><button id="matchBtn">🏆 Match</button></div>
+        <div class="segmented mode-switch"><button id="trainingBtn" class="active" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 29C9 22 10 12 16 7c6-5 16-4 20 2 5 7 1 17-8 21l-4 3-7-4Z"/><path d="m18 30-9 10 4 4 10-10"/><path d="m11 38 4 4"/><circle cx="20" cy="13" r=".7" fill="currentColor"/><circle cx="27" cy="12" r=".7" fill="currentColor"/><circle cx="32" cy="17" r=".7" fill="currentColor"/><circle cx="17" cy="20" r=".7" fill="currentColor"/><circle cx="24" cy="19" r=".7" fill="currentColor"/><circle cx="29" cy="24" r=".7" fill="currentColor"/><circle cx="21" cy="26" r=".7" fill="currentColor"/><circle cx="26" cy="7" r=".7" fill="currentColor"/></g><circle cx="37" cy="37" r="8" stroke="currentColor" stroke-width="2.2"/><path d="m32 42 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Training</span></button><button id="matchBtn" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20v12c0 9-4 14-10 14s-10-5-10-14V8Z"/><path d="M14 12H7v5c0 7 4 11 11 11M34 12h7v5c0 7-4 11-11 11M24 34v7M16 43h16"/></g><path d="m24 12 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L24 12Z" fill="currentColor"/></svg><span>Match</span></button></div>
       </div>
       <div class="card">
         <div class="section-head"><h2>Wie doet mee?</h2><span id="counter" class="counter">0 spelers</span></div>
