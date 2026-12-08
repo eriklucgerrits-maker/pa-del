@@ -344,6 +344,19 @@ button:active{transform:scale(.985)}
   .audit-detail{min-width:0;flex:1}.audit-detail strong{font-size:14px}.audit-meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.audit-action{font-size:11px;font-weight:850;color:#08794a}.audit-entry.out .audit-action{color:#b73c3c}
   #auditMore{display:block;margin:12px auto}#auditMore.hidden{display:none!important}
   @media(max-width:420px){.audit-toolbar{grid-template-columns:1fr}.archive-tabs:has(#auditTab:not(.hidden)){gap:2px;padding:3px}.archive-tab{padding:8px 3px}}
+  /* Credit balance: independent tab inside Ranking */
+  .ranking-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#eaf1fb;border-radius:14px;margin:0 0 18px}
+  .ranking-tab{border:0;background:transparent;color:#60738d;border-radius:11px;padding:12px 6px;font-weight:900}
+  .ranking-tab.active{background:#1264d8;color:white;box-shadow:0 3px 12px #1264d833}
+  .credit-intro{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 16px}
+  .credit-head,.credit-row{display:grid;grid-template-columns:minmax(65px,1.3fr) repeat(4,minmax(45px,1fr));gap:5px;align-items:center;text-align:center}
+  .credit-head{font-size:10px;font-weight:900;color:var(--muted);padding:8px 6px}
+  .credit-head span:first-child,.credit-row strong{text-align:left}
+  .credit-row{background:#f6f9fe;border:1px solid #e5edf8;border-radius:12px;padding:13px 7px;margin-bottom:7px;font-size:13px;font-weight:850}
+  .credit-row strong{overflow-wrap:anywhere}.credit-row .balance{color:#08794a;font-size:17px}.credit-row .balance.negative{color:#d94b4b}
+  .credit-summary{background:#eaf2ff;color:#084dae;border-radius:13px;padding:13px;margin:0 0 13px;font-size:13px;font-weight:850}
+  .credit-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px}
+  @media(max-width:420px){.credit-head,.credit-row{grid-template-columns:minmax(55px,1.2fr) repeat(4,minmax(38px,1fr));gap:2px}.credit-row{font-size:11px;padding:12px 4px}.credit-head{font-size:9px}.credit-row .balance{font-size:15px}}
   </style>
 </head>
 <body>
@@ -375,7 +388,7 @@ button:active{transform:scale(.985)}
       </div>
       <div id="status" class="status"></div>
     </section>
-    <section id="leaderboard" class="view"><div class="card"><div class="section-head"><h2>Leaderboard</h2><span class="counter">Stand</span></div><div id="lbChampion" class="lb-champion"></div><div class="lb-periods"><button class="lb-period active" data-period="all">All-time</button><button class="lb-period" data-period="month">Maand</button><button class="lb-period" data-period="quarter">Kwartaal</button></div><div class="lb-head lb-head7"><span>#</span><span>Speler</span><span>Sessies</span><span>Winst</span><span>Win %</span><span>Sets</span><span>Games</span><span>Gasten</span></div><div id="ranking" class="ranking"></div><div id="lbProfile" class="lb-profile hidden"></div><p class="status">De cijfers liegen niet. Excuses gelukkig wel.</p></div></section>
+    <section id="leaderboard" class="view"><div class="card"><div class="section-head"><h2>Leaderboard</h2><span class="counter">Stand</span></div><div class="ranking-tabs" role="tablist" aria-label="Ranking onderdelen"><button type="button" class="ranking-tab active" data-ranking-tab="results" role="tab" aria-selected="true">🏆 Resultaten</button><button type="button" class="ranking-tab" data-ranking-tab="credits" role="tab" aria-selected="false">🎟️ Credits</button></div><div id="rankingResults"><div id="lbChampion" class="lb-champion"></div><div class="lb-periods"><button class="lb-period active" data-period="all">All-time</button><button class="lb-period" data-period="month">Maand</button><button class="lb-period" data-period="quarter">Kwartaal</button></div><div class="lb-head lb-head7"><span>#</span><span>Speler</span><span>Sessies</span><span>Winst</span><span>Win %</span><span>Sets</span><span>Games</span><span>Gasten</span></div><div id="ranking" class="ranking"></div><div id="lbProfile" class="lb-profile hidden"></div><p class="status">De cijfers liegen niet. Excuses gelukkig wel.</p></div><div id="rankingCredits" class="hidden"><p class="credit-intro">Iedereen start in 2027 met <b>30 credits</b>. Een speelplek kost 1 credit. Ook toekomstige inschrijvingen zijn alvast gereserveerd. Negatief staan mag.</p><div id="creditSummary" class="credit-summary">Credits laden…</div><div class="credit-head"><span>Speler</span><span>Start</span><span>Gespeeld</span><span>Gepland</span><span>Saldo</span></div><div id="creditRows"></div><p class="credit-note">Alleen de eerste 4 aanmeldingen per sessie tellen mee. Reserves kosten geen credit. Een gast op een speelplek telt mee bij de vaste speler die de gast heeft aangemeld. Afmelden past het saldo automatisch aan. De verdeling van 30 credits is een richtwaarde, geen blokkade.</p></div></div></section>
     <section id="history" class="view"><div class="card"><div class="section-head"><h2>Archief</h2><span class="counter">Sessies</span></div><div class="archive-tabs" role="tablist" aria-label="Archiefweergave"><button type="button" class="archive-tab active" data-archive="future" role="tab" aria-selected="true">Geplande sessies</button><button type="button" class="archive-tab" data-archive="past" role="tab" aria-selected="false">Geschiedenis</button><button type="button" id="auditTab" class="archive-tab hidden" data-archive="audit" role="tab" aria-selected="false">Registratielog</button></div><div class="history-filters"><select id="historyFilter" aria-label="Filter sessietype"><option value="all">Alle sessies</option><option value="training">Trainingen</option><option value="match">Matches</option></select><input id="historySearch" type="search" placeholder="Zoek op speler, datum, stand..." aria-label="Zoek in geschiedenis"></div><div id="historyList"></div><div id="auditPanel" class="hidden"><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Zoek speler, gast of datum" aria-label="Zoek registratielog"><select id="auditFilter" aria-label="Filter actie"><option value="all">Alle acties</option><option value="INSERT">Aanmeldingen</option><option value="DELETE">Afmeldingen</option></select></div><p id="auditSummary" class="status"></p><div id="auditList"></div><button id="auditMore" type="button" class="copy-btn hidden">Meer gebeurtenissen laden</button></div></div></section>
   </main><footer class="account-footer"><span id="footerRole">Groepsaccount</span><button id="logoutBtn" class="footer-logout" type="button">Uitloggen</button></footer>
 </div><div id="toast" class="toast"></div>
@@ -488,6 +501,53 @@ function whatsappMatch(){
 }
 
 async function saveMatch(){if(!requireEdit())return;const vals=[$('#t11').value,$('#t12').value,$('#t21').value,$('#t22').value];if(vals.some(x=>!x)||new Set(vals).size<4)return toast('Vier verschillende spelers graag. Zelfs wij spelen geen dubbelrol.');const raw=[1,2,3].map(n=>[$('#s'+n+'a').value.trim(),$('#s'+n+'b').value.trim()]);for(const [a,b] of raw){if(scoreIsEntered(a,b)){if(a===''||b===''||!isCompleteSet(Number(a),Number(b)))return toast(randomRemark(invalidScoreJokes))}}const completed=raw.map((x,i)=>({set_number:i+1,a:x[0],b:x[1]})).filter(x=>x.a!==''&&x.b!=='');const payload={session_id:activeSession.id,team1_player1:vals[0],team1_player2:vals[1],team2_player1:vals[2],team2_player2:vals[3]};if(configured){let m=matchData;if(m){const {data,error}=await db.from('matches').update(payload).eq('id',m.id).select().single();if(error)return toast('Opslaan mislukt. De scheidsrechter onderzoekt het.');m=data}else{const {data,error}=await db.from('matches').insert(payload).select().single();if(error)return toast('Opslaan mislukt. De scheidsrechter onderzoekt het.');m=data}await db.from('sets').delete().eq('match_id',m.id);if(completed.length){const rows=completed.map(x=>({match_id:m.id,set_number:x.set_number,team1_score:Number(x.a),team2_score:Number(x.b)}));const {error}=await db.from('sets').insert(rows);if(error)return toast('Teams bekend, score spoorloos. Heel professioneel.')}}toast(randomRemark(scoreJokes));await loadSession(activeSession.id)}
+  let rankingTab='results';
+  document.querySelectorAll('[data-ranking-tab]').forEach(button=>button.addEventListener('click',()=>{
+    rankingTab=button.dataset.rankingTab;
+    document.querySelectorAll('[data-ranking-tab]').forEach(b=>{const on=b===button;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
+    $('#rankingResults').classList.toggle('hidden',rankingTab!=='results');
+    $('#rankingCredits').classList.toggle('hidden',rankingTab!=='credits');
+    if(rankingTab==='credits')loadCredits();
+  }));
+  async function loadCredits(){
+    const list=$('#creditRows'),summary=$('#creditSummary');
+    summary.textContent='Credits bijwerken…';
+    try{
+      // Calendar year 2027, including past and future registrations.
+      const year='2027',today=lbToday();
+      const {data:ss,error:se}=await db.from('sessions').select('id,session_date').gte('session_date',year+'-01-01').lte('session_date',year+'-12-31').order('session_date');
+      if(se)throw se;
+      const ids=(ss||[]).map(x=>x.id),byId=new Map((ss||[]).map(x=>[String(x.id),x.session_date]));
+      const all=[];
+      for(let i=0;i<ids.length;i+=75){
+        // Paginate to avoid Supabase's default row limit.
+        let offset=0,chunk=ids.slice(i,i+75);
+        while(true){
+          const {data,error}=await db.from('participants').select('id,session_id,player_name,is_guest,guest_owner,created_at').in('session_id',chunk).order('created_at',{ascending:true}).order('id',{ascending:true}).range(offset,offset+999);
+          if(error)throw error;
+          all.push(...(data||[]));
+          if(!data||data.length<1000)break;
+          offset+=1000;
+        }
+      }
+      const groups=new Map();
+      all.forEach(p=>{const key=String(p.session_id);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)});
+      const totals=Object.fromEntries(fixedPlayers.map(n=>[n,{past:0,future:0}]));
+      groups.forEach((players,id)=>{
+        const date=byId.get(id);if(!date)return;
+        players.sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))||String(a.id||'').localeCompare(String(b.id||'')));
+        players.slice(0,4).forEach(p=>{
+          const name=p.is_guest?p.guest_owner:p.player_name;
+          if(!totals[name])return;
+          totals[name][date<today?'past':'future']++;
+        });
+      });
+      const rows=Object.entries(totals).sort((a,b)=>(30-b[1].past-b[1].future)-(30-a[1].past-a[1].future)||a[0].localeCompare(b[0]));
+      list.innerHTML=rows.map(([name,v])=>{const remaining=30-v.past-v.future;return `<div class="credit-row"><strong>${escapeHtml(name)}</strong><span>30</span><span>${v.past}</span><span>${v.future}</span><span class="balance ${remaining<0?'negative':''}">${remaining>0?'+':''}${remaining}</span></div>`}).join('');
+      const used=rows.reduce((sum,[,v])=>sum+v.past+v.future,0);
+      summary.textContent=`2027 · ${used} speelplekken verbruikt of gereserveerd · ${210-used} credits gezamenlijk over`;
+    }catch(e){console.error('Credits:',e);summary.textContent='Credits konden niet worden geladen.';list.innerHTML='';}
+  }
 let lbPeriod='all',lbData=[],lbStats={},lbMatches=[];
 const lbToday=()=>new Date().toLocaleDateString('sv-SE');
 function lbStart(period){const d=new Date(),y=d.getFullYear(),m=d.getMonth();return period==='month'?`${y}-${String(m+1).padStart(2,'0')}-01`:period==='quarter'?`${y}-${String(Math.floor(m/3)*3+1).padStart(2,'0')}-01`:'0001-01-01'}
@@ -565,7 +625,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
   renderHistory();
 }
 function subscribe(){if(!configured)return;db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},async()=>{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'registration_audit'},()=>{if(isAdmin&&archiveMode==='audit')loadAudit(true)}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>activeSession&&loadSession(activeSession.id)).subscribe()}
-$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='leaderboard')loadLeaderboard();if(b.dataset.view==='history'){if(archiveMode==='audit'&&isAdmin){renderHistory();loadAudit(true)}else loadHistory()}});$('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#addGuest').onclick=addGuest;$('#guestName').onkeydown=e=>{if(e.key==='Enter')addGuest()};$('#saveMatch').onclick=saveMatch;$('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=()=>generateTeams(true);$('#copyPlayers').onclick=()=>copyText(whatsappPlayers());$('#copyMatch').onclick=()=>copyText(whatsappMatch());$('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHistory;$('#loginBtn').onclick=signIn;$('#loginPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};$('#logoutBtn').onclick=signOut;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='leaderboard'){loadLeaderboard();if(rankingTab==='credits')loadCredits();}if(b.dataset.view==='history'){if(archiveMode==='audit'&&isAdmin){renderHistory();loadAudit(true)}else loadHistory()}});$('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#addGuest').onclick=addGuest;$('#guestName').onkeydown=e=>{if(e.key==='Enter')addGuest()};$('#saveMatch').onclick=saveMatch;$('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=()=>generateTeams(true);$('#copyPlayers').onclick=()=>copyText(whatsappPlayers());$('#copyMatch').onclick=()=>copyText(whatsappMatch());$('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHistory;$('#loginBtn').onclick=signIn;$('#loginPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};$('#logoutBtn').onclick=signOut;
 let appStarted=false;async function startApp(){try{if(!configured)throw new Error('Supabase niet ingesteld');await ensureSessions();await refreshSessionCounts();await loadSession(sessions[0].id);await loadLeaderboard();if(!appStarted){subscribe();appStarted=true}$('#status').textContent=isAdmin?'Live verbonden · Adminmodus':'Live verbonden · Groepsaccount';}catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis. Typisch donderdag.')}}
 (async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}const {data:{session}}=await db.auth.getSession();await setAuth(session);db.auth.onAuthStateChange(async(_event,session)=>{await setAuth(session)})})();
 
