@@ -334,6 +334,16 @@ button:active{transform:scale(.985)}
   .guest-row select{min-width:0;border:2px solid #e2eaf4;border-radius:13px;padding:10px 7px;background:#fff;color:var(--ink)}
   .lb-head.lb-head7,.rank.lb-row{grid-template-columns:26px minmax(65px,1.4fr) repeat(6,minmax(38px,1fr))!important;gap:3px!important}
   @media(max-width:520px){.guest-row.open{grid-template-columns:1fr 1fr}.guest-row input{grid-column:1/-1}.guest-row select{grid-column:1}.guest-row .primary{grid-column:2}.lb-head.lb-head7,.rank.lb-row{grid-template-columns:20px minmax(50px,1.35fr) repeat(6,minmax(27px,1fr))!important;gap:2px!important}.lb-head7{font-size:7px!important}.rank.lb-row strong{font-size:10px!important}.lb-row .metric{font-size:10px!important}.lb-row .metric small{font-size:7px!important}}
+  /* Admin-only immutable registration activity log */
+  .archive-tabs:has(#auditTab:not(.hidden)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .archive-tab{min-width:0;font-size:clamp(10px,2.8vw,13px)}
+  .audit-toolbar{display:grid;grid-template-columns:1fr minmax(125px,190px);gap:8px;margin:14px 0}
+  .audit-toolbar input,.audit-toolbar select{width:100%;min-width:0;padding:11px 9px;border:1px solid #cdddf2;border-radius:11px;background:#f8fbff;color:var(--ink)}
+  .audit-entry{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid #e5edf7;padding:13px 2px}
+  .audit-entry:last-child{border-bottom:0}.audit-dot{width:11px;height:11px;border-radius:50%;margin-top:5px;flex:0 0 11px;background:#14a46a}.audit-entry.out .audit-dot{background:#e25b59}
+  .audit-detail{min-width:0;flex:1}.audit-detail strong{font-size:14px}.audit-meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.audit-action{font-size:11px;font-weight:850;color:#08794a}.audit-entry.out .audit-action{color:#b73c3c}
+  #auditMore{display:block;margin:12px auto}#auditMore.hidden{display:none!important}
+  @media(max-width:420px){.audit-toolbar{grid-template-columns:1fr}.archive-tabs:has(#auditTab:not(.hidden)){gap:2px;padding:3px}.archive-tab{padding:8px 3px}}
   </style>
 </head>
 <body>
@@ -366,7 +376,7 @@ button:active{transform:scale(.985)}
       <div id="status" class="status"></div>
     </section>
     <section id="leaderboard" class="view"><div class="card"><div class="section-head"><h2>Leaderboard</h2><span class="counter">Stand</span></div><div id="lbChampion" class="lb-champion"></div><div class="lb-periods"><button class="lb-period active" data-period="all">All-time</button><button class="lb-period" data-period="month">Maand</button><button class="lb-period" data-period="quarter">Kwartaal</button></div><div class="lb-head lb-head7"><span>#</span><span>Speler</span><span>Sessies</span><span>Winst</span><span>Win %</span><span>Sets</span><span>Games</span><span>Gasten</span></div><div id="ranking" class="ranking"></div><div id="lbProfile" class="lb-profile hidden"></div><p class="status">De cijfers liegen niet. Excuses gelukkig wel.</p></div></section>
-    <section id="history" class="view"><div class="card"><div class="section-head"><h2>Archief</h2><span class="counter">Sessies</span></div><div class="archive-tabs" role="tablist" aria-label="Archiefweergave"><button type="button" class="archive-tab active" data-archive="future" role="tab" aria-selected="true">Geplande sessies</button><button type="button" class="archive-tab" data-archive="past" role="tab" aria-selected="false">Geschiedenis</button></div><div class="history-filters"><select id="historyFilter" aria-label="Filter sessietype"><option value="all">Alle sessies</option><option value="training">Trainingen</option><option value="match">Matches</option></select><input id="historySearch" type="search" placeholder="Zoek op speler, datum, stand..." aria-label="Zoek in geschiedenis"></div><div id="historyList"></div></div></section>
+    <section id="history" class="view"><div class="card"><div class="section-head"><h2>Archief</h2><span class="counter">Sessies</span></div><div class="archive-tabs" role="tablist" aria-label="Archiefweergave"><button type="button" class="archive-tab active" data-archive="future" role="tab" aria-selected="true">Geplande sessies</button><button type="button" class="archive-tab" data-archive="past" role="tab" aria-selected="false">Geschiedenis</button><button type="button" id="auditTab" class="archive-tab hidden" data-archive="audit" role="tab" aria-selected="false">Registratielog</button></div><div class="history-filters"><select id="historyFilter" aria-label="Filter sessietype"><option value="all">Alle sessies</option><option value="training">Trainingen</option><option value="match">Matches</option></select><input id="historySearch" type="search" placeholder="Zoek op speler, datum, stand..." aria-label="Zoek in geschiedenis"></div><div id="historyList"></div><div id="auditPanel" class="hidden"><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Zoek speler, gast of datum" aria-label="Zoek registratielog"><select id="auditFilter" aria-label="Filter actie"><option value="all">Alle acties</option><option value="INSERT">Aanmeldingen</option><option value="DELETE">Afmeldingen</option></select></div><p id="auditSummary" class="status"></p><div id="auditList"></div><button id="auditMore" type="button" class="copy-btn hidden">Meer gebeurtenissen laden</button></div></div></section>
   </main><footer class="account-footer"><span id="footerRole">Groepsaccount</span><button id="logoutBtn" class="footer-logout" type="button">Uitloggen</button></footer>
 </div><div id="toast" class="toast"></div>
 <script>
@@ -408,7 +418,7 @@ function canEdit(){return isAdmin||!isPastSession()}
 function requireEdit(){if(canEdit())return true;toast('Deze sessie staat vast. Alleen de admin mag nog aan het verleden sleutelen.');return false}
 async function signIn(){const username=$('#loginUsername').value.trim().toLowerCase(),password=$('#loginPassword').value;$('#loginError').textContent='';if(!username||!password){$('#loginError').textContent='Vul gebruikersnaam en wachtwoord in.';return}$('#loginBtn').disabled=true;$('#loginBtn').textContent='Bezig…';const {data:email,error:lookupError}=await db.rpc('login_email_for_username',{p_username:username});if(lookupError||!email){$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen';$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.';return}const {error}=await db.auth.signInWithPassword({email,password});$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen';if(error)$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.'}
 async function signOut(){await db.auth.signOut()}
-async function setAuth(session){currentUser=session?.user||null;if(!currentUser){$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');return}const {data}=await db.rpc('is_admin');isAdmin=data===true;$('#footerRole').textContent=isAdmin?'Admin':'Groepsaccount';$('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await startApp()}
+async function setAuth(session){currentUser=session?.user||null;if(!currentUser){$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');return}const {data}=await db.rpc('is_admin');isAdmin=data===true;$('#auditTab').classList.toggle('hidden',!isAdmin);if(!isAdmin&&archiveMode==='audit')archiveMode='future';$('#footerRole').textContent=isAdmin?'Admin':'Groepsaccount';$('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await startApp()}
 async function openAdminSession(id){if(!isAdmin)return;let s=sessions.find(x=>x.id==id);if(!s){const r=await db.from('sessions').select('*').eq('id',id).single();s=r.data;if(s)sessions.push(s)}if(s){$$('.nav button,.view').forEach(x=>x.classList.remove('active'));$('.nav button[data-view="week"]').classList.add('active');$('#week').classList.add('active');await loadSession(id);window.scrollTo({top:0,behavior:'smooth'});toast('Adminmodus: oude sessie geopend. Voorzichtig, dit is historisch bewijsmateriaal.')}}
 
 async function ensureSessions(){const dates=nextThursdays().map(iso);if(!configured){sessions=dates.map((d,i)=>({id:i+1,session_date:d,session_type:'training'}));return}
@@ -491,7 +501,7 @@ $$('.lb-period').forEach(b=>b.onclick=()=>{$$('.lb-period').forEach(x=>x.classLi
 let historyRecords=[],archiveMode='future';
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderHistory(){
-  const filter=$('#historyFilter').value,q=$('#historySearch').value.trim().toLocaleLowerCase('nl');
+  if(archiveMode==='audit'){if(!isAdmin){archiveMode='future'}else{$('#historyList').classList.add('hidden');$('.history-filters').classList.add('hidden');$('#auditPanel').classList.remove('hidden');$$('.archive-tab').forEach(b=>{const on=b.dataset.archive==='audit';b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});return}}$('#historyList').classList.remove('hidden');$('.history-filters').classList.remove('hidden');$('#auditPanel').classList.add('hidden');const filter=$('#historyFilter').value,q=$('#historySearch').value.trim().toLocaleLowerCase('nl');
   $$('.archive-tab').forEach(b=>{const on=b.dataset.archive===archiveMode;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
   const today=lbToday();
   const filtered=historyRecords.filter(r=>(archiveMode==='past'?r.iso<today:(r.iso>=today&&r.names.length>0))&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
@@ -505,8 +515,33 @@ function renderHistory(){
   </div>`).join(''):'<div class="empty">Geen sessies gevonden.</div>';
   $$('.history-fix').forEach(b=>b.onclick=()=>openAdminSession(b.dataset.session));
 }
-$$('.archive-tab').forEach(b=>b.onclick=()=>{archiveMode=b.dataset.archive;renderHistory()});
-async function loadHistory(){
+$$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!isAdmin)return;archiveMode=b.dataset.archive;renderHistory();if(archiveMode==='audit')loadAudit(true)});
+  let auditRows=[],auditOffset=0,auditHasMore=false,auditBusy=false;
+  const auditPageSize=100;
+  function renderAudit(){
+    if(!isAdmin)return;
+    const q=$('#auditSearch').value.trim().toLocaleLowerCase('nl'),type=$('#auditFilter').value;
+    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(!q||[r.player_name,r.guest_owner,r.session_date,r.actor_label].join(' ').toLocaleLowerCase('nl').includes(q)));
+    $('#auditSummary').textContent=`${rows.length} getoonde gebeurtenissen${auditHasMore?' · laad meer voor oudere registraties':''}`;
+    $('#auditList').innerHTML=rows.length?rows.map(r=>{
+      const added=r.action==='INSERT',stamp=new Date(r.changed_at).toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'});
+      return `<div class="audit-entry ${added?'':'out'}"><span class="audit-dot"></span><div class="audit-detail"><div><span class="audit-action">${added?'AANGEMELD':'AFGEMELD'}</span> · <strong>${escapeHtml(r.player_name)}</strong>${r.is_guest?' <small>(gast)</small>':''}</div><div class="audit-meta">${escapeHtml(stamp)} · Sessie: ${escapeHtml(r.session_date||'onbekend')}${r.guest_owner?' · Gast van '+escapeHtml(r.guest_owner):''}<br>Account: ${escapeHtml(r.actor_label||'Onbekend')}</div></div></div>`
+    }).join(''):'<div class="empty">Geen registraties gevonden.</div>';
+    $('#auditMore').classList.toggle('hidden',!auditHasMore);
+  }
+  async function loadAudit(reset=false){
+    if(!isAdmin||auditBusy)return;
+    if(reset){auditRows=[];auditOffset=0;auditHasMore=false;$('#auditList').innerHTML='<div class="empty">Registraties laden…</div>'}
+    auditBusy=true;
+    try{
+      const {data,error}=await db.from('registration_audit').select('id,action,player_name,is_guest,guest_owner,session_date,changed_at,actor_label').order('id',{ascending:false}).range(auditOffset,auditOffset+auditPageSize-1);
+      if(error)throw error;
+      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();
+    }catch(e){console.error('Registratielog:',e);$('#auditList').innerHTML='<div class="empty">Log niet beschikbaar. Voer eerst het SQL-script uit en controleer de adminrechten.</div>'}
+    finally{auditBusy=false}
+  }
+  $('#auditSearch').oninput=renderAudit;$('#auditFilter').onchange=renderAudit;$('#auditMore').onclick=()=>loadAudit(false);
+  async function loadHistory(){
   if(!configured){$('#historyList').innerHTML='<div class="empty">Koppel Supabase om alle sessies te bekijken.</div>';return}
   const {data:ss,error}=await db.from('sessions').select('*').order('session_date',{ascending:true});
   if(error){toast('Archief kon niet worden geladen.');return}
@@ -529,8 +564,8 @@ async function loadHistory(){
   }).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
   renderHistory();
 }
-function subscribe(){if(!configured)return;db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},async()=>{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id)}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>activeSession&&loadSession(activeSession.id)).subscribe()}
-$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='leaderboard')loadLeaderboard();if(b.dataset.view==='history')loadHistory()});$('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#addGuest').onclick=addGuest;$('#guestName').onkeydown=e=>{if(e.key==='Enter')addGuest()};$('#saveMatch').onclick=saveMatch;$('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=()=>generateTeams(true);$('#copyPlayers').onclick=()=>copyText(whatsappPlayers());$('#copyMatch').onclick=()=>copyText(whatsappMatch());$('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHistory;$('#loginBtn').onclick=signIn;$('#loginPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};$('#logoutBtn').onclick=signOut;
+function subscribe(){if(!configured)return;db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},async()=>{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'registration_audit'},()=>{if(isAdmin&&archiveMode==='audit')loadAudit(true)}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>activeSession&&loadSession(activeSession.id)).subscribe()}
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='leaderboard')loadLeaderboard();if(b.dataset.view==='history'){if(archiveMode==='audit'&&isAdmin){renderHistory();loadAudit(true)}else loadHistory()}});$('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#addGuest').onclick=addGuest;$('#guestName').onkeydown=e=>{if(e.key==='Enter')addGuest()};$('#saveMatch').onclick=saveMatch;$('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=()=>generateTeams(true);$('#copyPlayers').onclick=()=>copyText(whatsappPlayers());$('#copyMatch').onclick=()=>copyText(whatsappMatch());$('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHistory;$('#loginBtn').onclick=signIn;$('#loginPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};$('#logoutBtn').onclick=signOut;
 let appStarted=false;async function startApp(){try{if(!configured)throw new Error('Supabase niet ingesteld');await ensureSessions();await refreshSessionCounts();await loadSession(sessions[0].id);await loadLeaderboard();if(!appStarted){subscribe();appStarted=true}$('#status').textContent=isAdmin?'Live verbonden · Adminmodus':'Live verbonden · Groepsaccount';}catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis. Typisch donderdag.')}}
 (async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}const {data:{session}}=await db.auth.getSession();await setAuth(session);db.auth.onAuthStateChange(async(_event,session)=>{await setAuth(session)})})();
 
