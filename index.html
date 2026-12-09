@@ -850,12 +850,30 @@ button:active{transform:scale(.985)}
 .login-role strong{font-size:15px}.login-role small{font-size:10px;color:#667b96;font-weight:700}
 .password-label{display:block;text-align:left;font-size:12px;font-weight:850;color:#47617e;margin-bottom:4px}.role-login #loginPassword{margin:4px 0 9px}.role-login #loginBtn:disabled{opacity:.55;cursor:not-allowed}.login-foot{border-top:1px solid #e6edf5;padding-top:16px;margin-top:10px;color:#8291a6;font-size:11px;font-weight:700}
 @media(max-width:370px){.login-roles{gap:6px}.role-art{width:53px;height:53px}.role-art svg{width:39px;height:39px}.login-role strong{font-size:13px}.login-role small{font-size:9px}}
+
+/* Cohesive login design system: navy, white and lime */
+.login-screen{background:radial-gradient(ellipse at 80% 0%,#2372d1 0%,transparent 48%),linear-gradient(145deg,#07377c 0%,#0c55b1 100%);padding:26px 16px;display:flex;align-items:center;justify-content:center}
+.login-card.role-login{width:min(456px,100%);padding:36px 32px 27px;border-radius:28px;background:#fff;box-shadow:0 28px 75px #00245c4d;text-align:center}
+.login-brand{gap:10px;font-size:19px;color:#08448d;letter-spacing:-.6px}.login-brand b{color:#65ac15}.login-brand .login-icon{display:block;width:40px;height:40px;flex:none;border-radius:12px;background:#edf4fc;padding:7px;box-sizing:border-box;color:#0b4b9a}
+.role-login h1{margin:24px 0 5px;font-size:27px;letter-spacing:-.8px;color:#092a57}.role-login p{margin:0 0 23px;color:#68809f;font-size:12px}
+.login-roles{gap:10px;margin-bottom:23px}
+.login-role{position:relative;min-height:148px;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:15px 4px;border:1px solid #205caa;border-radius:17px;background:linear-gradient(155deg,#0e4f9e,#083975);color:#fff;box-shadow:0 7px 17px #063e8329;transition:transform .18s,box-shadow .18s,border-color .18s}
+.login-role:hover{transform:translateY(-3px);border-color:#a5c8ff;background:linear-gradient(155deg,#165fb6,#0b4388);box-shadow:0 13px 25px #063e8340}
+.login-role[aria-pressed=true]{transform:translateY(-2px);border:2px solid #7cba23;background:linear-gradient(155deg,#1764bd,#0a4085);box-shadow:0 0 0 3px #82bc2b35,0 10px 23px #063e833b}
+.login-role[aria-pressed=true]:after{content:'✓';position:absolute;top:7px;right:7px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#a1d847;color:#073975;font-size:12px;font-weight:900}
+.role-art,.admin-art,.guest-art{width:62px;height:62px;display:grid;place-items:center;margin-bottom:3px;border:1px solid #ffffff35;border-radius:16px;background:#ffffff16;color:#fff;box-shadow:inset 0 1px #ffffff18}
+.role-art svg{width:45px;height:45px}.role-art svg [stroke="currentColor"]{stroke:#fff}.role-art svg [fill="currentColor"]{fill:#fff}
+.login-role strong{font-size:15px;color:#fff;font-weight:900}.login-role small{font-size:10px;color:#dceaff;font-weight:650}
+.password-label{font-size:11px;color:#214d83;letter-spacing:.1px;margin-bottom:5px}.role-login #loginPassword{height:48px;border-radius:12px;border:1px solid #dbe5f2;background:#fbfdff;margin:3px 0 12px;padding:0 14px;box-sizing:border-box}.role-login #loginPassword:focus{outline:2px solid #7db1ed;outline-offset:1px}
+.role-login #loginBtn{min-height:47px;border-radius:12px;background:linear-gradient(110deg,#0b55ae,#0a428b);color:#fff;font-weight:850;box-shadow:0 6px 13px #0a4b9525}.role-login #loginBtn:disabled{background:#a9c6ee;box-shadow:none;opacity:1;cursor:not-allowed}
+.login-foot{border-top:1px solid #e5ecf5;padding-top:17px;margin-top:22px;color:#7189a7;font-size:10px;font-weight:650}
+@media(max-width:420px){.login-card.role-login{padding:27px 18px 23px}.login-roles{gap:7px}.login-role{min-height:139px}.role-art,.admin-art,.guest-art{width:55px;height:55px}.role-art svg{width:41px;height:41px}.login-role strong{font-size:13px}.login-role small{font-size:9px}.login-brand{font-size:17px}}
 </style>
 </head>
 <body>
 <div id="loginScreen" class="login-screen">
   <div class="login-card role-login">
-    <div class="login-brand"><img src="app-icon.png" class="login-icon" alt=""><span>PADEL <b>THURSDAY</b></span></div>
+    <div class="login-brand"><svg class="login-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="9" stroke="currentColor" stroke-width="2.6"/><path d="M14 8v24M20 6v28M26 8v24M8 15h24M7 22h26M10 29h20" stroke="currentColor" stroke-width="1.4"/><circle cx="32" cy="31" r="5" fill="#8bc52e" stroke="white" stroke-width="1.5"/></svg><span>PADEL <b>THURSDAY</b></span></div>
     <h1>Welkom terug!</h1><p>Kies je account om verder te gaan.</p>
     <div class="login-roles" aria-label="Kies account">
       <button type="button" class="login-role" data-login-role="padel" aria-pressed="false"><span class="role-art padel-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="18" y="6" width="30" height="39" rx="15" transform="rotate(22 33 25)" stroke="currentColor" stroke-width="3"/><path d="M22 17l20 8M19 25l25 8M20 34l19 7M30 9l-9 31M39 11l-9 32M29 43l-9 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="49" r="9" fill="#A7F432" stroke="#174a87" stroke-width="2"/></svg></span><strong>Padel</strong><small>Groepsaccount</small></button>
