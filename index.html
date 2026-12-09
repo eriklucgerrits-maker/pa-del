@@ -686,6 +686,22 @@ button:active{transform:scale(.985)}
  .share-player-team{padding:2px 5px;border-radius:5px;background:#ffffff24;color:#e5f1ff;font-size:9px;font-weight:800;white-space:nowrap}
  .share-export-card .share-player-stats{display:flex;flex-wrap:wrap;gap:2px 8px;max-width:none;margin-top:4px;text-align:left}
  .share-export-card .share-player-stat-line+.share-player-stat-line{margin-top:0}
+
+/* Datumkaartjes nog iets smaller, uitlijning en achtergrond behouden. */
+#week .date-carousel{width:calc(100% + 28px)!important;max-width:none!important;margin-left:-14px!important;margin-right:-14px!important;padding:6px 10px!important;border-radius:0!important;box-sizing:border-box!important;background:#e8f0fb!important;border-left:0!important;border-right:0!important}
+#week .date-carousel .date-selector{gap:6px!important}
+#week .date-carousel .date-selector .session-tab{flex:0 0 clamp(76px,20vw,94px)!important;min-width:0!important;background:#fff!important;color:#084dae!important;border:1px solid #dce6f3!important;border-radius:10px!important}
+#week .date-carousel .date-selector .session-tab.active{background:#1264d8!important;color:#fff!important;border-color:#1264d8!important}
+#week.match-theme .date-carousel{background:#fff0f1!important}
+#week.match-theme .date-carousel .date-selector .session-tab.active{background:#d83c47!important;color:#fff!important;border-color:#d83c47!important}
+
+/* Eerste datum exact 14px vanaf schermrand; achtergrond blijft schermbreed. */
+#week .date-carousel{width:calc(100% + 28px)!important;max-width:none!important;margin-left:-14px!important;margin-right:-14px!important;padding:6px 14px!important;box-sizing:border-box!important;border-radius:0!important;background:#e8f0fb!important;border-left:0!important;border-right:0!important;scroll-padding-left:14px!important}
+#week .date-carousel .date-selector{gap:6px!important}
+#week .date-carousel .date-selector .session-tab{flex:0 0 clamp(76px,20vw,94px)!important;min-width:0!important;background:#fff!important;color:#084dae!important;border:1px solid #dce6f3!important;border-radius:10px!important}
+#week .date-carousel .date-selector .session-tab.active{background:#1264d8!important;color:#fff!important;border-color:#1264d8!important}
+#week.match-theme .date-carousel{background:#fff0f1!important}
+#week.match-theme .date-carousel .date-selector .session-tab.active{background:#d83c47!important;color:#fff!important;border-color:#d83c47!important}
 </style>
 </head>
 <body>
