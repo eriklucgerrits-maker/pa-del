@@ -796,6 +796,32 @@ button:active{transform:scale(.985)}
  .audit-summary{font-size:12px;font-weight:650;margin-top:6px}.audit-friendly-details{margin-top:8px}.audit-friendly-details summary{cursor:pointer;color:var(--green,#24834b);font-weight:650;font-size:12px}.audit-changes{margin-top:8px;display:grid;gap:7px}.audit-change{padding:9px 10px;border-radius:9px;background:rgba(125,145,150,.09)}.audit-change-label{font-size:12px;font-weight:700;text-transform:capitalize;margin-bottom:5px}.audit-change-values{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;overflow-wrap:anywhere}.audit-before{text-decoration:line-through;opacity:.65}.audit-after{font-weight:700;color:#26945a}.audit-arrow{opacity:.6}
 
 #auditPanel .audit-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}#auditPanel .audit-toolbar>input,#auditPanel .audit-toolbar>select{min-width:0;width:100%;box-sizing:border-box}#auditPanel .audit-date-range{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}#auditPanel .audit-date-range label{min-width:0;font-size:12px;font-weight:650;display:grid;gap:5px}#auditPanel .audit-date-range input{min-width:0;width:100%;box-sizing:border-box}#auditAssignName{margin:0 0 12px}.audit-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:12px}.audit-pagination button{border:1px solid #c9d8ed;background:transparent;border-radius:9px;padding:9px;color:inherit;font-weight:650}.audit-pagination button:disabled{opacity:.35}.audit-delete{display:block;margin-top:10px;border:0;background:transparent;color:#b44c4c;font-size:12px;padding:5px 0;cursor:pointer}@media(max-width:380px){#auditPanel .audit-toolbar{grid-template-columns:1fr}#auditPanel .audit-date-range{grid-column:auto}}
+
+/* Compact audit controls: two rows of three fields */
+#auditPanel .audit-toolbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:10px 0!important}
+#auditPanel .audit-toolbar>input,#auditPanel .audit-toolbar>select,#auditPanel .audit-date-range input{min-height:36px!important;height:36px!important;padding:6px 8px!important;font-size:11px!important;border-radius:9px!important}
+#auditPanel .audit-date-range{grid-column:2/4!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+#auditPanel .audit-date-range label{font-size:10px!important;gap:2px!important}
+#auditAssignName{min-height:36px!important;padding:7px 10px!important;font-size:11px!important;margin:0 0 7px!important}
+#auditPanel .audit-toolbar #auditCategory{grid-column:1!important}
+#auditPanel .audit-entry{padding:8px 0!important;gap:8px!important}
+#auditPanel .audit-dot{width:8px;height:8px;flex-basis:8px;margin-top:5px}
+#auditPanel .audit-detail strong{font-size:12px!important}
+#auditPanel .audit-meta{font-size:10px!important;line-height:1.35!important;margin-top:2px!important}
+#auditPanel .audit-summary{font-size:10px!important;margin-top:3px!important}
+#auditPanel .audit-changes{gap:4px!important;margin-top:5px!important}
+#auditPanel .audit-change{padding:6px 8px!important;border-radius:8px!important}
+#auditPanel .audit-change-label{font-size:10px!important;margin-bottom:2px!important}
+#auditPanel .audit-change-values{font-size:11px!important;gap:5px!important}
+#auditPanel .audit-delete{font-size:10px!important;margin-top:3px!important;padding:2px 0!important}
+.audit-link-overlay{position:fixed;inset:0;z-index:9999;background:#081c3e99;display:grid;place-items:center;padding:16px}
+.audit-link-panel{width:min(100%,410px);background:#fff;border-radius:18px;padding:20px;box-shadow:0 20px 60px #061b3760}
+.audit-link-panel h3{margin:0 0 6px;font-size:19px}.audit-link-panel p{font-size:12px;color:#60738d;line-height:1.5}
+.audit-link-panel label{display:grid;gap:5px;margin:12px 0;font-size:12px;font-weight:800}
+.audit-link-panel select{width:100%;min-width:0;padding:10px;border:1px solid #cdddf2;border-radius:10px;background:#f8fbff}
+.audit-link-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.audit-link-actions button{border:1px solid #cdddf2;border-radius:10px;padding:10px;font-size:12px;font-weight:800}
+.audit-link-message{color:#b53b3b!important}
+@media(max-width:380px){#auditPanel .audit-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}#auditPanel .audit-toolbar>input,#auditPanel .audit-toolbar>select{font-size:10px!important;padding:5px!important}}
 </style>
 </head>
 <body>
@@ -1500,11 +1526,30 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
     const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');
     return stored[r.actor_id]||stored[email]|| (email?email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Onbekend');
   }
-  function assignAuditName(){
-    const key=prompt('E-mailadres of account-ID om een naam aan te koppelen:');if(!key||!key.trim())return;
-    const name=prompt('Welke naam hoort bij dit account?');if(!name||!name.trim())return;
-    const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');stored[key.trim()]=name.trim();localStorage.setItem('padel_audit_names',JSON.stringify(stored));renderAudit();
-  }
+    function assignAuditName(){
+      const accounts=new Map();
+      auditRows.forEach(r=>{const id=String(r.actor_id||'').trim(),email=String(r.actor_email||'').trim();if(!id&&!email)return;const key=id||email;if(!accounts.has(key))accounts.set(key,{id,email});});
+      const existing=document.querySelector('#auditLinkDialog');if(existing)existing.remove();
+      const overlay=document.createElement('div');overlay.id='auditLinkDialog';overlay.className='audit-link-overlay';
+      const panel=document.createElement('div');panel.className='audit-link-panel';
+      const title=document.createElement('h3');title.textContent='Account aan speler koppelen';
+      const description=document.createElement('p');description.textContent='Selecteer een account uit het registratielog en koppel dit aan een vaste speler.';
+      const accountLabel=document.createElement('label');accountLabel.textContent='Account';const accountSelect=document.createElement('select');
+      accountSelect.innerHTML='<option value="">Selecteer een account</option>';
+      [...accounts.entries()].sort((a,b)=>(a[1].email||a[0]).localeCompare(b[1].email||b[0])).forEach(([key,v])=>{const opt=document.createElement('option');opt.value=key;opt.textContent=v.email?(v.email+(v.id?' · '+v.id.slice(0,8):'')):v.id;accountSelect.append(opt)});
+      accountLabel.append(accountSelect);
+      const nameLabel=document.createElement('label');nameLabel.textContent='Geregistreerde speler';const nameSelect=document.createElement('select');nameSelect.innerHTML='<option value="">Selecteer een speler</option>';fixedPlayers.forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;nameSelect.append(opt)});nameLabel.append(nameSelect);
+      const message=document.createElement('p');message.className='audit-link-message';
+      const actions=document.createElement('div');actions.className='audit-link-actions';
+      const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Annuleren';
+      const save=document.createElement('button');save.type='button';save.textContent='Koppeling opslaan';save.className='primary';
+      const close=()=>overlay.remove();cancel.onclick=close;overlay.onclick=e=>{if(e.target===overlay)close()};
+      document.addEventListener('keydown',function escape(e){if(e.key==='Escape'&&overlay.isConnected){close();document.removeEventListener('keydown',escape)}});
+      accountSelect.onchange=()=>{const entry=accounts.get(accountSelect.value);const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');nameSelect.value=entry?(stored[entry.id]||stored[entry.email]||''):''};
+      save.onclick=()=>{const entry=accounts.get(accountSelect.value),name=nameSelect.value;if(!entry||!fixedPlayers.includes(name)){message.textContent='Selecteer een account en een geregistreerde speler.';return}const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');if(entry.id)stored[entry.id]=name;if(entry.email)stored[entry.email]=name;localStorage.setItem('padel_audit_names',JSON.stringify(stored));close();renderAudit();toast('Account gekoppeld aan '+name+'.')};
+      actions.append(cancel,save);panel.append(title,description,accountLabel,nameLabel,message,actions);overlay.append(panel);document.body.append(overlay);accountSelect.focus();
+      if(!accounts.size){message.textContent='Geen accounts in de geladen logregels. Laad eerst meer gebeurtenissen.';save.disabled=true}
+    }
   let auditPage=0;const auditPerPage=8;
   function renderAudit(){
     if(!isAdmin)return;
