@@ -923,6 +923,16 @@ button:active{transform:scale(.985)}
 #dayNote .session-note-toggle svg{display:none!important}
 #dayNote .session-note-toggle{font-size:11px!important;font-weight:800!important;text-align:center}
 .session-note-close[hidden]{display:none!important}
+
+  /* Alle aanmeldknoppen exact even hoog, ook met Reserve-label. */
+  #week #players .player {
+    height:46px!important; min-height:46px!important; max-height:46px!important;
+    padding:3px 4px!important; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:0;
+    line-height:1.15!important; box-sizing:border-box; overflow:hidden;
+  }
+  #week #players .reserve-label {margin-top:2px!important;line-height:1!important;font-size:9px!important;}
+  @media(max-width:420px){#week #players .player{height:46px!important;min-height:46px!important;max-height:46px!important;}}
 </style>
 </head>
 <body>
@@ -1002,7 +1012,7 @@ function nextThursdays(){const start=new Date(2027,0,1,12),now=new Date();let d=
 function longDate(s){return new Date(s+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}
 function shortDate(s){return new Date(s+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}
 function randomRemark(list){return list[Math.floor(Math.random()*list.length)]}
-function occupancyMessage(n){if(n===0)return {c:'low',t:'Gaat er nog iemand meedoen, of blijft de baan lekker leeg?'};if(n===1)return {c:'low',t:'1 speler: enthousiast begin, nu nog iemand om tegen te spelen.'};if(n===2)return {c:'low',t:'2 spelers: gezellig, maar dit heet voorlopig nog enkelspel.'};if(n===3)return {c:'low',t:'3 spelers: nog één held gezocht en dan kunnen we echt beginnen.'};if(n===4)return {c:'ready',t:'Perfecte bezetting. Niemand hoeft sociaal ongemakkelijk langs de kant te wachten.'};if(n<8)return {c:'busy',t:`${n} spelers: wisselschema nodig. Sterkte met de diplomatie.`};return {c:'ready',t:`${n} spelers: twee banen regelen, of een zeer ambitieuze stoelendans.`}}
+function occupancyMessage(n){if(n===0)return {c:'low',t:'Gaat er nog iemand meedoen, of blijft de baan lekker leeg?'};if(n===1)return {c:'low',t:'1 speler: enthousiast begin, nu nog iemand om tegen te spelen.'};if(n===2)return {c:'low',t:'2 spelers: gezellig, maar dit heet voorlopig nog enkelspel.'};if(n===3)return {c:'low',t:'3 spelers: nog één held gezocht en dan kunnen we echt beginnen.'};if(n===4)return {c:'ready',t:'Perfecte bezetting. Niemand hoeft sociaal ongemakkelijk langs de kant te wachten.'};if(n<8)return {c:'ready',t:`${n} spelers: wisselschema nodig. Sterkte met de diplomatie.`};return {c:'ready',t:`${n} spelers: twee banen regelen, of een zeer ambitieuze stoelendans.`}}
 const scoreJokes=['Stand opgeslagen. Het opscheppen kan beginnen.','Uitslag vastgelegd. De selectieve herinneringen kunnen starten.','Score bewaard. Bezwaar indienen kan bij de glazen wand.','Genoteerd. Videoanalyse blijft gelukkig niet beschikbaar.','De cijfers staan vast. De interpretatie ongetwijfeld niet.'];
 const invalidScoreJokes=['Dat is nog geen volledige set. Eerst uitspelen, dan pas geschiedenis schrijven.','Een set van 2-1 is vooral een veelbelovend begin.','Deze set is niet af. Zelfs onze administratie heeft standaarden.','Ongeldige setstand. Minstens 6 games en normaal 2 verschil, of 7-5 / 7-6.'];
 function isCompleteSet(a,b){if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a===b)return false;const hi=Math.max(a,b),lo=Math.min(a,b);return (hi===6&&lo<=4)||(hi===7&&(lo===5||lo===6))}
@@ -1094,8 +1104,8 @@ function renderSessionCapacity(count){
   bar.setAttribute('aria-valuenow',String(occupied));
   bar.setAttribute('aria-valuetext',`${label}. ${status}.`);
 }
-function renderSession(){sessionCounts[activeSession.id]=participants.length;renderSessionCapacity(participants.length);renderTabs();const orderedParticipants=[...participants].sort((a,b)=>{const ta=a.created_at||'',tb=b.created_at||'';return ta.localeCompare(tb)||String(a.id??'').localeCompare(String(b.id??''))});const reserveNames=new Set(orderedParticipants.slice(4).filter(p=>!p.is_guest).map(p=>p.player_name));const selected=new Set(participants.filter(p=>!p.is_guest).map(p=>p.player_name));$('#players').innerHTML=fixedPlayers.map(n=>`<button class="player ${selected.has(n)?(reserveNames.has(n)?'selected reserve':'selected'):''}" data-name="${n}" ${reserveNames.has(n)?'title="Reserve: vijfde of latere aanmelding"':''}>${n}${reserveNames.has(n)?'<small class="reserve-label">Reserve</small>':''}</button>`).join('')+(isGuest?'':`<button id="guestToggle" class="player guest-player" type="button">+ Gast</button>`);$$('.player[data-name]').forEach(b=>b.onclick=()=>togglePlayer(b.dataset.name));if(!isGuest)$('#guestToggle').onclick=()=>{const row=$('.guest-row');row.classList.toggle('open');$('#guestToggle').classList.toggle('active',row.classList.contains('open'));if(row.classList.contains('open'))setTimeout(()=>$('#guestName').focus(),50)};
- const guests=participants.filter(p=>p.is_guest);const reserveIds=new Set(orderedParticipants.slice(4).filter(p=>p.is_guest).map(p=>String(p.id)));$('#guestList').innerHTML=guests.map(g=>`<button class="guest-chip ${reserveIds.has(String(g.id))?'reserve':''}" data-id="${g.id}" data-label="${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?' · Reserve':''}">✕ ${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?' · Reserve':''}</button>`).join('');if(!isGuest)$$('.guest-chip').forEach(b=>b.onclick=()=>removeGuest(b.dataset.id));$('#counter').textContent=`${participants.length} speler${participants.length==1?'':'s'}`;const occ=occupancyMessage(participants.length);$('#occupancy').className='occupancy '+occ.c;$('#occupancy').textContent=occ.t;
+function renderSession(){sessionCounts[activeSession.id]=participants.length;renderSessionCapacity(participants.length);renderTabs();const orderedParticipants=[...participants].sort((a,b)=>{const ta=a.created_at||'',tb=b.created_at||'';return ta.localeCompare(tb)||String(a.id??'').localeCompare(String(b.id??''))});/* Reserveposities worden bij iedere herlaadbeurt opnieuw bepaald op inschrijfvolgorde. Na afmelding schuift de eerstvolgende reserve automatisch door. */const reserveNumbers=new Map(orderedParticipants.slice(4).map((p,i)=>[String(p.id),i+1]));const reserveNames=new Map(orderedParticipants.slice(4).filter(p=>!p.is_guest).map(p=>[p.player_name,reserveNumbers.get(String(p.id))]));const selected=new Set(participants.filter(p=>!p.is_guest).map(p=>p.player_name));$('#players').innerHTML=fixedPlayers.map(n=>`<button class="player ${selected.has(n)?(reserveNames.has(n)?'selected reserve':'selected'):''}" data-name="${n}" ${reserveNames.has(n)?`title="Reserve ${reserveNames.get(n)}"`:''}>${n}${reserveNames.has(n)?`<small class="reserve-label">Reserve ${reserveNames.get(n)}</small>`:''}</button>`).join('')+(isGuest?'':`<button id="guestToggle" class="player guest-player" type="button">+ Gast</button>`);$$('.player[data-name]').forEach(b=>b.onclick=()=>togglePlayer(b.dataset.name));if(!isGuest)$('#guestToggle').onclick=()=>{const row=$('.guest-row');row.classList.toggle('open');$('#guestToggle').classList.toggle('active',row.classList.contains('open'));if(row.classList.contains('open'))setTimeout(()=>$('#guestName').focus(),50)};
+ const guests=participants.filter(p=>p.is_guest);const reserveIds=new Set(orderedParticipants.slice(4).filter(p=>p.is_guest).map(p=>String(p.id)));$('#guestList').innerHTML=guests.map(g=>`<button class="guest-chip ${reserveIds.has(String(g.id))?'reserve':''}" data-id="${g.id}" data-label="${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}">✕ ${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}</button>`).join('');if(!isGuest)$$('.guest-chip').forEach(b=>b.onclick=()=>removeGuest(b.dataset.id));$('#counter').textContent=`${participants.length} speler${participants.length==1?'':'s'}`;const occ=occupancyMessage(participants.length);$('#occupancy').className='occupancy '+occ.c;$('#occupancy').textContent=occ.t;
  const isMatch=activeSession.session_type==='match';$('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);$('#matchBox').classList.toggle('show',isMatch);if(isMatch)renderMatch();if(isGuest)$$('#sets input,#sets select').forEach(el=>{el.disabled=true});const editable=canEdit();$$('#players button,#trainingBtn,#matchBtn,#addGuest,#guestName,#guestOwner,#guestList button,#saveMatch,#teams select,#sets input,#randomTeams,#balancedTeams').forEach(x=>x.classList.toggle('is-disabled',!editable));let note=$('#lockNote');if(!note){note=document.createElement('div');note.id='lockNote';note.className='locked-note';$('#week').insertBefore(note,$('#week').children[1])}note.classList.toggle('hidden',editable||isGuest);note.textContent='🔒 Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.'}
 async function togglePlayer(name){if(!requireEdit())return;const row=participants.find(p=>p.player_name===name&&!p.is_guest);if(row){if(configured){const {error}=await db.from('participants').delete().eq('id',row.id);if(error)return toast('Dat ging mis. Zelfs uitschrijven lukt vandaag niet.')}else{participants=participants.filter(p=>p.id!==row.id);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}toast(jokesOut[Math.floor(Math.random()*jokesOut.length)].replace('{name}',name))}else{const entry={session_id:activeSession.id,player_name:name,is_guest:false};if(configured){const {error}=await db.from('participants').insert(entry);if(error)return toast('Inschrijving mislukt. De techniek speelt ook op amateurniveau.')}else{entry.id=Date.now();participants.push(entry);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}toast(signupRemark(name))}await loadSession(activeSession.id)}
 async function addGuest(){if(!requireEdit())return;const input=$('#guestName'),name=input.value.trim(),owner=$('#guestOwner').value;if(!name)return toast('Een gast zonder naam is wel héél mysterieus.');if(!fixedPlayers.includes(owner))return toast('Kies eerst welke vaste speler deze gast meeneemt.');const entry={session_id:activeSession.id,player_name:name,is_guest:true,guest_owner:owner};if(configured){const {error}=await db.from('participants').insert(entry);if(error)return toast('Deze gast staat blijkbaar niet op de lijst. Of de database doet moeilijk.')}else{entry.id=Date.now();participants.push(entry);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}input.value='';$('#guestOwner').value='';toast(`Gast ${name} doet mee. Sterkte voor de rest.`);await loadSession(activeSession.id)}
@@ -1212,7 +1222,7 @@ async function makeSessionShareFile(snapshot){
   clone.classList.add('share-export-card');
   clone.querySelector('.mode-switch')?.remove();
   const noteEl=clone.querySelector('#sessionNoteHeadline');
-  if(noteEl){noteEl.hidden=!note;noteEl.textContent=note?'Opmerking: '+note:'';}
+  if(noteEl){noteEl.hidden=!note;noteEl.innerHTML=note?'<strong><em>Opmerking:</em></strong> <em>'+escapeHtml(note).replaceAll('\n','<br>')+'</em>':'';}
   prependSessionShareHeader(doc,clone,type);
   const fill=clone.querySelector('#sessionCapacityFill');
   if(fill)fill.style.transition='none';
@@ -1699,11 +1709,32 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
     save.onclick=async()=>{if(!ipSelect.value||!fixedPlayers.includes(nameSelect.value)){message.textContent='Selecteer een IP-adres en speler.';return}save.disabled=true;const {error}=await db.from('player_ip_links').upsert({ip_address:ipSelect.value,player_name:nameSelect.value},{onConflict:'ip_address'});save.disabled=false;if(error){message.textContent=error.message;return}auditPlayerIpLinks[ipSelect.value]=nameSelect.value;message.textContent='Koppeling opgeslagen in Supabase.';refresh();renderAudit()};
     actions.append(cancel,save);panel.append(title,note,ipLabel,nameLabel,message,actions,linked);overlay.append(panel);document.body.append(overlay);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};refresh();ipSelect.focus();
   }
+  const auditSessionDates=new Map();
+  async function loadAuditSessionDates(){
+    if(!configured||!isAdmin)return;
+    const {data,error}=await db.from('sessions').select('id,session_date');
+    if(!error){auditSessionDates.clear();(data||[]).forEach(x=>auditSessionDates.set(String(x.id),x.session_date));renderAudit()}
+  }
+  function auditDate(r,before,after){
+    const raw=after.session_date||before.session_date||r.session_date||auditSessionDates.get(String(after.session_id??before.session_id??r.session_id));
+    if(!raw)return 'datum onbekend';
+    const d=new Date(String(raw).slice(0,10)+'T12:00:00');
+    return isNaN(d.getTime())?'datum onbekend':d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }
+  function auditDescription(r,before,after){
+    const name=after.player_name||before.player_name||r.player_name||'Speler';
+    const date=auditDate(r,before,after);
+    if(r.category==='registration'||r.table_name==='participants')return r.action==='INSERT'?`${name} aangemeld voor ${date}${after.is_guest===true?' (gast)':''}`:r.action==='DELETE'?`${name} afgemeld voor ${date}`:`Aanmelding van ${name} gewijzigd voor ${date}`;
+    if(r.category==='session'||r.table_name==='sessions')return `Sessie ${r.action==='INSERT'?'aangemaakt':r.action==='DELETE'?'verwijderd':'gewijzigd'} voor ${date}`;
+    if(r.category==='match'||r.table_name==='matches')return `Match ${r.action==='INSERT'?'aangemaakt':r.action==='DELETE'?'verwijderd':'gewijzigd'} voor ${date}`;
+    if(r.category==='score'||r.table_name==='sets')return `Score ${r.action==='INSERT'?'toegevoegd':r.action==='DELETE'?'verwijderd':'gewijzigd'} voor ${date}`;
+    return r.action==='INSERT'?'Nieuw toegevoegd':r.action==='DELETE'?'Verwijderd':'Gewijzigd';
+  }
   let auditPage=0;const auditPerPage=8;
   function renderAudit(){
     if(!isAdmin)return;
     const q=$('#auditSearch').value.trim().toLocaleLowerCase('nl'),type=$('#auditFilter').value,cat=$('#auditCategory').value,from=$('#auditFrom').value,to=$('#auditTo').value;
-    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,r.session_id,r.actor_email,auditActorName(r),eventIp(r),r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
+    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,auditDate(r,r.old_data||{},r.new_data||{}),r.session_id,r.actor_email,auditActorName(r),eventIp(r),r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
     $('#auditSummary').textContent=`${rows.length} gebeurtenissen zichtbaar${auditHasMore?' · laad meer voor oudere gebeurtenissen':''}`;
     const actions={INSERT:'Toegevoegd',UPDATE:'Gewijzigd',DELETE:'Verwijderd'},categories={registration:'Registratie',session:'Sessie',match:'Match',score:'Score',player:'Speler',other:'Overig'};
     const pageCount=Math.max(1,Math.ceil(rows.length/auditPerPage));auditPage=Math.min(auditPage,pageCount-1);
@@ -1713,9 +1744,10 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
       const before=r.old_data||{},after=r.new_data||{};
       const keys=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>!auditHidden.has(k)&&JSON.stringify(before[k])!==JSON.stringify(after[k]));
       const important=keys.filter(k=>!['created_by','updated_by'].includes(k));
-      const summary=r.action==='UPDATE'?`${important.length} ${important.length===1?'veld':'velden'} aangepast`:r.action==='INSERT'?'Nieuw toegevoegd':'Verwijderd';
-      const changes=important.map(k=>`<div class="audit-change"><div class="audit-change-label">${escapeHtml(auditLabels[k]||k.replaceAll('_',' '))}</div><div class="audit-change-values">${r.action!=='INSERT'?`<span class="audit-before">${escapeHtml(auditValue(before[k]))}</span>`:''}${r.action==='UPDATE'?'<span class="audit-arrow">→</span>':''}${r.action!=='DELETE'?`<span class="audit-after">${escapeHtml(auditValue(after[k]))}</span>`:''}</div></div>`).join('');
-      return `<div class="audit-entry ${r.action==='DELETE'?'out':''}"><span class="audit-dot"></span><div class="audit-detail"><div class="audit-entry-title"><span class="audit-action">${actions[r.action]||escapeHtml(r.action)}</span> · <strong>${escapeHtml(r.player_name||after.player_name||before.player_name||categories[r.category]||'Gebeurtenis')}</strong></div><div class="audit-meta">${escapeHtml(categories[r.category]||r.table_name)} · ${escapeHtml(stamp)}<br>${escapeHtml(auditActorName(r))} · IP: ${escapeHtml(eventIp(r)||'Niet vastgelegd bij gebeurtenis')}</div><div class="audit-summary">${summary}</div>${changes?`<div class="audit-changes">${changes}</div>`:''}<button type="button" class="audit-delete" data-audit-id="${escapeHtml(String(r.id))}" aria-label="Gebeurtenis verwijderen">Verwijderen</button></div></div>`;
+      const summary=auditDescription(r,before,after);
+      const visibleKeys=r.action==='UPDATE'?important:important.filter(k=>!['session_id','player_name','is_guest','guest_owner'].includes(k));
+      const changes=visibleKeys.map(k=>`<div class="audit-change"><div class="audit-change-label">${escapeHtml(auditLabels[k]||k.replaceAll('_',' '))}</div><div class="audit-change-values">${r.action!=='INSERT'?`<span class="audit-before">${escapeHtml(auditValue(before[k]))}</span>`:''}${r.action==='UPDATE'?'<span class="audit-arrow">→</span>':''}${r.action!=='DELETE'?`<span class="audit-after">${escapeHtml(auditValue(after[k]))}</span>`:''}</div></div>`).join('');
+      return `<div class="audit-entry ${r.action==='DELETE'?'out':''}"><span class="audit-dot"></span><div class="audit-detail"><div class="audit-entry-title"><span class="audit-action">${actions[r.action]||escapeHtml(r.action)}</span> · <strong>${escapeHtml(categories[r.category]||'Gebeurtenis')}</strong></div><div class="audit-meta">${escapeHtml(categories[r.category]||r.table_name)} · ${escapeHtml(stamp)}<br>${escapeHtml(auditActorName(r))} · IP: ${escapeHtml(eventIp(r)||'Niet vastgelegd bij gebeurtenis')}</div><div class="audit-summary">${escapeHtml(summary)}</div>${changes?`<div class="audit-changes">${changes}</div>`:''}<button type="button" class="audit-delete" data-audit-id="${escapeHtml(String(r.id))}" aria-label="Gebeurtenis verwijderen">Verwijderen</button></div></div>`;
     }).join(''):'<div class="empty">Geen gebeurtenissen gevonden met deze filters.</div>';
     $('#auditPagination').innerHTML=`<button type="button" id="auditPrev" ${auditPage===0?'disabled':''}>‹ Vorige</button><span>Pagina ${auditPage+1} van ${pageCount}</span><button type="button" id="auditNext" ${auditPage>=pageCount-1&&!auditHasMore?'disabled':''}>Volgende ›</button>`;
     $('#auditPrev').onclick=()=>{if(auditPage>0){auditPage--;renderAudit()}};
@@ -1736,7 +1768,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
     try{
       const {data,error}=await db.from('activity_log').select('*').order('id',{ascending:false}).range(auditOffset,auditOffset+auditPageSize-1);
       if(error)throw error;
-      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();if(reset)void loadIpMappings();
+      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();if(reset){void loadIpMappings();void loadAuditSessionDates()}
     }catch(e){console.error('Registratielog:',e);$('#auditList').innerHTML='<div class="empty">Activiteitenlog niet beschikbaar. Controleer of activity_log bestaat en je account leesrechten heeft.</div>'}
     finally{auditBusy=false}
   }
@@ -1812,7 +1844,7 @@ function noteWidget(host,id,kind,archive=false){
 function renderSessionNoteHeadline(){
  const el=document.querySelector('#sessionNoteHeadline');if(!el)return;
  const text=activeSession?.id==null?'':(noteCache.get(noteKey(activeSession.id,'day'))||'').trim();
- el.hidden=!text;el.textContent=text?'Opmerking: '+text:'';
+ el.hidden=!text;el.innerHTML=text?'<strong><em>Opmerking:</em></strong> <em>'+escapeHtml(text).replaceAll('\n','<br>')+'</em>':'';
 }
 async function updateSessionNotes(){
  const id=activeSession?.id;if(id==null)return;document.querySelector('#sessionNoteHeadline').hidden=true;
