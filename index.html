@@ -796,6 +796,13 @@ button:active{transform:scale(.985)}
  .audit-summary{font-size:12px;font-weight:650;margin-top:6px}.audit-friendly-details{margin-top:8px}.audit-friendly-details summary{cursor:pointer;color:var(--green,#24834b);font-weight:650;font-size:12px}.audit-changes{margin-top:8px;display:grid;gap:7px}.audit-change{padding:9px 10px;border-radius:9px;background:rgba(125,145,150,.09)}.audit-change-label{font-size:12px;font-weight:700;text-transform:capitalize;margin-bottom:5px}.audit-change-values{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;overflow-wrap:anywhere}.audit-before{text-decoration:line-through;opacity:.65}.audit-after{font-weight:700;color:#26945a}.audit-arrow{opacity:.6}
 
 #auditPanel .audit-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}#auditPanel .audit-toolbar>input,#auditPanel .audit-toolbar>select{min-width:0;width:100%;box-sizing:border-box}#auditPanel .audit-date-range{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}#auditPanel .audit-date-range label{min-width:0;font-size:12px;font-weight:650;display:grid;gap:5px}#auditPanel .audit-date-range input{min-width:0;width:100%;box-sizing:border-box}#auditAssignName{margin:0 0 12px}.audit-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:12px}.audit-pagination button{border:1px solid #c9d8ed;background:transparent;border-radius:9px;padding:9px;color:inherit;font-weight:650}.audit-pagination button:disabled{opacity:.35}.audit-delete{display:block;margin-top:10px;border:0;background:transparent;color:#b44c4c;font-size:12px;padding:5px 0;cursor:pointer}@media(max-width:380px){#auditPanel .audit-toolbar{grid-template-columns:1fr}#auditPanel .audit-date-range{grid-column:auto}}
+
+.audit-ip-overlay{position:fixed;inset:0;z-index:9999;background:#081c3e99;display:grid;place-items:center;padding:14px}
+.audit-ip-panel{width:min(100%,470px);max-height:90vh;overflow-y:auto;background:#fff;color:#173252;border-radius:18px;padding:20px;box-shadow:0 20px 60px #061b3760}
+.audit-ip-panel h3{margin:0 0 8px;font-size:19px}.audit-ip-panel p{font-size:12px;color:#60738d;line-height:1.5}
+.audit-ip-panel label{display:grid;gap:5px;margin:12px 0;font-size:12px;font-weight:800}.audit-ip-panel select{width:100%;padding:10px;border:1px solid #cdddf2;border-radius:10px;background:#f8fbff;color:#173252}
+.audit-ip-actions{display:flex;justify-content:flex-end;gap:8px;margin:14px 0}.audit-ip-actions button,.audit-ip-link-row button{border:1px solid #cdddf2;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:800}
+.audit-ip-error{color:#ad4040!important}.audit-ip-linked{border-top:1px solid #e5edf7;padding-top:12px;font-size:12px}.audit-ip-link-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -881,7 +888,7 @@ async function registerLoginIp(session){
   const response=await fetch(SUPABASE_URL+'/functions/v1/bright-worker',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:'{}'});
   const result=await response.json().catch(()=>({}));
   if(!response.ok){console.warn('IP-registratie:',response.status,result);if(isAdmin)toast('IP-registratie: '+response.status+' '+(result.error||''));}
-  else{console.info('IP-registratie opgeslagen');if(isAdmin)void loadAuditIpAddresses();}
+  else{console.info('IP-registratie opgeslagen');if(isAdmin)void loadIpMappings();}
  }catch(error){console.warn('IP-registratie niet bereikbaar:',error);if(isAdmin)toast('IP-registratie niet bereikbaar');}
  finally{ipRequestBusy=false}
 }
@@ -1507,21 +1514,54 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
   const auditLabels={player_name:'Speler',session_date:'Sessiedatum',session_id:'Sessie',is_guest:'Gast',guest_owner:'Gast van',score:'Score',status:'Status',type:'Type',name:'Naam',rating:'Sterkte',position:'Positie',photo_url:'Profielfoto',team_a:'Team A',team_b:'Team B',winner:'Winnaar',created_at:'Aangemaakt',updated_at:'Bijgewerkt'};
   const auditHidden=new Set(['id','created_at','updated_at','user_id','actor_id']);
   function auditValue(v){if(v===null||v===undefined||v==='')return 'Niet ingevuld';if(typeof v==='boolean')return v?'Ja':'Nee';if(Array.isArray(v))return v.map(auditValue).join(', ');if(typeof v==='object')return Object.values(v).map(auditValue).join(' · ');return String(v)}
+  let auditIpHistory=[],auditPlayerIpLinks={},auditIpStatus='';
+  function eventIp(r){return String(r.actor_ip||r.ip_address||'').trim()}
   function auditActorName(r){
-    const email=r.actor_email||'';
-    const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');
-    return stored[r.actor_id]||stored[email]|| (email?email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Onbekend');
+    const ip=eventIp(r);
+    return (ip&&auditPlayerIpLinks[ip])||'Niet gekoppeld';
+  }
+  async function loadIpMappings(){
+    if(!isAdmin)return;
+    const [history,links]=await Promise.all([
+      db.from('actor_ip_history').select('actor_id,ip_address,seen_at').order('seen_at',{ascending:false}).limit(1000),
+      db.from('player_ip_links').select('ip_address,player_name')
+    ]);
+    auditIpHistory=history.data||[];
+    auditPlayerIpLinks=Object.fromEntries((links.data||[]).map(r=>[String(r.ip_address),r.player_name]));
+    auditIpStatus=[history.error?.message,links.error?.message].filter(Boolean).join(' · ');
+    renderAudit();
   }
   function assignAuditName(){
-    const key=prompt('E-mailadres of account-ID om een naam aan te koppelen:');if(!key||!key.trim())return;
-    const name=prompt('Welke naam hoort bij dit account?');if(!name||!name.trim())return;
-    const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');stored[key.trim()]=name.trim();localStorage.setItem('padel_audit_names',JSON.stringify(stored));renderAudit();
+    if(!isAdmin)return;
+    document.querySelector('#auditIpDialog')?.remove();
+    const overlay=document.createElement('div');overlay.id='auditIpDialog';overlay.className='audit-ip-overlay';
+    const panel=document.createElement('div');panel.className='audit-ip-panel';
+    const title=document.createElement('h3');title.textContent='IP-adres aan speler koppelen';
+    const note=document.createElement('p');note.textContent='Selecteer een IP uit de registratiehistorie. Een speler mag meerdere IP-adressen hebben. Een IP is geen sluitend bewijs van identiteit.';
+    const ipLabel=document.createElement('label');ipLabel.textContent='IP-adres';
+    const ipSelect=document.createElement('select');ipSelect.innerHTML='<option value="">Selecteer IP-adres</option>';
+    const unique=new Map();
+    for(const row of auditIpHistory){const ip=String(row.ip_address||'');if(ip&&!unique.has(ip))unique.set(ip,row)}
+    for(const row of auditRows){const ip=eventIp(row);if(ip&&!unique.has(ip))unique.set(ip,{ip_address:ip,seen_at:row.created_at})}
+    for(const [ip,row] of unique){const option=document.createElement('option');option.value=ip;option.textContent=ip+' · '+(row.seen_at?new Date(row.seen_at).toLocaleString('nl-NL'):'datum onbekend');ipSelect.append(option)}ipLabel.append(ipSelect);
+    const nameLabel=document.createElement('label');nameLabel.textContent='Geregistreerde speler';
+    const nameSelect=document.createElement('select');nameSelect.innerHTML='<option value="">Selecteer speler</option>';
+    fixedPlayers.forEach(player=>{const option=document.createElement('option');option.value=player;option.textContent=player;nameSelect.append(option)});nameLabel.append(nameSelect);
+    const message=document.createElement('p');message.className='audit-ip-error';
+    const linked=document.createElement('div');linked.className='audit-ip-linked';
+    const refresh=()=>{linked.replaceChildren();const head=document.createElement('strong');head.textContent='Bestaande koppelingen';linked.append(head);for(const [ip,player] of Object.entries(auditPlayerIpLinks)){const row=document.createElement('div');row.className='audit-ip-link-row';const label=document.createElement('span');label.textContent=ip+' → '+player;const remove=document.createElement('button');remove.type='button';remove.textContent='Verwijder';remove.onclick=async()=>{const {error}=await db.from('player_ip_links').delete().eq('ip_address',ip);if(error){message.textContent=error.message;return}delete auditPlayerIpLinks[ip];refresh();renderAudit()};row.append(label,remove);linked.append(row)}};
+    ipSelect.onchange=()=>nameSelect.value=auditPlayerIpLinks[ipSelect.value]||'';
+    const actions=document.createElement('div');actions.className='audit-ip-actions';
+    const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Sluiten';cancel.onclick=()=>overlay.remove();
+    const save=document.createElement('button');save.type='button';save.textContent='Koppelen';save.className='primary';
+    save.onclick=async()=>{if(!ipSelect.value||!fixedPlayers.includes(nameSelect.value)){message.textContent='Selecteer een IP-adres en speler.';return}save.disabled=true;const {error}=await db.from('player_ip_links').upsert({ip_address:ipSelect.value,player_name:nameSelect.value},{onConflict:'ip_address'});save.disabled=false;if(error){message.textContent=error.message;return}auditPlayerIpLinks[ipSelect.value]=nameSelect.value;message.textContent='Koppeling opgeslagen in Supabase.';refresh();renderAudit()};
+    actions.append(cancel,save);panel.append(title,note,ipLabel,nameLabel,message,actions,linked);overlay.append(panel);document.body.append(overlay);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};refresh();ipSelect.focus();
   }
   let auditPage=0;const auditPerPage=8;
   function renderAudit(){
     if(!isAdmin)return;
     const q=$('#auditSearch').value.trim().toLocaleLowerCase('nl'),type=$('#auditFilter').value,cat=$('#auditCategory').value,from=$('#auditFrom').value,to=$('#auditTo').value;
-    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,r.session_id,r.actor_email,r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
+    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,r.session_id,r.actor_email,auditActorName(r),eventIp(r),r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
     $('#auditSummary').textContent=`${rows.length} gebeurtenissen zichtbaar${auditHasMore?' · laad meer voor oudere gebeurtenissen':''}`;
     const actions={INSERT:'Toegevoegd',UPDATE:'Gewijzigd',DELETE:'Verwijderd'},categories={registration:'Registratie',session:'Sessie',match:'Match',score:'Score',player:'Speler',other:'Overig'};
     const pageCount=Math.max(1,Math.ceil(rows.length/auditPerPage));auditPage=Math.min(auditPage,pageCount-1);
@@ -1533,7 +1573,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
       const important=keys.filter(k=>!['created_by','updated_by'].includes(k));
       const summary=r.action==='UPDATE'?`${important.length} ${important.length===1?'veld':'velden'} aangepast`:r.action==='INSERT'?'Nieuw toegevoegd':'Verwijderd';
       const changes=important.map(k=>`<div class="audit-change"><div class="audit-change-label">${escapeHtml(auditLabels[k]||k.replaceAll('_',' '))}</div><div class="audit-change-values">${r.action!=='INSERT'?`<span class="audit-before">${escapeHtml(auditValue(before[k]))}</span>`:''}${r.action==='UPDATE'?'<span class="audit-arrow">→</span>':''}${r.action!=='DELETE'?`<span class="audit-after">${escapeHtml(auditValue(after[k]))}</span>`:''}</div></div>`).join('');
-      return `<div class="audit-entry ${r.action==='DELETE'?'out':''}"><span class="audit-dot"></span><div class="audit-detail"><div><span class="audit-action">${actions[r.action]||escapeHtml(r.action)}</span> · <strong>${escapeHtml(r.player_name||after.player_name||before.player_name||categories[r.category]||'Gebeurtenis')}</strong></div><div class="audit-meta">${escapeHtml(categories[r.category]||r.table_name)} · ${escapeHtml(stamp)}<br>${escapeHtml(auditActorName(r))}</div><div class="audit-summary">${summary}</div>${changes?`<div class="audit-changes">${changes}</div>`:''}<button type="button" class="audit-delete" data-audit-id="${escapeHtml(String(r.id))}" aria-label="Gebeurtenis verwijderen">Verwijderen</button></div></div>`;
+      return `<div class="audit-entry ${r.action==='DELETE'?'out':''}"><span class="audit-dot"></span><div class="audit-detail"><div><span class="audit-action">${actions[r.action]||escapeHtml(r.action)}</span> · <strong>${escapeHtml(r.player_name||after.player_name||before.player_name||categories[r.category]||'Gebeurtenis')}</strong></div><div class="audit-meta">${escapeHtml(categories[r.category]||r.table_name)} · ${escapeHtml(stamp)}<br>${escapeHtml(auditActorName(r))} · IP: ${escapeHtml(eventIp(r)||'Niet vastgelegd bij gebeurtenis')}</div><div class="audit-summary">${summary}</div>${changes?`<div class="audit-changes">${changes}</div>`:''}<button type="button" class="audit-delete" data-audit-id="${escapeHtml(String(r.id))}" aria-label="Gebeurtenis verwijderen">Verwijderen</button></div></div>`;
     }).join(''):'<div class="empty">Geen gebeurtenissen gevonden met deze filters.</div>';
     $('#auditPagination').innerHTML=`<button type="button" id="auditPrev" ${auditPage===0?'disabled':''}>‹ Vorige</button><span>Pagina ${auditPage+1} van ${pageCount}</span><button type="button" id="auditNext" ${auditPage>=pageCount-1&&!auditHasMore?'disabled':''}>Volgende ›</button>`;
     $('#auditPrev').onclick=()=>{if(auditPage>0){auditPage--;renderAudit()}};
@@ -1554,7 +1594,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
     try{
       const {data,error}=await db.from('activity_log').select('*').order('id',{ascending:false}).range(auditOffset,auditOffset+auditPageSize-1);
       if(error)throw error;
-      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();
+      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();if(reset)void loadIpMappings();
     }catch(e){console.error('Registratielog:',e);$('#auditList').innerHTML='<div class="empty">Activiteitenlog niet beschikbaar. Controleer of activity_log bestaat en je account leesrechten heeft.</div>'}
     finally{auditBusy=false}
   }
