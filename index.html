@@ -994,6 +994,18 @@ button:active{transform:scale(.985)}
   #week .signup-card .occupancy-note-row #occupancy{min-height:54px!important;}
   #week .signup-card .occupancy-note-row #dayNote:not(.expanded){min-height:54px!important;}
   #week .date-carousel{margin-bottom:5px!important;}
+
+/* Archive: date tile with session ribbon, no registration pills */
+#history .history-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px;align-items:start;margin:9px 0;padding:11px!important;border:1px solid #e0e9f5;border-radius:15px;background:#f8fbff;box-shadow:0 3px 10px #084dae0a}
+#history .archive-date-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;height:69px;border-radius:12px;background:#fff;border:1px solid #dce6f3;color:#084dae;overflow:hidden;padding-top:11px}
+#history .archive-date-tile b{font-size:9px;line-height:1;font-weight:900}#history .archive-date-tile strong{font-size:23px;line-height:1;font-weight:950}
+#history .archive-session-label{position:absolute;bottom:1px;left:1px;right:1px;background:#1264d8;color:#fff;text-align:center;padding:3px 1px;border-radius:0 0 10px 10px;font-size:8px;font-weight:900}
+#history .archive-date-tile.match .archive-session-label{background:#bf2f45}
+#history .archive-content{min-width:0}#history .archive-kind{font-size:13px;font-weight:900;color:#0755b8}#history .archive-kind.match{color:#b52c42}
+#history .archive-full-date{font-size:11px;color:#72839a;margin-top:4px}#history .history-players{font-size:12px!important;margin-top:7px!important;line-height:1.5!important}
+#history .archive-demo{font-size:10px;color:#806000;background:#fff4d6;border-radius:6px;padding:3px 6px;margin-left:6px}
+#history .history-item>.archive-note,#history .history-item>.history-score,#history .history-item>.score-missing,#history .history-item>.history-fix{grid-column:1/-1}
+@media(max-width:360px){#history .history-item{grid-template-columns:58px minmax(0,1fr);gap:8px;padding:9px!important}}
 </style>
 </head>
 <body>
@@ -1028,7 +1040,7 @@ button:active{transform:scale(.985)}
         <div id="sessionNoteHeadline" class="session-note-headline" hidden></div><div class="segmented mode-switch"><button id="trainingBtn" class="active" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 29C9 22 10 12 16 7c6-5 16-4 20 2 5 7 1 17-8 21l-4 3-7-4Z"/><path d="m18 30-9 10 4 4 10-10"/><path d="m11 38 4 4"/><circle cx="20" cy="13" r=".7" fill="currentColor"/><circle cx="27" cy="12" r=".7" fill="currentColor"/><circle cx="32" cy="17" r=".7" fill="currentColor"/><circle cx="17" cy="20" r=".7" fill="currentColor"/><circle cx="24" cy="19" r=".7" fill="currentColor"/><circle cx="29" cy="24" r=".7" fill="currentColor"/><circle cx="21" cy="26" r=".7" fill="currentColor"/><circle cx="26" cy="7" r=".7" fill="currentColor"/></g><circle cx="37" cy="37" r="8" stroke="currentColor" stroke-width="2.2"/><path d="m32 42 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Training</span></button><button id="matchBtn" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20v12c0 9-4 14-10 14s-10-5-10-14V8Z"/><path d="M14 12H7v5c0 7 4 11 11 11M34 12h7v5c0 7-4 11-11 11M24 34v7M16 43h16"/></g><path d="m24 12 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L24 12Z" fill="currentColor"/></svg><span>Match</span></button></div>
       </div>
       <div class="card signup-card">
-        <div class="section-head"><h2>Wie doet mee?</h2><span id="counter" class="counter">0 spelers</span></div>
+        <div class="section-head"><h2>Wie doet mee?</h2></div>
         <p class="signup-help">Tik op een naam om aan of af te melden.</p><p class="guest-only-help" hidden>Aanmeldingen bekijken · Gastmodus</p><div id="players" class="players"></div>
         <div class="guest-row"><input id="guestName" maxlength="30" placeholder="Naam van de heldhaftige gast"><select id="guestOwner" aria-label="Gast aangemeld door"><option value="">Van wie is de gast?</option></select><button id="addGuest" class="primary" aria-label="Gast toevoegen">+ Gast</button></div>
         <div id="guestList" class="guest-list"></div><div class="occupancy-note-row"><div id="occupancy" class="occupancy low"></div><div id="dayNote" class="session-note compact-note"></div></div><div class="copy-center"><button id="copyPlayers" class="copy-btn wa-invite-btn" type="button" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.6 17.2L1 23l6-1.6A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.93.95-3.45-.23-.36A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54c-.19 0-.49.07-.74.35-.26.28-.98.96-.98 2.33s1 2.7 1.14 2.89c.14.19 1.97 3 4.77 4.2.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.25-.19-.53-.33Z"/></svg><span class="wa-invite-text"><strong>Deel via WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
@@ -1157,7 +1169,7 @@ function renderSessionCapacity(count){
   }
   const places=4,occupied=Math.min(places,count),open=places-occupied,reserves=count-occupied;
   const label=`${occupied} van de ${places} spelers`;
-  const status=reserves?`${reserves} reserve${reserves===1?'':'s'}`:open===0?'Vol':open===1?'Nog 1 plek vrij':`Nog ${open} plekken vrij`;
+  const status=reserves?`+${reserves} ${reserves===1?'reserve':'reserves'}`:open===0?'Vol':open===1?'Nog 1 plek vrij':`Nog ${open} plekken vrij`;
   $('#sessionCapacityCount').textContent=label;
   $('#sessionCapacityStatus').textContent=status;
   capacityBox.style.setProperty('--fill-color',occupied===0?'#ed8b51':occupied===1?'#f1a23f':occupied===2?'#e6c342':occupied===3?'#94c94a':'#25b342');
@@ -1166,7 +1178,7 @@ function renderSessionCapacity(count){
   bar.setAttribute('aria-valuetext',`${label}. ${status}.`);
 }
 function renderSession(){sessionCounts[activeSession.id]=participants.length;renderSessionCapacity(participants.length);renderTabs();const orderedParticipants=[...participants].sort((a,b)=>{const ta=a.created_at||'',tb=b.created_at||'';return ta.localeCompare(tb)||String(a.id??'').localeCompare(String(b.id??''))});/* Reserveposities worden bij iedere herlaadbeurt opnieuw bepaald op inschrijfvolgorde. Na afmelding schuift de eerstvolgende reserve automatisch door. */const reserveNumbers=new Map(orderedParticipants.slice(4).map((p,i)=>[String(p.id),i+1]));const reserveNames=new Map(orderedParticipants.slice(4).filter(p=>!p.is_guest).map(p=>[p.player_name,reserveNumbers.get(String(p.id))]));const selected=new Set(participants.filter(p=>!p.is_guest).map(p=>p.player_name));$('#players').innerHTML=fixedPlayers.map(n=>`<button class="player ${selected.has(n)?(reserveNames.has(n)?'selected reserve':'selected'):''}" data-name="${n}" ${reserveNames.has(n)?`title="Reserve ${reserveNames.get(n)}"`:''}>${n}${reserveNames.has(n)?`<small class="reserve-label">Reserve ${reserveNames.get(n)}</small>`:''}</button>`).join('')+(isGuest?'':`<button id="guestToggle" class="player guest-player" type="button">+ Gast</button>`);$$('.player[data-name]').forEach(b=>b.onclick=()=>togglePlayer(b.dataset.name));if(!isGuest)$('#guestToggle').onclick=()=>{const row=$('.guest-row');row.classList.toggle('open');$('#guestToggle').classList.toggle('active',row.classList.contains('open'));if(row.classList.contains('open'))setTimeout(()=>$('#guestName').focus(),50)};
- const guests=participants.filter(p=>p.is_guest);const reserveIds=new Set(orderedParticipants.slice(4).filter(p=>p.is_guest).map(p=>String(p.id)));$('#guestList').innerHTML=guests.map(g=>`<button class="guest-chip ${reserveIds.has(String(g.id))?'reserve':''}" data-id="${g.id}" data-label="${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}">✕ ${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}</button>`).join('');if(!isGuest)$$('.guest-chip').forEach(b=>b.onclick=()=>removeGuest(b.dataset.id));$('#counter').textContent=`${participants.length} speler${participants.length==1?'':'s'}`;const occ=occupancyMessage(participants.length);$('#occupancy').className='occupancy '+occ.c;$('#occupancy').textContent=occ.t;
+ const guests=participants.filter(p=>p.is_guest);const reserveIds=new Set(orderedParticipants.slice(4).filter(p=>p.is_guest).map(p=>String(p.id)));$('#guestList').innerHTML=guests.map(g=>`<button class="guest-chip ${reserveIds.has(String(g.id))?'reserve':''}" data-id="${g.id}" data-label="${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}">✕ ${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}</button>`).join('');if(!isGuest)$$('.guest-chip').forEach(b=>b.onclick=()=>removeGuest(b.dataset.id));const occ=occupancyMessage(participants.length);$('#occupancy').className='occupancy '+occ.c;$('#occupancy').textContent=occ.t;
  const isMatch=activeSession.session_type==='match';$('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);$('#matchBox').classList.toggle('show',isMatch);if(isMatch)renderMatch();if(isGuest)$$('#sets input,#sets select').forEach(el=>{el.disabled=true});const editable=canEdit();$$('#players button,#trainingBtn,#matchBtn,#addGuest,#guestName,#guestOwner,#guestList button,#saveMatch,#teams select,#sets input,#randomTeams,#balancedTeams').forEach(x=>x.classList.toggle('is-disabled',!editable));let note=$('#lockNote');if(!note){note=document.createElement('div');note.id='lockNote';note.className='locked-note';$('#week').insertBefore(note,$('#week').children[1])}note.classList.toggle('hidden',editable||isGuest);note.textContent='🔒 Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.'}
 async function togglePlayer(name){if(!requireEdit())return;const row=participants.find(p=>p.player_name===name&&!p.is_guest);if(row){if(configured){const {error}=await db.from('participants').delete().eq('id',row.id);if(error)return toast('Dat ging mis. Zelfs uitschrijven lukt vandaag niet.')}else{participants=participants.filter(p=>p.id!==row.id);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}toast(jokesOut[Math.floor(Math.random()*jokesOut.length)].replace('{name}',name))}else{const entry={session_id:activeSession.id,player_name:name,is_guest:false};if(configured){const {error}=await db.from('participants').insert(entry);if(error)return toast('Inschrijving mislukt. De techniek speelt ook op amateurniveau.')}else{entry.id=Date.now();participants.push(entry);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}toast(signupRemark(name))}await loadSession(activeSession.id)}
 async function addGuest(){if(!requireEdit())return;const input=$('#guestName'),name=input.value.trim(),owner=$('#guestOwner').value;if(!name)return toast('Een gast zonder naam is wel héél mysterieus.');if(!fixedPlayers.includes(owner))return toast('Kies eerst welke vaste speler deze gast meeneemt.');const entry={session_id:activeSession.id,player_name:name,is_guest:true,guest_owner:owner};if(configured){const {error}=await db.from('participants').insert(entry);if(error)return toast('Deze gast staat blijkbaar niet op de lijst. Of de database doet moeilijk.')}else{entry.id=Date.now();participants.push(entry);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}input.value='';$('#guestOwner').value='';toast(`Gast ${name} doet mee. Sterkte voor de rest.`);await loadSession(activeSession.id)}
@@ -1711,14 +1723,13 @@ function renderHistory(){
   $$('.archive-tab').forEach(b=>{const on=b.dataset.archive===archiveMode;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
   const today=lbToday();
   const filtered=historyRecords.filter(r=>(archiveMode==='past'?r.iso<today:(r.iso>=today&&r.names.length>0))&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
-  $('#historyList').innerHTML=filtered.length?filtered.map(r=>`<div class="history-item">
-    <div class="history-type">${r.type==='match'?'🏆 Match':'🎾 Training'} · ${r.iso<today?'Gespeeld':'Gepland'}</div>
-    <div class="history-date">${escapeHtml(r.date)}</div>
-    <div class="history-players"><strong>${r.names.length} ${r.names.length===1?'aanmelding':'aanmeldingen'}</strong> · ${escapeHtml(r.names.join(', ')||'Nog niemand aangemeld')}</div>
+  $('#historyList').innerHTML=filtered.length?filtered.map(r=>{const d=new Date(r.iso+'T12:00:00'),month=d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase(),day=String(d.getDate()).padStart(2,'0');return `<div class="history-item">
+    <div class="archive-date-tile ${r.type==='match'?'match':''}"><b>${month}</b><strong>${day}</strong><span class="archive-session-label">Sessie ${r.sessionNumber||1}</span></div>
+    <div class="archive-content"><div class="archive-kind ${r.type==='match'?'match':''}">${r.type==='match'?'🏆 Match':'🎾 Training'}${r.demo?'<span class="archive-demo">Voorbeeld</span>':''}</div><div class="archive-full-date">${escapeHtml(r.date)}</div><div class="history-players">${escapeHtml(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>4?` · +${r.names.length-4} ${r.names.length===5?'reserve':'reserves'}`:''}</div></div>
     ${r.scores.length?`<div class="history-score">Stand: ${escapeHtml(r.scores.join(' · '))}</div>`:''}
     ${r.missing&&r.iso<today?'<div class="score-missing">⚠ Stand nog niet ingevuld</div>':''}
-    ${isAdmin&&r.iso<today?`<button type="button" class="history-fix" data-session="${escapeHtml(r.id)}">${r.missing?'＋ Stand invullen':'✏️ Aanpassen'}</button>`:''}
-  </div>`).join(''):'<div class="empty">Geen sessies gevonden.</div>';
+    ${isAdmin&&r.iso<today&&!r.demo?`<button type="button" class="history-fix" data-session="${escapeHtml(r.id)}">${r.missing?'Stand invullen':'Aanpassen'}</button>`:''}
+  </div>`}).join(''):'<div class="empty">Geen sessies gevonden.</div>';
   $$('.history-fix').forEach(b=>b.onclick=()=>openAdminSession(b.dataset.session));
 }
 $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!isAdmin)return;archiveMode=b.dataset.archive;renderHistory();if(archiveMode==='audit')loadAudit(true)});
@@ -1838,7 +1849,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
   if(!configured){$('#historyList').innerHTML='<div class="empty">Koppel Supabase om alle sessies te bekijken.</div>';return}
   const {data:ss,error}=await db.from('sessions').select('*').order('session_date',{ascending:true});
   if(error){toast('Archief kon niet worden geladen.');return}
-  if(!ss?.length){historyRecords=[];renderHistory();return}
+  if(!ss?.length){historyRecords=[{id:'demo-history-only',sessionNumber:1,iso:'2026-12-03',type:'match',date:longDate('2026-12-03'),names:['Jaap','Edwin','Baris','Erik','Mick','Bas'],scores:['6-4','7-5'],missing:false,demo:true,search:'voorbeeld match 2026-12-03'}];renderHistory();return}
   const ids=ss.map(s=>s.id),ps=[],ms=[];
   // Batch queries to avoid oversized IN filters; retain all historical and future sessions.
   for(let i=0;i<ids.length;i+=100){const chunk=ids.slice(i,i+100);const [pr,mr]=await Promise.all([db.from('participants').select('*').in('session_id',chunk),db.from('matches').select('*').in('session_id',chunk)]);if(pr.error||mr.error){toast('Aanmeldingen konden niet volledig worden geladen.');return}ps.push(...(pr.data||[]));ms.push(...(mr.data||[]))}
@@ -1848,13 +1859,14 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
   ps.forEach(p=>{if(!playersBySession.has(p.session_id))playersBySession.set(p.session_id,[]);playersBySession.get(p.session_id).push(p)});
   ms.forEach(m=>matchesBySession.set(m.session_id,m));
   allSets.forEach(x=>{if(!setsByMatch.has(x.match_id))setsByMatch.set(x.match_id,[]);setsByMatch.get(x.match_id).push(x)});
-  historyRecords=ss.map(s=>{
+  historyRecords=ss.map((s,sessionIndex)=>{
     const names=(playersBySession.get(s.id)||[]).sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||'')).map(p=>p.player_name);
     const m=matchesBySession.get(s.id),scores=m?(setsByMatch.get(m.id)||[]).filter(x=>isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number).map(x=>`${x.team1_score}-${x.team2_score}`):[];
     const type=s.session_type==='match'?'match':'training',date=longDate(s.session_date);
     const teams=m?[m.team1_player1,m.team1_player2,m.team2_player1,m.team2_player2]:[];
-    return {id:s.id,iso:s.session_date,type,date,names,scores,missing:type==='match'&&!scores.length,search:[date,s.session_date,type,...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')};
+    return {id:s.id,sessionNumber:sessionIndex+1,iso:s.session_date,type,date,names,scores,missing:type==='match'&&!scores.length,search:[date,s.session_date,type,...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')};
   }).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
+  historyRecords.push({id:'demo-history-only',sessionNumber:1,iso:'2026-12-03',type:'match',date:longDate('2026-12-03'),names:['Jaap','Edwin','Baris','Erik','Mick','Bas'],scores:['6-4','7-5'],missing:false,demo:true,search:'voorbeeld match jaap edwin baris erik mick bas 2026-12-03'});
   renderHistory();
 }
 function subscribe(){if(!configured)return;db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},async()=>{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},()=>{if(isAdmin&&archiveMode==='audit')loadAudit(true)}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>activeSession&&loadSession(activeSession.id)).subscribe()}
@@ -1924,7 +1936,7 @@ renderHistory=function(){originalRenderHistory();if(archiveMode!=='past')return;
  document.querySelectorAll('#historyList .history-item').forEach((item,index)=>{
   const today=lbToday(),filter=document.querySelector('#historyFilter').value,q=document.querySelector('#historySearch').value.trim().toLocaleLowerCase('nl');
   const rows=historyRecords.filter(r=>(archiveMode==='past'?r.iso<today:r.iso>=today&&r.names.length>0)&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
-  const record=rows[index];if(!record)return;
+  const record=rows[index];if(!record||record.demo)return;
   const holder=document.createElement('div');holder.className='archive-note';item.append(holder);
   const kind='day';noteWidget(holder,record.id,kind,true);
   fetchNote(record.id,kind).then(()=>{if(holder.isConnected)noteWidget(holder,record.id,kind,true)});
