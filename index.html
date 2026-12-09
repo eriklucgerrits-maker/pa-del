@@ -796,24 +796,6 @@ button:active{transform:scale(.985)}
  .audit-summary{font-size:12px;font-weight:650;margin-top:6px}.audit-friendly-details{margin-top:8px}.audit-friendly-details summary{cursor:pointer;color:var(--green,#24834b);font-weight:650;font-size:12px}.audit-changes{margin-top:8px;display:grid;gap:7px}.audit-change{padding:9px 10px;border-radius:9px;background:rgba(125,145,150,.09)}.audit-change-label{font-size:12px;font-weight:700;text-transform:capitalize;margin-bottom:5px}.audit-change-values{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;overflow-wrap:anywhere}.audit-before{text-decoration:line-through;opacity:.65}.audit-after{font-weight:700;color:#26945a}.audit-arrow{opacity:.6}
 
 #auditPanel .audit-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}#auditPanel .audit-toolbar>input,#auditPanel .audit-toolbar>select{min-width:0;width:100%;box-sizing:border-box}#auditPanel .audit-date-range{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}#auditPanel .audit-date-range label{min-width:0;font-size:12px;font-weight:650;display:grid;gap:5px}#auditPanel .audit-date-range input{min-width:0;width:100%;box-sizing:border-box}#auditAssignName{margin:0 0 12px}.audit-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:12px}.audit-pagination button{border:1px solid #c9d8ed;background:transparent;border-radius:9px;padding:9px;color:inherit;font-weight:650}.audit-pagination button:disabled{opacity:.35}.audit-delete{display:block;margin-top:10px;border:0;background:transparent;color:#b44c4c;font-size:12px;padding:5px 0;cursor:pointer}@media(max-width:380px){#auditPanel .audit-toolbar{grid-template-columns:1fr}#auditPanel .audit-date-range{grid-column:auto}}
-
-/* Compact audit filter layout */
-#auditPanel .audit-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:10px 0!important}
-#auditPanel .audit-toolbar input,#auditPanel .audit-toolbar select{padding:7px 8px!important;min-height:35px!important;font-size:11px!important;border-radius:9px!important}
-#auditPanel .audit-date-range{grid-column:1/-1!important;gap:7px!important}
-#auditPanel .audit-date-range label{font-size:10px!important;gap:3px!important}
-#auditAssignName{font-size:11px!important;padding:8px 10px!important;margin-bottom:8px!important}
-#auditPanel .audit-entry{padding:8px 0!important;gap:7px!important}
-#auditPanel .audit-meta,#auditPanel .audit-summary{font-size:10px!important;line-height:1.4!important;margin-top:3px!important}
-#auditPanel .audit-changes{margin-top:5px!important;gap:4px!important}
-#auditPanel .audit-change{padding:6px 8px!important;border-radius:8px!important}
-.audit-link-overlay{position:fixed;inset:0;z-index:9999;background:#081c3e99;display:grid;place-items:center;padding:16px}
-.audit-link-panel{width:min(100%,410px);background:#fff;color:#173252;border-radius:18px;padding:20px;box-shadow:0 20px 60px #061b3760}
-.audit-link-panel h3{margin:0 0 6px;font-size:19px}.audit-link-panel p{font-size:12px;color:#60738d;line-height:1.5}
-.audit-link-panel label{display:grid;gap:5px;margin:12px 0;font-size:12px;font-weight:700}
-.audit-link-panel select{width:100%;min-width:0;padding:10px;border:1px solid #cdddf2;border-radius:10px;background:#f8fbff;color:#173252}
-.audit-link-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.audit-link-actions button{border:1px solid #cdddf2;border-radius:10px;padding:10px;font-size:12px;font-weight:700}
-.audit-link-error{color:#b53b3b!important}
 </style>
 </head>
 <body>
@@ -891,6 +873,29 @@ function canEdit(){return isAdmin||!isPastSession()}
 function requireEdit(){if(canEdit())return true;toast('Deze sessie staat vast. Alleen de admin mag nog aan het verleden sleutelen.');return false}
 async function signIn(){const username=$('#loginUsername').value.trim().toLowerCase(),password=$('#loginPassword').value;$('#loginError').textContent='';if(!username||!password){$('#loginError').textContent='Vul gebruikersnaam en wachtwoord in.';return}$('#loginBtn').disabled=true;$('#loginBtn').textContent='Bezig…';const {data:email,error:lookupError}=await db.rpc('login_email_for_username',{p_username:username});if(lookupError||!email){$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen';$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.';return}const {error}=await db.auth.signInWithPassword({email,password});$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen';if(error)$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.'}
 async function signOut(){await db.auth.signOut()}
+let auditIpRequestInFlight=false;
+async function registerLoginIp(session){
+  if(!session?.access_token||auditIpRequestInFlight)return;
+  auditIpRequestInFlight=true;
+  try{
+    const response=await fetch(`${SUPABASE_URL}/functions/v1/audit-ip`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${session.access_token}`},
+      body:'{}'
+    });
+    const body=await response.json().catch(()=>({}));
+    if(!response.ok){
+      const message=body.error||body.message||response.statusText;
+      console.warn('audit-ip registratie mislukt:',response.status,message);
+      if(isAdmin)toast(`IP-registratie: ${response.status} ${message}`);
+      return;
+    }
+    console.info('audit-ip registratie gelukt');
+  }catch(error){
+    console.warn('audit-ip niet bereikbaar:',error);
+    if(isAdmin)toast('IP-registratie niet bereikbaar');
+  }finally{auditIpRequestInFlight=false}
+}
 async function setAuth(session){currentUser=session?.user||null;if(!currentUser){$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');return}const {data}=await db.rpc('is_admin');isAdmin=data===true;$('#auditTab').classList.toggle('hidden',!isAdmin);if(!isAdmin&&archiveMode==='audit')archiveMode='future';$('#footerRole').textContent=isAdmin?'Admin':'Groepsaccount';$('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await startApp()}
 async function openAdminSession(id){if(!isAdmin)return;let s=sessions.find(x=>x.id==id);if(!s){const r=await db.from('sessions').select('*').eq('id',id).single();s=r.data;if(s)sessions.push(s)}if(s){$$('.nav button,.view').forEach(x=>x.classList.remove('active'));$('.nav button[data-view="week"]').classList.add('active');$('#week').classList.add('active');await loadSession(id);window.scrollTo({top:0,behavior:'smooth'});toast('Adminmodus: oude sessie geopend. Voorzichtig, dit is historisch bewijsmateriaal.')}}
 
@@ -1513,81 +1518,22 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
   const auditLabels={player_name:'Speler',session_date:'Sessiedatum',session_id:'Sessie',is_guest:'Gast',guest_owner:'Gast van',score:'Score',status:'Status',type:'Type',name:'Naam',rating:'Sterkte',position:'Positie',photo_url:'Profielfoto',team_a:'Team A',team_b:'Team B',winner:'Winnaar',created_at:'Aangemaakt',updated_at:'Bijgewerkt'};
   const auditHidden=new Set(['id','created_at','updated_at','user_id','actor_id']);
   function auditValue(v){if(v===null||v===undefined||v==='')return 'Niet ingevuld';if(typeof v==='boolean')return v?'Ja':'Nee';if(Array.isArray(v))return v.map(auditValue).join(', ');if(typeof v==='object')return Object.values(v).map(auditValue).join(' · ');return String(v)}
-  let auditNameMap={},auditIpMap={},auditIpStatus='';
   function auditActorName(r){
-    const key=String(r.actor_id||'');
-    return auditNameMap[key]||'Niet gekoppeld';
+    const email=r.actor_email||'';
+    const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');
+    return stored[r.actor_id]||stored[email]|| (email?email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Onbekend');
   }
-  async function loadAuditNames(){
-    if(!isAdmin)return;
-    const {data,error}=await db.from('audit_player_names').select('actor_id,player_name');
-    if(error){console.warn('Accountkoppelingen:',error);toast('Accountkoppelingen niet beschikbaar: controleer tabel en RLS.');return}
-    auditNameMap=Object.fromEntries((data||[]).map(r=>[String(r.actor_id),r.player_name]));renderAudit();
-  }
-  async function loadAuditIps(){
-    if(!isAdmin)return;
-    const {data,error}=await db.from('actor_ip_sessions').select('*').order('created_at',{ascending:false}).limit(500);
-    if(error){auditIpStatus='IP-tabel niet leesbaar: '+error.message;console.warn(auditIpStatus);renderAudit();return}
-    auditIpMap={};
-    for(const row of data||[]){
-      const id=String(row.actor_id||row.user_id||'');
-      const ip=row.ip_address||row.actor_ip||row.ip||'';
-      if(id&&ip&&!auditIpMap[id])auditIpMap[id]=String(ip);
-    }
-    auditIpStatus=(data||[]).length?'':'Nog geen IP-registraties gevonden';renderAudit();
-  }
-  async function registerAuditIp(){
-    if(!currentUser||!db)return;
-    try{
-      const {data:{session}}=await db.auth.getSession();
-      if(!session?.access_token)throw new Error('Geen geldige sessie');
-      const response=await fetch(SUPABASE_URL+'/functions/v1/audit-ip',{
-        method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},
-        body:JSON.stringify({})
-      });
-      if(!response.ok)throw new Error('HTTP '+response.status+': '+(await response.text()).slice(0,220));
-      auditIpStatus='IP-registratie verzonden';
-      if(isAdmin)await loadAuditIps();
-    }catch(error){auditIpStatus='IP-registratie mislukt: '+error.message;console.warn(auditIpStatus);if(isAdmin)renderAudit()}
-  }
-  async function assignAuditName(){
-    if(!isAdmin)return;
-    const accounts=new Map();
-    auditRows.forEach(r=>{const id=String(r.actor_id||'').trim();if(id&&!accounts.has(id))accounts.set(id,String(r.actor_email||'')||id)});
-    const old=document.querySelector('#auditLinkDialog');if(old)old.remove();
-    const overlay=document.createElement('div');overlay.id='auditLinkDialog';overlay.className='audit-link-overlay';
-    const panel=document.createElement('div');panel.className='audit-link-panel';
-    const title=document.createElement('h3');title.textContent='Account aan naam koppelen';
-    const hint=document.createElement('p');hint.textContent='Kies een account uit het log en een van de zeven vaste spelers.';
-    const accountLabel=document.createElement('label');accountLabel.textContent='Account';
-    const account=document.createElement('select');account.innerHTML='<option value="">Selecteer account</option>';
-    [...accounts].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([id,email])=>{const option=document.createElement('option');option.value=id;option.textContent=email===id?id:email+' ('+id.slice(0,8)+')';account.append(option)});accountLabel.append(account);
-    const nameLabel=document.createElement('label');nameLabel.textContent='Geregistreerde speler';
-    const name=document.createElement('select');name.innerHTML='<option value="">Selecteer speler</option>';
-    fixedPlayers.forEach(player=>{const option=document.createElement('option');option.value=player;option.textContent=player;name.append(option)});nameLabel.append(name);
-    const message=document.createElement('p');message.className='audit-link-error';
-    const actions=document.createElement('div');actions.className='audit-link-actions';
-    const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Annuleren';cancel.onclick=()=>overlay.remove();
-    const save=document.createElement('button');save.type='button';save.textContent='Opslaan';save.className='primary';
-    account.onchange=()=>name.value=auditNameMap[account.value]||'';
-    save.onclick=async()=>{
-      if(!account.value||!fixedPlayers.includes(name.value)){message.textContent='Selecteer een account en speler.';return}
-      save.disabled=true;
-      const {error}=await db.from('audit_player_names').upsert({actor_id:account.value,player_name:name.value},{onConflict:'actor_id'});
-      save.disabled=false;
-      if(error){message.textContent='Opslaan mislukt: '+error.message;return}
-      auditNameMap[account.value]=name.value;overlay.remove();renderAudit();toast('Account gekoppeld aan '+name.value);
-    };
-    actions.append(cancel,save);panel.append(title,hint,accountLabel,nameLabel,message,actions);overlay.append(panel);document.body.append(overlay);
-    overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};account.focus();
-    if(!accounts.size){message.textContent='Geen account-ID’s in de geladen logregels.';save.disabled=true}
+  function assignAuditName(){
+    const key=prompt('E-mailadres of account-ID om een naam aan te koppelen:');if(!key||!key.trim())return;
+    const name=prompt('Welke naam hoort bij dit account?');if(!name||!name.trim())return;
+    const stored=JSON.parse(localStorage.getItem('padel_audit_names')||'{}');stored[key.trim()]=name.trim();localStorage.setItem('padel_audit_names',JSON.stringify(stored));renderAudit();
   }
   let auditPage=0;const auditPerPage=8;
   function renderAudit(){
     if(!isAdmin)return;
     const q=$('#auditSearch').value.trim().toLocaleLowerCase('nl'),type=$('#auditFilter').value,cat=$('#auditCategory').value,from=$('#auditFrom').value,to=$('#auditTo').value;
-    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,r.session_id,r.actor_email,auditActorName(r),auditIpMap[String(r.actor_id||'')],r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
-    $('#auditSummary').textContent=`${rows.length} gebeurtenissen zichtbaar${auditHasMore?' · laad meer voor oudere gebeurtenissen':''} · ${auditIpStatus||'IP-status onbekend'}`;
+    const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,r.session_id,r.actor_email,r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
+    $('#auditSummary').textContent=`${rows.length} gebeurtenissen zichtbaar${auditHasMore?' · laad meer voor oudere gebeurtenissen':''}`;
     const actions={INSERT:'Toegevoegd',UPDATE:'Gewijzigd',DELETE:'Verwijderd'},categories={registration:'Registratie',session:'Sessie',match:'Match',score:'Score',player:'Speler',other:'Overig'};
     const pageCount=Math.max(1,Math.ceil(rows.length/auditPerPage));auditPage=Math.min(auditPage,pageCount-1);
     const pageRows=rows.slice(auditPage*auditPerPage,(auditPage+1)*auditPerPage);
@@ -1598,7 +1544,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
       const important=keys.filter(k=>!['created_by','updated_by'].includes(k));
       const summary=r.action==='UPDATE'?`${important.length} ${important.length===1?'veld':'velden'} aangepast`:r.action==='INSERT'?'Nieuw toegevoegd':'Verwijderd';
       const changes=important.map(k=>`<div class="audit-change"><div class="audit-change-label">${escapeHtml(auditLabels[k]||k.replaceAll('_',' '))}</div><div class="audit-change-values">${r.action!=='INSERT'?`<span class="audit-before">${escapeHtml(auditValue(before[k]))}</span>`:''}${r.action==='UPDATE'?'<span class="audit-arrow">→</span>':''}${r.action!=='DELETE'?`<span class="audit-after">${escapeHtml(auditValue(after[k]))}</span>`:''}</div></div>`).join('');
-      return `<div class="audit-entry ${r.action==='DELETE'?'out':''}"><span class="audit-dot"></span><div class="audit-detail"><div><span class="audit-action">${actions[r.action]||escapeHtml(r.action)}</span> · <strong>${escapeHtml(r.player_name||after.player_name||before.player_name||categories[r.category]||'Gebeurtenis')}</strong></div><div class="audit-meta">${escapeHtml(categories[r.category]||r.table_name)} · ${escapeHtml(stamp)}<br>${escapeHtml(auditActorName(r))} · IP: ${escapeHtml(auditIpMap[String(r.actor_id||'')]||r.actor_ip||'Niet geregistreerd')}</div><div class="audit-summary">${summary}</div>${changes?`<div class="audit-changes">${changes}</div>`:''}<button type="button" class="audit-delete" data-audit-id="${escapeHtml(String(r.id))}" aria-label="Gebeurtenis verwijderen">Verwijderen</button></div></div>`;
+      return `<div class="audit-entry ${r.action==='DELETE'?'out':''}"><span class="audit-dot"></span><div class="audit-detail"><div><span class="audit-action">${actions[r.action]||escapeHtml(r.action)}</span> · <strong>${escapeHtml(r.player_name||after.player_name||before.player_name||categories[r.category]||'Gebeurtenis')}</strong></div><div class="audit-meta">${escapeHtml(categories[r.category]||r.table_name)} · ${escapeHtml(stamp)}<br>${escapeHtml(auditActorName(r))}</div><div class="audit-summary">${summary}</div>${changes?`<div class="audit-changes">${changes}</div>`:''}<button type="button" class="audit-delete" data-audit-id="${escapeHtml(String(r.id))}" aria-label="Gebeurtenis verwijderen">Verwijderen</button></div></div>`;
     }).join(''):'<div class="empty">Geen gebeurtenissen gevonden met deze filters.</div>';
     $('#auditPagination').innerHTML=`<button type="button" id="auditPrev" ${auditPage===0?'disabled':''}>‹ Vorige</button><span>Pagina ${auditPage+1} van ${pageCount}</span><button type="button" id="auditNext" ${auditPage>=pageCount-1&&!auditHasMore?'disabled':''}>Volgende ›</button>`;
     $('#auditPrev').onclick=()=>{if(auditPage>0){auditPage--;renderAudit()}};
@@ -1619,7 +1565,7 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
     try{
       const {data,error}=await db.from('activity_log').select('*').order('id',{ascending:false}).range(auditOffset,auditOffset+auditPageSize-1);
       if(error)throw error;
-      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();if(reset){loadAuditNames();loadAuditIps();}
+      auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();
     }catch(e){console.error('Registratielog:',e);$('#auditList').innerHTML='<div class="empty">Activiteitenlog niet beschikbaar. Controleer of activity_log bestaat en je account leesrechten heeft.</div>'}
     finally{auditBusy=false}
   }
@@ -1649,8 +1595,8 @@ $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!is
 }
 function subscribe(){if(!configured)return;db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},async()=>{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},()=>{if(isAdmin&&archiveMode==='audit')loadAudit(true)}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>activeSession&&loadSession(activeSession.id)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>activeSession&&loadSession(activeSession.id)).subscribe()}
 $$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='leaderboard'){loadUnifiedPlayers();}if(b.dataset.view==='history'){if(archiveMode==='audit'&&isAdmin){renderHistory();loadAudit(true)}else loadHistory()}});$('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#addGuest').onclick=addGuest;$('#guestName').onkeydown=e=>{if(e.key==='Enter')addGuest()};$('#saveMatch').onclick=saveMatch;$('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=()=>generateTeams(true);$('#copyPlayers').onclick=shareSessionCard;$('#copyMatch').onclick=shareSessionCard;$('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHistory;$('#loginBtn').onclick=signIn;$('#loginPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};$('#logoutBtn').onclick=signOut;
-let ipRegisteredFor='';let appStarted=false;async function startApp(){try{if(!configured)throw new Error('Supabase niet ingesteld');await ensureSessions();await refreshSessionCounts();await loadSession(sessions[0].id);await loadLeaderboard();if(!appStarted){subscribe();appStarted=true}$('#status').textContent=isAdmin?'Live verbonden · Adminmodus':'Live verbonden · Groepsaccount';}catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis. Typisch donderdag.')}}
-(async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}const {data:{session}}=await db.auth.getSession();await setAuth(session);if(session?.user?.id){ipRegisteredFor=session.user.id;registerAuditIp()}db.auth.onAuthStateChange(async(_event,session)=>{await setAuth(session);if(session?.user?.id&&session.user.id!==ipRegisteredFor){ipRegisteredFor=session.user.id;registerAuditIp()}if(!session)ipRegisteredFor=''})})();
+let appStarted=false;async function startApp(){try{if(!configured)throw new Error('Supabase niet ingesteld');await ensureSessions();await refreshSessionCounts();await loadSession(sessions[0].id);await loadLeaderboard();if(!appStarted){subscribe();appStarted=true}$('#status').textContent=isAdmin?'Live verbonden · Adminmodus':'Live verbonden · Groepsaccount';}catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis. Typisch donderdag.')}}
+(async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}const {data:{session}}=await db.auth.getSession();await setAuth(session);if(session)void registerLoginIp(session);db.auth.onAuthStateChange(async(event,session)=>{await setAuth(session);if(event==='SIGNED_IN'&&session)void registerLoginIp(session)})})();
 
 function alignSubtitle(){const logo=document.querySelector('.logo'),sub=document.querySelector('.sublogo');if(!logo||!sub)return;sub.style.transform='none';const titleWidth=logo.getBoundingClientRect().width;const textWidth=sub.getBoundingClientRect().width;/* Keep subtitle at its natural, smaller width. */}
 window.addEventListener('resize',alignSubtitle);window.addEventListener('load',alignSubtitle);
