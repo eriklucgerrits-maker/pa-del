@@ -933,6 +933,67 @@ button:active{transform:scale(.985)}
   }
   #week #players .reserve-label {margin-top:2px!important;line-height:1!important;font-size:9px!important;}
   @media(max-width:420px){#week #players .player{height:46px!important;min-height:46px!important;max-height:46px!important;}}
+
+  /* Date strip: stacked month/day cards inspired by reference, existing palette retained. */
+  #week .date-carousel{padding-top:10px!important;padding-bottom:10px!important;}
+  #week .date-carousel .date-selector{gap:7px!important;align-items:stretch!important;}
+  #week .date-carousel .date-selector .session-tab{
+    flex:0 0 clamp(54px,17.1vw,76px)!important;
+    height:69px!important;min-height:69px!important;
+    padding:10px 3px 7px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;gap:3px!important;
+    position:relative!important;border-radius:12px!important;
+    box-shadow:0 2px 6px rgba(8,77,174,.07)!important;
+    line-height:1!important;
+  }
+  #week .date-carousel .date-month{display:block;font-size:10px;font-weight:900;letter-spacing:.3px;line-height:1.1;}
+  #week .date-carousel .date-number{display:block;font-size:23px;font-weight:950;letter-spacing:-.6px;line-height:1;}
+  #week .date-carousel .signup-badge{
+    top:-6px!important;right:-5px!important;min-width:20px!important;
+    width:auto;height:20px!important;padding:0 5px!important;
+    font-size:10px!important;border:2px solid #e8f0fb!important;
+  }
+  #week .date-carousel .session-tab.active .date-month,
+  #week .date-carousel .session-tab.active .date-number{color:inherit!important;}
+  @media(max-width:360px){#week .date-carousel .date-selector .session-tab{flex-basis:54px!important;}}
+
+  /* Session number inside each date tile, without changing tile dimensions. */
+  #week .date-carousel .date-selector .session-tab{
+    gap:1px!important;padding:6px 2px 5px!important;
+  }
+  #week .date-carousel .date-month{font-size:9px!important;line-height:1!important;}
+  #week .date-carousel .date-number{font-size:22px!important;line-height:1!important;}
+  #week .date-carousel .date-session-label{
+    display:block;max-width:calc(100% - 6px);white-space:nowrap;
+    padding:3px 5px 2px;border-radius:4px;
+    font-size:8px;font-weight:850;line-height:1.1;letter-spacing:0;
+    background:#1264d8;color:#fff;
+  }
+  #week .date-carousel .date-selector .session-tab.active .date-session-label{background:#fff;color:#1264d8;}
+  #week .date-carousel .date-selector .session-tab.match-date:not(.active) .date-session-label{background:#bf2f45;color:#fff;}
+  #week .date-carousel .date-selector .session-tab.match-date.active .date-session-label{background:#fff;color:#bf2f45;}
+
+  /* Full-width session strip, inset 1px from the card bottom. */
+  #week .date-carousel .date-selector .session-tab{position:relative!important;overflow:visible!important;}
+  #week .date-carousel .date-session-label{
+    position:absolute!important;left:1px!important;right:1px!important;bottom:1px!important;
+    max-width:none!important;width:auto!important;box-sizing:border-box!important;
+    margin:0!important;padding:3px 1px!important;border-radius:0 0 10px 10px!important;
+    text-align:center!important;line-height:1.1!important;
+  }
+
+  /* Center the month and day within the visible area above the session ribbon. */
+  #week .date-carousel .date-selector .session-tab{justify-content:flex-start!important;padding-top:0!important;}
+  #week .date-carousel .date-month{position:absolute!important;top:12px!important;left:0;right:0;text-align:center;}
+  #week .date-carousel .date-number{position:absolute!important;top:23px!important;left:0;right:0;text-align:center;}
+
+  /* Compact spacing requested for the mobile session view. */
+  #week #players .player{height:42px!important;min-height:42px!important;max-height:42px!important;}
+  #week .signup-card .occupancy-note-row{grid-auto-rows:minmax(54px,auto)!important;}
+  #week .signup-card .occupancy-note-row #occupancy{min-height:54px!important;}
+  #week .signup-card .occupancy-note-row #dayNote:not(.expanded){min-height:54px!important;}
+  #week .date-carousel{margin-bottom:5px!important;}
 </style>
 </head>
 <body>
@@ -1054,7 +1115,7 @@ function badgeClass(n){if(n===0)return 'zero';if(n<=3)return 'low';if(n===4)retu
       const strip=$('#sessionTabs');
       const needsBuild=strip.children.length!==sessions.length || [...strip.children].some((el,i)=>el.dataset.id!==String(sessions[i]?.id));
       if(needsBuild){
-        strip.innerHTML=sessions.map(s=>{const n=sessionCounts[s.id]||0;return `<button class="session-tab ${s.id==activeSession?.id?'active':''} ${s.session_type==='match'?'match-date':''}" data-id="${s.id}" aria-label="${longDate(s.session_date)}">${shortDate(s.session_date)}<span class="signup-badge ${badgeClass(n)}">${n}</span></button>`}).join('');
+        strip.innerHTML=sessions.map((s,i)=>{const n=sessionCounts[s.id]||0;return `<button class="session-tab ${s.id==activeSession?.id?'active':''} ${s.session_type==='match'?'match-date':''}" data-id="${s.id}" aria-label="${longDate(s.session_date)}">${`<span class="date-month">${new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</span><span class="date-number">${String(new Date(s.session_date+'T12:00:00').getDate()).padStart(2,'0')}</span>`}<span class="date-session-label">Sessie ${i+1}</span><span class="signup-badge ${badgeClass(n)}">${n}</span></button>`}).join('');
         strip.querySelectorAll('.session-tab').forEach(b=>b.onclick=()=>loadSession(b.dataset.id));
       }else{
         strip.querySelectorAll('.session-tab').forEach(b=>{
