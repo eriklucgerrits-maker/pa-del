@@ -873,28 +873,17 @@ function canEdit(){return isAdmin||!isPastSession()}
 function requireEdit(){if(canEdit())return true;toast('Deze sessie staat vast. Alleen de admin mag nog aan het verleden sleutelen.');return false}
 async function signIn(){const username=$('#loginUsername').value.trim().toLowerCase(),password=$('#loginPassword').value;$('#loginError').textContent='';if(!username||!password){$('#loginError').textContent='Vul gebruikersnaam en wachtwoord in.';return}$('#loginBtn').disabled=true;$('#loginBtn').textContent='Bezig…';const {data:email,error:lookupError}=await db.rpc('login_email_for_username',{p_username:username});if(lookupError||!email){$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen';$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.';return}const {error}=await db.auth.signInWithPassword({email,password});$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen';if(error)$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.'}
 async function signOut(){await db.auth.signOut()}
-let auditIpRequestInFlight=false;
+let ipRequestBusy=false;
 async function registerLoginIp(session){
-  if(!session?.access_token||auditIpRequestInFlight)return;
-  auditIpRequestInFlight=true;
-  try{
-    const response=await fetch(`${SUPABASE_URL}/functions/v1/audit-ip`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${session.access_token}`},
-      body:'{}'
-    });
-    const body=await response.json().catch(()=>({}));
-    if(!response.ok){
-      const message=body.error||body.message||response.statusText;
-      console.warn('audit-ip registratie mislukt:',response.status,message);
-      if(isAdmin)toast(`IP-registratie: ${response.status} ${message}`);
-      return;
-    }
-    console.info('audit-ip registratie gelukt');
-  }catch(error){
-    console.warn('audit-ip niet bereikbaar:',error);
-    if(isAdmin)toast('IP-registratie niet bereikbaar');
-  }finally{auditIpRequestInFlight=false}
+ if(!session?.access_token||ipRequestBusy)return;
+ ipRequestBusy=true;
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/bright-worker',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:'{}'});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok){console.warn('IP-registratie:',response.status,result);if(isAdmin)toast('IP-registratie: '+response.status+' '+(result.error||''));}
+  else{console.info('IP-registratie opgeslagen');if(isAdmin)void loadAuditIpAddresses();}
+ }catch(error){console.warn('IP-registratie niet bereikbaar:',error);if(isAdmin)toast('IP-registratie niet bereikbaar');}
+ finally{ipRequestBusy=false}
 }
 async function setAuth(session){currentUser=session?.user||null;if(!currentUser){$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');return}const {data}=await db.rpc('is_admin');isAdmin=data===true;$('#auditTab').classList.toggle('hidden',!isAdmin);if(!isAdmin&&archiveMode==='audit')archiveMode='future';$('#footerRole').textContent=isAdmin?'Admin':'Groepsaccount';$('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await startApp()}
 async function openAdminSession(id){if(!isAdmin)return;let s=sessions.find(x=>x.id==id);if(!s){const r=await db.from('sessions').select('*').eq('id',id).single();s=r.data;if(s)sessions.push(s)}if(s){$$('.nav button,.view').forEach(x=>x.classList.remove('active'));$('.nav button[data-view="week"]').classList.add('active');$('#week').classList.add('active');await loadSession(id);window.scrollTo({top:0,behavior:'smooth'});toast('Adminmodus: oude sessie geopend. Voorzichtig, dit is historisch bewijsmateriaal.')}}
