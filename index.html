@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1769e0" />
   <title>Padel Thursday</title>
   <meta name="description" content="Padel Thursday - iedere donderdag 20:00-21:30. Schrijf je in, bekijk matches en het leaderboard." />
@@ -868,6 +868,61 @@ button:active{transform:scale(.985)}
 .role-login #loginBtn{min-height:47px;border-radius:12px;background:linear-gradient(110deg,#0b55ae,#0a428b);color:#fff;font-weight:850;box-shadow:0 6px 13px #0a4b9525}.role-login #loginBtn:disabled{background:#a9c6ee;box-shadow:none;opacity:1;cursor:not-allowed}
 .login-foot{border-top:1px solid #e5ecf5;padding-top:17px;margin-top:22px;color:#7189a7;font-size:10px;font-weight:650}
 @media(max-width:420px){.login-card.role-login{padding:27px 18px 23px}.login-roles{gap:7px}.login-role{min-height:139px}.role-art,.admin-art,.guest-art{width:55px;height:55px}.role-art svg{width:41px;height:41px}.login-role strong{font-size:13px}.login-role small{font-size:9px}.login-brand{font-size:17px}}
+
+.occupancy-note-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:9px;align-items:stretch;margin:12px 0}
+.occupancy-note-row #occupancy{margin:0!important;min-width:0;display:flex;align-items:center;justify-content:center}
+.session-note{border:1px solid #cfe1f6;border-radius:13px;background:#f1f7ff;color:#18539b;margin:10px 0;min-width:0;padding:9px}
+.occupancy-note-row .session-note{margin:0;display:flex;flex-direction:column;justify-content:center}
+.session-note-toggle{width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:4px;text-align:center;line-height:1.25}
+.session-note-toggle svg{width:21px;height:21px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.session-note-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#426385;margin:5px 0 0}
+.occupancy-note-row .session-note:not(.expanded) .session-note-preview{display:none}
+.session-note.expanded{grid-column:1/-1;padding:14px}
+.session-note.expanded .session-note-toggle{justify-content:flex-start;font-size:14px}
+.session-note-editor[hidden]{display:none!important}
+.session-note-editor{display:grid;gap:9px;margin-top:10px}
+.session-note-editor textarea{box-sizing:border-box;width:100%;min-height:110px;resize:vertical;border:1px solid #b9cfe9;border-radius:10px;padding:12px;font-size:16px!important;background:#fff;color:#173451}
+.session-note-editor button{border:0;background:#1769e0;color:#fff;padding:12px;border-radius:10px;font-weight:800}
+.session-note-status{font-size:12px;color:#526b86}
+#matchNote{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32);color:#fff;margin-top:14px}
+#matchNote .session-note-preview,#matchNote .session-note-status{color:#e9f4ff}
+#matchNote.expanded{background:rgba(255,255,255,.18)}
+.archive-note .session-note{margin-top:10px}
+@media(max-width:420px){.occupancy-note-row{gap:7px}.session-note-toggle{font-size:11px}.session-note-toggle svg{width:19px;height:19px}}
+@media(max-width:699px){input,textarea,select{font-size:16px!important}html{-webkit-text-size-adjust:100%}}
+
+.occupancy-note-row{margin:8px 0 7px!important;gap:7px!important;align-items:stretch!important}
+.occupancy-note-row #occupancy{margin:0!important;padding:9px 8px!important;min-height:48px!important;font-size:11px!important;line-height:1.35!important;border-radius:11px!important}
+.occupancy-note-row #dayNote:not(.expanded){margin:0!important;padding:0!important;min-height:48px!important;align-self:stretch;display:flex;align-items:stretch;border-radius:11px!important}
+.occupancy-note-row #dayNote:not(.expanded) .session-note-toggle{height:100%;min-height:48px;padding:5px 3px;flex-direction:column;gap:2px;font-size:10px}
+.occupancy-note-row #dayNote:not(.expanded) .session-note-toggle svg{width:17px;height:17px}
+.occupancy-note-row #dayNote.expanded{grid-column:1/-1;margin:0!important}
+.archive-note .session-note{background:#f6f9fd;border-color:#e1eaf4;color:#607b9b;padding:5px 9px;margin:7px 0 0}
+.archive-note .session-note-toggle{min-height:25px;justify-content:flex-start;font-size:11px;font-weight:650;padding:2px}
+.archive-note .session-note-toggle svg{width:15px;height:15px}
+.archive-note .session-note-preview{font-size:11px;margin:3px 0}
+
+/* Exact matching heights for the two compact controls */
+#week .signup-card .occupancy-note-row{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:7px!important;align-items:stretch!important;grid-auto-rows:minmax(60px,auto)}
+#week .signup-card .occupancy-note-row #occupancy{box-sizing:border-box!important;min-height:60px!important;height:100%!important;margin:0!important;padding:8px 9px!important;align-self:stretch!important;line-height:1.3!important}
+#week .signup-card .occupancy-note-row #dayNote:not(.expanded){box-sizing:border-box!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;align-self:stretch!important;display:flex!important;justify-content:center!important;overflow:hidden}
+#week .signup-card .occupancy-note-row #dayNote:not(.expanded) .session-note-toggle{box-sizing:border-box!important;min-height:0!important;height:100%!important;padding:4px 2px!important;flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#week .signup-card .occupancy-note-row #dayNote.expanded{height:auto!important;grid-column:1/-1}
+
+.session-note-headline{color:#fff;font-size:12px;line-height:1.4;font-weight:500;margin:4px 4px 9px;padding:0 2px;white-space:pre-wrap;overflow-wrap:anywhere;opacity:.92}
+.session-note-headline[hidden]{display:none!important}
+.session-note{position:relative}
+.session-note-close{position:absolute;right:7px;top:7px;width:30px;height:30px;border:0;border-radius:8px;background:rgba(20,83,160,.09);color:inherit;display:grid;place-items:center;cursor:pointer;z-index:2}
+.session-note-close[hidden]{display:none!important}
+.session-note-close svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.session-note.expanded .session-note-toggle{padding-right:37px}
+#matchNote .session-note-close{background:rgba(255,255,255,.18)}
+
+/* The compact day-note control has text only; close is shown in the expanded editor. */
+#dayNote:not(.expanded) .session-note-close{display:none!important}
+#dayNote .session-note-toggle svg{display:none!important}
+#dayNote .session-note-toggle{font-size:11px!important;font-weight:800!important;text-align:center}
+.session-note-close[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -899,17 +954,17 @@ button:active{transform:scale(.985)}
             <div id="sessionCapacityBar" class="session-capacity-track" role="progressbar" aria-label="Bezetting van de speelplekken" aria-valuemin="0" aria-valuemax="4" aria-busy="true"><span id="sessionCapacityFill"></span></div>
           </div></div></div>
         
-        <div class="segmented mode-switch"><button id="trainingBtn" class="active" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 29C9 22 10 12 16 7c6-5 16-4 20 2 5 7 1 17-8 21l-4 3-7-4Z"/><path d="m18 30-9 10 4 4 10-10"/><path d="m11 38 4 4"/><circle cx="20" cy="13" r=".7" fill="currentColor"/><circle cx="27" cy="12" r=".7" fill="currentColor"/><circle cx="32" cy="17" r=".7" fill="currentColor"/><circle cx="17" cy="20" r=".7" fill="currentColor"/><circle cx="24" cy="19" r=".7" fill="currentColor"/><circle cx="29" cy="24" r=".7" fill="currentColor"/><circle cx="21" cy="26" r=".7" fill="currentColor"/><circle cx="26" cy="7" r=".7" fill="currentColor"/></g><circle cx="37" cy="37" r="8" stroke="currentColor" stroke-width="2.2"/><path d="m32 42 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Training</span></button><button id="matchBtn" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20v12c0 9-4 14-10 14s-10-5-10-14V8Z"/><path d="M14 12H7v5c0 7 4 11 11 11M34 12h7v5c0 7-4 11-11 11M24 34v7M16 43h16"/></g><path d="m24 12 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L24 12Z" fill="currentColor"/></svg><span>Match</span></button></div>
+        <div id="sessionNoteHeadline" class="session-note-headline" hidden></div><div class="segmented mode-switch"><button id="trainingBtn" class="active" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 29C9 22 10 12 16 7c6-5 16-4 20 2 5 7 1 17-8 21l-4 3-7-4Z"/><path d="m18 30-9 10 4 4 10-10"/><path d="m11 38 4 4"/><circle cx="20" cy="13" r=".7" fill="currentColor"/><circle cx="27" cy="12" r=".7" fill="currentColor"/><circle cx="32" cy="17" r=".7" fill="currentColor"/><circle cx="17" cy="20" r=".7" fill="currentColor"/><circle cx="24" cy="19" r=".7" fill="currentColor"/><circle cx="29" cy="24" r=".7" fill="currentColor"/><circle cx="21" cy="26" r=".7" fill="currentColor"/><circle cx="26" cy="7" r=".7" fill="currentColor"/></g><circle cx="37" cy="37" r="8" stroke="currentColor" stroke-width="2.2"/><path d="m32 42 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Training</span></button><button id="matchBtn" type="button"><svg class="mode-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20v12c0 9-4 14-10 14s-10-5-10-14V8Z"/><path d="M14 12H7v5c0 7 4 11 11 11M34 12h7v5c0 7-4 11-11 11M24 34v7M16 43h16"/></g><path d="m24 12 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L24 12Z" fill="currentColor"/></svg><span>Match</span></button></div>
       </div>
       <div class="card signup-card">
         <div class="section-head"><h2>Wie doet mee?</h2><span id="counter" class="counter">0 spelers</span></div>
         <p class="signup-help">Tik op een naam om aan of af te melden.</p><p class="guest-only-help" hidden>Aanmeldingen bekijken · Gastmodus</p><div id="players" class="players"></div>
         <div class="guest-row"><input id="guestName" maxlength="30" placeholder="Naam van de heldhaftige gast"><select id="guestOwner" aria-label="Gast aangemeld door"><option value="">Van wie is de gast?</option></select><button id="addGuest" class="primary" aria-label="Gast toevoegen">+ Gast</button></div>
-        <div id="guestList" class="guest-list"></div><div id="occupancy" class="occupancy low"></div><div class="copy-center"><button id="copyPlayers" class="copy-btn wa-invite-btn" type="button" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.6 17.2L1 23l6-1.6A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.93.95-3.45-.23-.36A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54c-.19 0-.49.07-.74.35-.26.28-.98.96-.98 2.33s1 2.7 1.14 2.89c.14.19 1.97 3 4.77 4.2.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.25-.19-.53-.33Z"/></svg><span class="wa-invite-text"><strong>Deel via WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
+        <div id="guestList" class="guest-list"></div><div class="occupancy-note-row"><div id="occupancy" class="occupancy low"></div><div id="dayNote" class="session-note compact-note"></div></div><div class="copy-center"><button id="copyPlayers" class="copy-btn wa-invite-btn" type="button" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.6 17.2L1 23l6-1.6A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.93.95-3.45-.23-.36A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54c-.19 0-.49.07-.74.35-.26.28-.98.96-.98 2.33s1 2.7 1.14 2.89c.14.19 1.97 3 4.77 4.2.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.25-.19-.53-.33Z"/></svg><span class="wa-invite-text"><strong>Deel via WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
       </div>
       <div id="matchBox" class="card match-box">
         <div class="section-head"><h2>Match & stand</h2><span class="counter">2 tegen 2</span></div>
-        <div class="team-actions"><button id="randomTeams" type="button">🎲 Willekeurige teams</button><button id="balancedTeams" type="button">⚖️ Gebalanceerd op stand</button></div><div id="teams" class="teams"></div><div id="sets" class="sets"></div><button id="saveMatch" class="primary save">Stand opslaan</button><div class="copy-center"><button id="copyMatch" class="copy-btn wa-invite-btn" type="button" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.6 17.2L1 23l6-1.6A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.93.95-3.45-.23-.36A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54c-.19 0-.49.07-.74.35-.26.28-.98.96-.98 2.33s1 2.7 1.14 2.89c.14.19 1.97 3 4.77 4.2.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.25-.19-.53-.33Z"/></svg><span class="wa-invite-text"><strong>Deel via WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
+        <div class="team-actions"><button id="randomTeams" type="button">🎲 Willekeurige teams</button><button id="balancedTeams" type="button">⚖️ Gebalanceerd op stand</button></div><div id="teams" class="teams"></div><div id="sets" class="sets"></div><button id="saveMatch" class="primary save">Stand opslaan</button><div id="matchNote" class="session-note match-note"></div><div class="copy-center"><button id="copyMatch" class="copy-btn wa-invite-btn" type="button" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.6 17.2L1 23l6-1.6A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.93.95-3.45-.23-.36A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54c-.19 0-.49.07-.74.35-.26.28-.98.96-.98 2.33s1 2.7 1.14 2.89c.14.19 1.97 3 4.77 4.2.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.25-.19-.53-.33Z"/></svg><span class="wa-invite-text"><strong>Deel via WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
       </div>
       <div id="status" class="status"></div>
     </section>
@@ -1090,8 +1145,9 @@ function sessionShareSnapshot(includeMatch=false){
  });
  const width=Math.round(card.getBoundingClientRect().width);
  const details=includeMatch&&type==='match'?matchShareDetails():null;
- const key=JSON.stringify([activeSession.id,date,type,width,rows,details]);
- return {card,rows,date,type,key,details,includeMatch};
+ const note=(noteCache.get(noteKey(activeSession.id,'day'))||'').trim();
+ const key=JSON.stringify([activeSession.id,date,type,width,rows,details,note]);
+ return {card,rows,date,type,key,details,includeMatch,note};
 }
 async function sessionSharePhoto(url){
  if(!url)return '';
@@ -1148,13 +1204,15 @@ function appendMatchShareDetails(doc,clone,{teams,scores}){
 }
 async function makeSessionShareFile(snapshot){
  if(typeof window.html2canvas!=='function')throw new Error('Afbeeldingsmodule niet geladen');
- const {card,rows,date,type,details,includeMatch}=snapshot;
+ const {card,rows,date,type,details,includeMatch,note}=snapshot;
  const photos=await Promise.all(rows.map(row=>sessionSharePhoto(row.photo)));
  if($('#sessionCapacityBar').getAttribute('aria-busy')==='true'||sessionShareSnapshot(includeMatch).key!==snapshot.key)throw new Error('Sessie gewijzigd');
  const canvas=await window.html2canvas(card,{scale:2,backgroundColor:null,logging:false,onclone:async(doc,clonedCard)=>{
   const clone=clonedCard||doc.querySelector('#week .next-session');
   clone.classList.add('share-export-card');
   clone.querySelector('.mode-switch')?.remove();
+  const noteEl=clone.querySelector('#sessionNoteHeadline');
+  if(noteEl){noteEl.hidden=!note;noteEl.textContent=note?'Opmerking: '+note:'';}
   prependSessionShareHeader(doc,clone,type);
   const fill=clone.querySelector('#sessionCapacityFill');
   if(fill)fill.style.transition='none';
@@ -1174,7 +1232,9 @@ function downloadSessionShare(file){
 async function shareSessionCard(event){
  if(!activeSession||sessionShareBusy||$('#sessionCapacityBar').getAttribute('aria-busy')==='true')return;
  const button=event?.currentTarget||$('#copyPlayers'),hint=button.querySelector('small');
- const includeMatch=button.id==='copyMatch',snapshot=sessionShareSnapshot(includeMatch);
+ const includeMatch=button.id==='copyMatch';
+ if(!noteCache.has(noteKey(activeSession.id,'day')))await fetchNote(activeSession.id,'day');
+ const snapshot=sessionShareSnapshot(includeMatch);
  const buttons=[$('#copyPlayers'),$('#copyMatch')];
  sessionShareBusy=true;
  for(const item of buttons){item.classList.toggle('is-sharing',item===button);item.disabled=true;if(item!==button)item.querySelector('small').textContent='Alleen afbeelding';}
@@ -1711,6 +1771,77 @@ let appStarted=false;async function startApp(){try{if(!configured)throw new Erro
 
 function alignSubtitle(){const logo=document.querySelector('.logo'),sub=document.querySelector('.sublogo');if(!logo||!sub)return;sub.style.transform='none';const titleWidth=logo.getBoundingClientRect().width;const textWidth=sub.getBoundingClientRect().width;/* Keep subtitle at its natural, smaller width. */}
 window.addEventListener('resize',alignSubtitle);window.addEventListener('load',alignSubtitle);
+
+// Shared session comments and match reports, including archived sessions.
+const noteCache=new Map();
+const noteKey=(id,kind)=>String(id)+':'+kind;
+async function fetchNote(id,kind){
+ const key=noteKey(id,kind);
+ if(!db)return '';
+ const {data,error}=await db.from('session_notes').select('content').eq('session_id',id).eq('kind',kind).maybeSingle();
+ if(error){console.warn('Notitie laden:',error);return null;}
+ const value=data?.content||'';noteCache.set(key,value);return value;
+}
+function noteWidget(host,id,kind,archive=false){
+ if(!host)return;
+ const isMatch=kind==='match';const editable=!isGuest&&(isAdmin||(!archive&&activeSession?.id==id&&!isPastSession()));
+ const value=noteCache.get(noteKey(id,kind))||'';
+ host.innerHTML='';host.classList.remove('expanded');host.classList.add('session-note');
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='session-note-toggle';toggle.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 3v-7.5A7.5 7.5 0 0 1 10.5 7H12"/><path d="m14 4 6 6M11 13l3-1 7-7a2.1 2.1 0 0 0-3-3l-7 7-1 4Z"/></svg><span>${isMatch?'Wedstrijdverslag':'Opmerking'}</span>`;
+ if(!isMatch){toggle.innerHTML='<span>Plaats opmerking</span>';}
+ const preview=document.createElement('p');preview.className='session-note-preview';preview.textContent=value||'Nog niets geschreven.';
+ const close=document.createElement('button');close.hidden=true;close.type='button';close.className='session-note-close';close.setAttribute('aria-label','Opmerking sluiten');close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
+ const editor=document.createElement('div');editor.className='session-note-editor';editor.hidden=true;
+ const input=document.createElement('textarea');input.maxLength=2000;input.placeholder=isMatch?'Hoe verliep de wedstrijd? Hoogtepunten, excuses en dubieuze lijnballen...':'Een berichtje voor de groep over deze donderdag...';input.value=value;
+ const status=document.createElement('span');status.className='session-note-status';
+ const save=document.createElement('button');save.type='button';save.textContent='Opslaan';
+ editor.append(input,status);if(editable)editor.append(save);
+ if(!editable){input.readOnly=true;status.textContent=isGuest?'Gastmodus: alleen lezen.':'Alleen de admin kan oude verslagen aanpassen.';}
+ function setExpanded(open){editor.hidden=!open;host.classList.toggle('expanded',open);close.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open&&editable)input.focus();}
+ close.addEventListener('click',()=>setExpanded(false));
+ toggle.addEventListener('click',()=>setExpanded(!host.classList.contains('expanded')));
+ save.addEventListener('click',async()=>{
+  const content=input.value.trim();save.disabled=true;status.textContent='Opslaan...';
+  const {error}=await db.from('session_notes').upsert({session_id:id,kind,content},{onConflict:'session_id,kind'});
+  save.disabled=false;
+  if(error){status.textContent='Opslaan mislukt. Controleer de Supabase-tabel session_notes en rechten.';console.warn(error);return;}
+  noteCache.set(noteKey(id,kind),content);if(kind==='day'&&activeSession?.id==id)renderSessionNoteHeadline();preview.textContent=content||'Nog niets geschreven.';toggle.querySelector('span').textContent=(isMatch?'Wedstrijdverslag':'Plaats opmerking')+(content?' ✓':'');status.textContent='Opgeslagen voor iedereen.';toast('Notitie opgeslagen.');
+ });
+ host.append(toggle,close,preview,editor);
+}
+function renderSessionNoteHeadline(){
+ const el=document.querySelector('#sessionNoteHeadline');if(!el)return;
+ const text=activeSession?.id==null?'':(noteCache.get(noteKey(activeSession.id,'day'))||'').trim();
+ el.hidden=!text;el.textContent=text?'Opmerking: '+text:'';
+}
+async function updateSessionNotes(){
+ const id=activeSession?.id;if(id==null)return;document.querySelector('#sessionNoteHeadline').hidden=true;
+ noteWidget(document.querySelector('#dayNote'),id,'day');
+ noteWidget(document.querySelector('#matchNote'),id,'match');
+ await Promise.all(['day','match'].map(kind=>fetchNote(id,kind)));
+ if(activeSession?.id!==id)return;
+ noteWidget(document.querySelector('#dayNote'),id,'day');
+ noteWidget(document.querySelector('#matchNote'),id,'match');
+ renderSessionNoteHeadline();
+}
+const originalLoadSession=loadSession;
+loadSession=async function(id){await originalLoadSession(id);void updateSessionNotes();};
+const originalRenderHistory=renderHistory;
+renderHistory=function(){originalRenderHistory();if(archiveMode!=='past')return;
+ document.querySelectorAll('#historyList .history-item').forEach((item,index)=>{
+  const today=lbToday(),filter=document.querySelector('#historyFilter').value,q=document.querySelector('#historySearch').value.trim().toLocaleLowerCase('nl');
+  const rows=historyRecords.filter(r=>(archiveMode==='past'?r.iso<today:r.iso>=today&&r.names.length>0)&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
+  const record=rows[index];if(!record)return;
+  const holder=document.createElement('div');holder.className='archive-note';item.append(holder);
+  const kind='day';noteWidget(holder,record.id,kind,true);
+  fetchNote(record.id,kind).then(()=>{if(holder.isConnected)noteWidget(holder,record.id,kind,true)});
+  if(record.type==='match'){
+   const day=document.createElement('div');day.className='archive-note';item.append(day);noteWidget(day,record.id,'match',true);
+   fetchNote(record.id,'match').then(()=>{if(day.isConnected)noteWidget(day,record.id,'match',true)});
+  }
+ });
+};
+
 </script>
 </body>
 </html>
