@@ -1234,14 +1234,31 @@ function osUpdate(){
  if(!osConfigured()){button.disabled=true;button.textContent='🔔 Niet ingesteld';status.textContent='OneSignal App ID ontbreekt.';return}
  if(!('serviceWorker' in navigator)){button.disabled=true;button.textContent='🔔 Niet beschikbaar';status.textContent='Open de app via het beginscherm van je iPhone.';return}
  const opted=!!osReady?.User?.PushSubscription?.optedIn;
- button.textContent=opted?'🔔 Meldingen aan':'🔔 Meldingen uit';
- status.textContent=osReady?(opted?'Tik om meldingen uit te zetten.':'Tik om meldingen in te schakelen.'):'OneSignal wordt geladen…';
+ button.textContent=opted&&osReady?.User?.PushSubscription?.id?'🔔 Meldingen aan':opted?'🔔 Registratie controleren':'🔔 Meldingen uit';
+ status.textContent=osReady?(opted&&!osReady.User.PushSubscription.id?'Toestemming actief, maar nog geen Subscription ID.':'Tik om meldingen '+(opted?'uit':'in')+' te schakelen.'):'OneSignal wordt geladen…';
 }
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 window.OneSignalDeferred.push(async function(OneSignal){
  if(!osConfigured())return;
  try{
-  await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'OneSignalSDKWorker.js',serviceWorkerParam:{scope:'./'},notifyButton:{enable:false}});
+  // GitHub Pages project site: explicitly register the worker at the correct origin and scope.
+  const workerUrl=new URL('./OneSignalSDKWorker.js',location.href);
+  const workerScope=new URL('./',location.href).pathname;
+  if(!('serviceWorker' in navigator))throw Error('Serviceworkers worden niet ondersteund in deze browser.');
+  const registration=await navigator.serviceWorker.register(workerUrl.href,{scope:workerScope,updateViaCache:'none'});
+  await registration.update();
+  if(!registration.active){
+    await Promise.race([
+      new Promise((resolve,reject)=>{
+        const worker=registration.installing||registration.waiting;
+        if(!worker){reject(Error('Serviceworker niet actief.'));return;}
+        const listener=()=>{if(worker.state==='activated'){worker.removeEventListener('statechange',listener);resolve();}};
+        worker.addEventListener('statechange',listener);listener();
+      }),
+      new Promise((_,reject)=>setTimeout(()=>reject(Error('Serviceworker activering duurt te lang.')),12000))
+    ]);
+  }
+  await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:workerUrl.pathname,serviceWorkerParam:{scope:workerScope},notifyButton:{enable:false}});
   osReady=OneSignal;
   OneSignal.User.PushSubscription.addEventListener('change',osUpdate);
   osUpdate();
@@ -1281,8 +1298,12 @@ async function osDiagnose(){
  }
  try{
   if('serviceWorker' in navigator){
-   const reg=await navigator.serviceWorker.getRegistration('./');
+   const scopeUrl=new URL('./',location.href);
+   const registrations=await navigator.serviceWorker.getRegistrations();
+   const reg=registrations.find(r=>r.scope===scopeUrl.href)||await navigator.serviceWorker.getRegistration(scopeUrl.href);
    add('Serviceworker',reg?.active?.scriptURL||'Geen actieve serviceworker');
+   add('Serviceworker-status',reg?.active?.state||reg?.installing?.state||reg?.waiting?.state||'Niet geregistreerd');
+   add('Scope',reg?.scope||scopeUrl.href);
    const sub=await reg?.pushManager?.getSubscription();
    add('Browser pushabonnement',sub?'Aanwezig':'Ontbreekt');
   }
