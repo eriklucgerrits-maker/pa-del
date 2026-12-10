@@ -1,18 +1,1 @@
-{
-  "name": "Padel Thursday",
-  "short_name": "Padel",
-  "description": "Padel Thursday sessies en aanmeldingen",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#1264d8",
-  "icons": [
-    {
-      "src": "./app-icon.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+{"name":"Padel Thursday","short_name":"Padel","start_url":"./","scope":"./","display":"standalone","background_color":"#eaf3ff","theme_color":"#1769e0","icons":[{"src":"./app-icon.png","sizes":"any","type":"image/png"}]}
