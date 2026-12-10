@@ -1036,6 +1036,74 @@ button:active{transform:scale(.985)}
   #week .date-carousel{padding-top:10px!important;padding-bottom:10px!important;margin-top:-10px!important;}
   #week .date-carousel .date-month{top:16px!important;}
   #week .date-carousel .date-number{top:31px!important;}
+
+  /* Credit meter fits INSIDE the existing fixed-height signup buttons. */
+  #week #players .player[data-name]{position:relative!important;padding-bottom:9px!important;isolation:isolate}
+  #week #players .player[data-name] .credit-mini-track{position:absolute;left:7px;right:7px;bottom:3px;height:5px;border-radius:99px;background:rgba(115,155,198,.24);overflow:hidden;pointer-events:none}
+  #week #players .player.selected:not(.reserve) .credit-mini-track{background:rgba(255,255,255,.27)}
+  #week #players .player[data-name] .credit-mini-fill{display:block;height:100%;border-radius:inherit;width:0;transition:width .3s ease,background-color .3s ease}
+  #week #players .player.reserve .credit-mini-track{display:none}
+
+  /* Compacte actie-strip: 50 / 25 / 25, gelijk aan hoogte modusknoppen. */
+  #week .signup-card .signup-action-strip{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;min-height:54px;margin:9px 0 0;border:1px solid #b9dfce;border-radius:13px;overflow:visible;background:#fff}
+  #week .signup-action-strip>#occupancy{display:flex!important;align-items:center;justify-content:center;min-width:0;min-height:54px!important;height:auto!important;margin:0!important;padding:5px 7px!important;border:0!important;border-radius:12px 0 0 12px!important;background:#e4f8ec!important;color:#087451!important;text-align:left!important;font-size:clamp(9px,2.55vw,12px)!important;line-height:1.23!important;font-weight:800!important;overflow-wrap:anywhere}
+  #week .signup-action-strip>#dayNote:not(.expanded){display:flex!important;align-items:stretch!important;min-width:0;min-height:54px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-left:1px solid #c9dcef!important;border-radius:0!important;background:#fff!important;color:#0756bd!important;overflow:hidden}
+  #week .signup-action-strip>#dayNote:not(.expanded) .session-note-toggle{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:100%;min-height:54px!important;height:auto!important;padding:4px 2px!important;font-size:clamp(9px,2.45vw,12px)!important;line-height:1.12!important;font-weight:900!important;overflow-wrap:anywhere}
+  #week .signup-action-strip>#dayNote:not(.expanded) .session-note-toggle svg{display:block!important;width:21px!important;height:21px!important;flex:none}
+  #week .signup-action-strip>.copy-center{display:flex!important;min-width:0;min-height:54px;margin:0!important;padding:0!important}
+  #week .signup-action-strip .copy-center #copyPlayers.wa-invite-btn{width:100%!important;min-width:0!important;min-height:54px!important;height:100%!important;margin:0!important;padding:4px 2px!important;display:flex!important;flex-direction:column!important;gap:1px!important;align-items:center!important;justify-content:center!important;border:0!important;border-left:1px solid #a8c5ee!important;border-radius:0 12px 12px 0!important;background:linear-gradient(120deg,#0e64dc,#0755c8)!important;color:#fff!important;box-shadow:none!important}
+  #week .signup-action-strip #copyPlayers .wa-icon{width:21px;height:21px;flex:0 0 21px;color:#fff}
+  #week .signup-action-strip #copyPlayers .wa-invite-text{display:block;text-align:center;line-height:1.02}
+  #week .signup-action-strip #copyPlayers .wa-invite-text strong{display:block;font-size:clamp(8px,2.2vw,11px);font-weight:900;color:#fff}
+  #week .signup-action-strip #copyPlayers .wa-invite-text small{display:none}
+  #week .signup-action-strip #copyPlayers:disabled{opacity:.6}
+  #week .signup-action-strip>#dayNote.expanded{grid-column:1/-1;grid-row:2;margin:0!important;border:0!important;border-top:1px solid #c9dcef!important;border-radius:0 0 12px 12px!important;background:#f1f7ff!important;padding:14px!important}
+  #week .signup-action-strip:has(#dayNote.expanded){overflow:hidden}
+  @media(min-width:700px){#week .signup-card .signup-action-strip{min-height:58px}#week .signup-action-strip>#occupancy{font-size:13px!important}}
+
+  /* v174: saved note stays in the middle tile; editor opens below intact strip. */
+  #week .signup-action-strip>#dayNote:not(.expanded) .session-note-toggle{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;min-height:54px!important;overflow:hidden!important;padding:5px 4px!important;text-align:left!important}
+  #week .signup-action-strip #dayNote .session-note-toggle span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere;word-break:normal;font-size:clamp(9px,2.4vw,12px);line-height:1.18;color:#0756bd;font-weight:750}
+  #week .signup-action-strip #copyPlayers .wa-icon{display:none!important}
+  #week .signup-action-strip #copyPlayers.wa-invite-btn{gap:0!important}
+  #week .signup-action-strip #copyPlayers .wa-invite-text strong{font-size:clamp(9px,2.4vw,12px);line-height:1.15}
+  #dayNoteEditorPanel[hidden]{display:none!important}
+  #dayNoteEditorPanel{position:relative;margin:0 0 10px;padding:13px;background:#f1f7ff;border:1px solid #c9dcef;border-radius:0 0 13px 13px;color:#18539b}
+  #dayNoteEditorPanel .session-note-preview{padding-right:30px}
+  #dayNoteEditorPanel .session-note-editor{display:grid;gap:9px;margin-top:8px}
+  #dayNoteEditorPanel .session-note-close{display:grid!important}
+  #week .signup-action-strip:has(.note-open){border-radius:13px 13px 0 0}
+#week .signup-action-strip #dayNote .session-note-toggle{justify-content:center!important;text-align:center!important}
+#week .signup-action-strip #dayNote .session-note-toggle span{color:#424242!important;text-align:center!important;font-weight:700!important}
+
+/* v176: compact, seamless three-part action bar */
+#week .signup-card .signup-action-strip{min-height:49px!important}
+#week .signup-action-strip>#occupancy{min-height:49px!important;text-align:center!important;justify-content:center!important;border-right:0!important}
+#week .signup-action-strip>#dayNote:not(.expanded){min-height:49px!important;border-left:0!important;border-right:0!important}
+#week .signup-action-strip>#dayNote:not(.expanded) .session-note-toggle{min-height:49px!important}
+#week .signup-action-strip>.copy-center{min-height:49px!important}
+#week .signup-action-strip .copy-center #copyPlayers.wa-invite-btn{min-height:49px!important;border-left:0!important}
+@media(min-width:700px){#week .signup-card .signup-action-strip{min-height:53px!important}}
+
+  /* Same blue background as the session card, behind the signup content. */
+  #week .signup-card{
+    background:radial-gradient(circle at 105% 0%,#237ce9 0 21%,transparent 21.3%),radial-gradient(circle at 105% 4%,#1667d2 0 29%,transparent 29.3%),linear-gradient(115deg,#0d50b1,#1466d5 74%,#2888f0)!important;
+    color:#fff!important;
+  }
+  #week .signup-card .section-head h2{color:#fff!important}
+  #week .signup-card .signup-help{color:#e5f1ff!important}
+  #week .signup-card:before{background:rgba(255,255,255,.22)!important}
+  #week .signup-card .signup-action-strip{background:#fff!important}
+  #week .signup-card .guest-only-help{color:#e5f1ff!important}
+
+  /* White signup area; keep the bottom action strip and its blue button unchanged. */
+  #week .signup-card{background:#fff!important;color:#14233a!important}
+  #week .signup-card .section-head h2{color:#14233a!important}
+  #week .signup-card .signup-help,#week .signup-card .guest-only-help{color:#60738d!important}
+  #week .signup-card:before{background:#dce7f5!important}
+
+/* Less than four registered players: soft orange occupancy panel. */
+#week .signup-action-strip > #occupancy.low{background:#fff0d9!important;color:#975100!important}
 </style>
 </head>
 <body>
@@ -1073,7 +1141,11 @@ button:active{transform:scale(.985)}
         <div class="section-head"><h2>Wie doet mee?</h2></div>
         <p class="signup-help">Tik op een naam om aan of af te melden.</p><p class="guest-only-help" hidden>Aanmeldingen bekijken · Gastmodus</p><div id="players" class="players"></div>
         <div class="guest-row"><input id="guestName" maxlength="30" placeholder="Naam van de heldhaftige gast"><select id="guestOwner" aria-label="Gast aangemeld door"><option value="">Van wie is de gast?</option></select><button id="addGuest" class="primary" aria-label="Gast toevoegen">+ Gast</button></div>
-        <div id="guestList" class="guest-list"></div><div class="occupancy-note-row"><div id="occupancy" class="occupancy low"></div><div id="dayNote" class="session-note compact-note"></div></div><div class="copy-center"><button id="copyPlayers" class="copy-btn wa-invite-btn" type="button" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.6 17.2L1 23l6-1.6A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.93.95-3.45-.23-.36A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54c-.19 0-.49.07-.74.35-.26.28-.98.96-.98 2.33s1 2.7 1.14 2.89c.14.19 1.97 3 4.77 4.2.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.25-.19-.53-.33Z"/></svg><span class="wa-invite-text"><strong>Deel via WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
+        <div id="guestList" class="guest-list"></div><div class="signup-action-strip" aria-label="Sessieacties">
+  <div id="occupancy" class="occupancy low" aria-live="polite"></div>
+  <div id="dayNote" class="session-note compact-note"></div>
+  <div class="copy-center"><button id="copyPlayers" class="copy-btn wa-invite-btn" type="button" disabled aria-label="Deel via WhatsApp, alleen afbeelding"><span class="wa-invite-text"><strong>Deel via<br>WhatsApp</strong><small>Alleen afbeelding</small></span></button></div>
+</div><div id="dayNoteEditorPanel" class="day-note-editor-panel" hidden></div>
       </div>
       <div id="matchBox" class="card match-box">
         <div class="section-head"><h2>Match & stand</h2><span class="counter">2 tegen 2</span></div>
@@ -1252,9 +1324,34 @@ function renderSessionCapacity(count){
   bar.setAttribute('aria-valuenow',String(occupied));
   bar.setAttribute('aria-valuetext',`${label}. ${status}.`);
 }
-function renderSession(){sessionCounts[activeSession.id]=participants.length;renderSessionCapacity(participants.length);renderTabs();const orderedParticipants=[...participants].sort((a,b)=>{const ta=a.created_at||'',tb=b.created_at||'';return ta.localeCompare(tb)||String(a.id??'').localeCompare(String(b.id??''))});/* Reserveposities worden bij iedere herlaadbeurt opnieuw bepaald op inschrijfvolgorde. Na afmelding schuift de eerstvolgende reserve automatisch door. */const reserveNumbers=new Map(orderedParticipants.slice(4).map((p,i)=>[String(p.id),i+1]));const reserveNames=new Map(orderedParticipants.slice(4).filter(p=>!p.is_guest).map(p=>[p.player_name,reserveNumbers.get(String(p.id))]));const selected=new Set(participants.filter(p=>!p.is_guest).map(p=>p.player_name));$('#players').innerHTML=fixedPlayers.map(n=>`<button class="player ${selected.has(n)?(reserveNames.has(n)?'selected reserve':'selected'):''}" data-name="${n}" ${reserveNames.has(n)?`title="Reserve ${reserveNames.get(n)}"`:''}>${n}${reserveNames.has(n)?`<small class="reserve-label">Reserve ${reserveNames.get(n)}</small>`:''}</button>`).join('')+(isGuest?'':`<button id="guestToggle" class="player guest-player" type="button">+ Gast</button>`);$$('.player[data-name]').forEach(b=>b.onclick=()=>togglePlayer(b.dataset.name));if(!isGuest)$('#guestToggle').onclick=()=>{const row=$('.guest-row');row.classList.toggle('open');$('#guestToggle').classList.toggle('active',row.classList.contains('open'));if(row.classList.contains('open'))setTimeout(()=>$('#guestName').focus(),50)};
+function renderSession(){sessionCounts[activeSession.id]=participants.length;renderSessionCapacity(participants.length);renderTabs();const orderedParticipants=[...participants].sort((a,b)=>{const ta=a.created_at||'',tb=b.created_at||'';return ta.localeCompare(tb)||String(a.id??'').localeCompare(String(b.id??''))});/* Reserveposities worden bij iedere herlaadbeurt opnieuw bepaald op inschrijfvolgorde. Na afmelding schuift de eerstvolgende reserve automatisch door. */const reserveNumbers=new Map(orderedParticipants.slice(4).map((p,i)=>[String(p.id),i+1]));const reserveNames=new Map(orderedParticipants.slice(4).filter(p=>!p.is_guest).map(p=>[p.player_name,reserveNumbers.get(String(p.id))]));const selected=new Set(participants.filter(p=>!p.is_guest).map(p=>p.player_name));$('#players').innerHTML=fixedPlayers.map(n=>`<button class="player ${selected.has(n)?(reserveNames.has(n)?'selected reserve':'selected'):''}" data-name="${n}" ${reserveNames.has(n)?`title="Reserve ${reserveNames.get(n)}"`:''}>${n}${reserveNames.has(n)?`<small class="reserve-label">Reserve ${reserveNames.get(n)}</small>`:''}</button>`).join('')+(isGuest?'':`<button id="guestToggle" class="player guest-player" type="button">+ Gast</button>`);$$('.player[data-name]').forEach(b=>b.onclick=()=>togglePlayer(b.dataset.name));void refreshSignupCreditBars();if(!isGuest)$('#guestToggle').onclick=()=>{const row=$('.guest-row');row.classList.toggle('open');$('#guestToggle').classList.toggle('active',row.classList.contains('open'));if(row.classList.contains('open'))setTimeout(()=>$('#guestName').focus(),50)};
  const guests=participants.filter(p=>p.is_guest);const reserveIds=new Set(orderedParticipants.slice(4).filter(p=>p.is_guest).map(p=>String(p.id)));$('#guestList').innerHTML=guests.map(g=>`<button class="guest-chip ${reserveIds.has(String(g.id))?'reserve':''}" data-id="${g.id}" data-label="${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}">✕ ${escapeHtml(g.player_name)}${g.guest_owner?' · via '+escapeHtml(g.guest_owner):''}${reserveIds.has(String(g.id))?` · Reserve ${reserveNumbers.get(String(g.id))}`:''}</button>`).join('');if(!isGuest)$$('.guest-chip').forEach(b=>b.onclick=()=>removeGuest(b.dataset.id));const occ=occupancyMessage(participants.length);$('#occupancy').className='occupancy '+occ.c;$('#occupancy').textContent=occ.t;
  const isMatch=activeSession.session_type==='match';$('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);$('#matchBox').classList.toggle('show',isMatch);if(isMatch)renderMatch();if(isGuest)$$('#sets input,#sets select').forEach(el=>{el.disabled=true});const editable=canEdit();$$('#players button,#trainingBtn,#matchBtn,#addGuest,#guestName,#guestOwner,#guestList button,#saveMatch,#teams select,#sets input,#randomTeams,#balancedTeams').forEach(x=>x.classList.toggle('is-disabled',!editable));let note=$('#lockNote');if(!note){note=document.createElement('div');note.id='lockNote';note.className='locked-note';$('#week').insertBefore(note,$('#week').children[1])}note.classList.toggle('hidden',editable||isGuest);note.textContent='🔒 Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.'}
+  let signupCreditRequest=0;
+  async function refreshSignupCreditBars(){
+    const request=++signupCreditRequest;
+    const buttons=[...document.querySelectorAll('#week #players .player[data-name]')];
+    if(!buttons.length)return;
+    // Reuse the exact credit calculation used by the Players overview.
+    await unifiedLoadCredits();
+    if(request!==signupCreditRequest)return;
+    for(const button of buttons){
+      const name=button.dataset.name;
+      button.querySelector('.credit-mini-track')?.remove();
+      if(unifiedCreditsState!=='ready'||button.classList.contains('reserve'))continue;
+      const usage=unifiedCredits?.[name]||{past:0,future:0};
+      const left=creditConfig.perPlayer-usage.past-usage.future;
+      const fraction=Math.max(0,Math.min(1,left/creditConfig.perPlayer));
+      // Red at empty, amber at midpoint, blue at full.
+      const barColor=button.classList.contains('selected')?'#ffffff':'#1264d8';
+      const track=document.createElement('span');track.className='credit-mini-track';track.setAttribute('aria-hidden','true');
+      const fill=document.createElement('span');fill.className='credit-mini-fill';
+      fill.style.width=(fraction*100)+'%';fill.style.backgroundColor=barColor;
+      track.append(fill);button.append(track);
+      button.title=`${name}: ${left} van ${creditConfig.perPlayer} credits over (inclusief reserveringen)`;
+      button.setAttribute('aria-label',button.textContent.trim()+`, ${left} credits over`);
+    }
+  }
 async function togglePlayer(name){if(!requireEdit())return;const row=participants.find(p=>p.player_name===name&&!p.is_guest);if(row){if(configured){const {error}=await db.from('participants').delete().eq('id',row.id);if(error)return toast('Dat ging mis. Zelfs uitschrijven lukt vandaag niet.')}else{participants=participants.filter(p=>p.id!==row.id);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}toast(jokesOut[Math.floor(Math.random()*jokesOut.length)].replace('{name}',name))}else{const entry={session_id:activeSession.id,player_name:name,is_guest:false};if(configured){const {error}=await db.from('participants').insert(entry);if(error)return toast('Inschrijving mislukt. De techniek speelt ook op amateurniveau.')}else{entry.id=Date.now();participants.push(entry);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}toast(signupRemark(name))}await loadSession(activeSession.id);if(!row){await unifiedLoadCredits();if(unifiedCreditsState==='ready'){const v=unifiedCredits[name]||{past:0,future:0};const left=creditConfig.perPlayer-v.past-v.future;const ordered=[...participants].sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))||String(a.id).localeCompare(String(b.id)));const place=ordered.findIndex(p=>p.player_name===name&&!p.is_guest);toast(`${name}: ${left} van ${creditConfig.perPlayer} credits over na aanmelding${place>=4?' (reserve, nog geen credit afgeschreven)':''}.`)}else toast('Aanmelding gelukt. Creditstand tijdelijk niet beschikbaar.')}}
 async function addGuest(){if(!requireEdit())return;const input=$('#guestName'),name=input.value.trim(),owner=$('#guestOwner').value;if(!name)return toast('Een gast zonder naam is wel héél mysterieus.');if(!fixedPlayers.includes(owner))return toast('Kies eerst welke vaste speler deze gast meeneemt.');const entry={session_id:activeSession.id,player_name:name,is_guest:true,guest_owner:owner};if(configured){const {error}=await db.from('participants').insert(entry);if(error)return toast('Deze gast staat blijkbaar niet op de lijst. Of de database doet moeilijk.')}else{entry.id=Date.now();participants.push(entry);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}input.value='';$('#guestOwner').value='';toast(`Gast ${name} doet mee. Sterkte voor de rest.`);await loadSession(activeSession.id)}
 async function removeGuest(id){if(!requireEdit())return;if(configured)await db.from('participants').delete().eq('id',id);else{participants=participants.filter(p=>p.id!=id);localStorage.setItem('p_'+activeSession.id,JSON.stringify(participants))}await loadSession(activeSession.id)}
@@ -1968,7 +2065,7 @@ function noteWidget(host,id,kind,archive=false){
  const value=noteCache.get(noteKey(id,kind))||'';
  host.innerHTML='';host.classList.remove('expanded');host.classList.add('session-note');
  const toggle=document.createElement('button');toggle.type='button';toggle.className='session-note-toggle';toggle.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 3v-7.5A7.5 7.5 0 0 1 10.5 7H12"/><path d="m14 4 6 6M11 13l3-1 7-7a2.1 2.1 0 0 0-3-3l-7 7-1 4Z"/></svg><span>${isMatch?'Wedstrijdverslag':'Opmerking'}</span>`;
- if(!isMatch){toggle.innerHTML='<span>Plaats opmerking</span>';}
+ if(!isMatch){toggle.innerHTML='<span>'+'Plaats opmerking!'+'</span>';}
  const preview=document.createElement('p');preview.className='session-note-preview';preview.textContent=value||'Nog niets geschreven.';
  const close=document.createElement('button');close.hidden=true;close.type='button';close.className='session-note-close';close.setAttribute('aria-label','Opmerking sluiten');close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
  const editor=document.createElement('div');editor.className='session-note-editor';editor.hidden=true;
@@ -1977,17 +2074,27 @@ function noteWidget(host,id,kind,archive=false){
  const save=document.createElement('button');save.type='button';save.textContent='Opslaan';
  editor.append(input,status);if(editable)editor.append(save);
  if(!editable){input.readOnly=true;status.textContent=isGuest?'Gastmodus: alleen lezen.':'Alleen de admin kan oude verslagen aanpassen.';}
- function setExpanded(open){editor.hidden=!open;host.classList.toggle('expanded',open);close.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open&&editable)input.focus();}
+ function setExpanded(open){
+    const separate=kind==='day'&&!archive&&host.id==='dayNote';
+    const panel=separate?document.querySelector('#dayNoteEditorPanel'):null;
+    if(panel){panel.hidden=!open;host.classList.toggle('note-open',open);host.classList.remove('expanded');close.hidden=false;editor.hidden=false;}
+    else{editor.hidden=!open;host.classList.toggle('expanded',open);close.hidden=!open;}
+    toggle.setAttribute('aria-expanded',String(open));if(open&&editable)input.focus();
+   }
  close.addEventListener('click',()=>setExpanded(false));
- toggle.addEventListener('click',()=>setExpanded(!host.classList.contains('expanded')));
+ toggle.addEventListener('click',()=>setExpanded(!(host.classList.contains('expanded')||host.classList.contains('note-open'))));
  save.addEventListener('click',async()=>{
   const content=input.value.trim();save.disabled=true;status.textContent='Opslaan...';
   const {error}=await db.from('session_notes').upsert({session_id:id,kind,content},{onConflict:'session_id,kind'});
   save.disabled=false;
   if(error){status.textContent='Opslaan mislukt. Controleer de Supabase-tabel session_notes en rechten.';console.warn(error);return;}
-  noteCache.set(noteKey(id,kind),content);if(kind==='day'&&activeSession?.id==id)renderSessionNoteHeadline();preview.textContent=content||'Nog niets geschreven.';toggle.querySelector('span').textContent=(isMatch?'Wedstrijdverslag':'Plaats opmerking')+(content?' ✓':'');status.textContent='Opgeslagen voor iedereen.';toast('Notitie opgeslagen.');
+  noteCache.set(noteKey(id,kind),content);if(kind==='day'&&activeSession?.id==id)renderSessionNoteHeadline();preview.textContent=content||'Nog niets geschreven.';toggle.querySelector('span').textContent=isMatch?'Wedstrijdverslag'+(content?' ✓':''):'Plaats opmerking!';status.textContent='Opgeslagen voor iedereen.';toast('Notitie opgeslagen.');
  });
- host.append(toggle,close,preview,editor);
+ if(kind==='day'&&!archive&&host.id==='dayNote'){
+    const panel=document.querySelector('#dayNoteEditorPanel');
+    host.append(toggle);
+    if(panel){panel.replaceChildren(close,preview,editor);panel.hidden=true;}
+   }else host.append(toggle,close,preview,editor);
 }
 function renderSessionNoteHeadline(){
  const el=document.querySelector('#sessionNoteHeadline');if(!el)return;
