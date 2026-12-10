@@ -1130,6 +1130,7 @@ button:active{transform:scale(.985)}
 .account-footer .os-panel small{display:none}
 .account-footer .os-panel:focus-within small,.account-footer .os-panel.has-error small{display:block;position:absolute;left:12px;right:12px;transform:translateY(30px);padding:6px 8px;background:#fff4dc;border-radius:6px;font-size:11px;text-align:center}
 
+.os-diag-overlay.hidden{display:none!important}
 .os-diag-overlay{position:fixed;inset:0;background:#0a2145a8;z-index:10001;display:grid;place-items:center;padding:14px}
 .os-diag-card{width:min(100%,440px);max-height:85dvh;overflow:auto;border-radius:18px;background:#fff;padding:19px;color:#193351;box-shadow:0 20px 50px #061b3760}
 .os-diag-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.os-diag-head h2{margin:0;font-size:19px}.os-diag-head button{border:0;border-radius:8px;padding:7px 10px;background:#eaf3ff;color:#164e91}
@@ -1254,6 +1255,46 @@ document.getElementById('osButton').addEventListener('click',async()=>{
   else{await osReady.Notifications.requestPermission();await osReady.User.PushSubscription.optIn();toast('Notificaties ingeschakeld.');}
  }catch(e){toast('Notificaties: '+e.message)}finally{osUpdate()}
 });
+
+
+// Read-only device diagnostics. No subscription credentials are exposed.
+let osDiagLast='';
+async function osDiagnose(){
+ const rows=document.getElementById('osDiagRows');
+ rows.replaceChildren();
+ const facts=[];
+ const add=(label,value)=>{facts.push([label,String(value)]);const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=String(value);row.append(dt,dd);rows.append(row)};
+ add('App', 'Padel Thursday');
+ add('Website',location.origin+location.pathname);
+ add('OneSignal App ID',ONESIGNAL_APP_ID);
+ add('SDK gestart',osReady?'Ja':'Nee');
+ add('Toestemming',typeof Notification==='undefined'?'Niet beschikbaar':Notification.permission);
+ add('Web Push ondersteund',('serviceWorker' in navigator&&'PushManager' in window)?'Ja':'Nee');
+ if(osReady){
+  const push=osReady.User?.PushSubscription;
+  add('Opt-in status',push?.optedIn===true?'Actief':push?.optedIn===false?'Uit':'Onbekend');
+  add('Subscription ID',push?.id||'ONTBREEKT');
+  add('OneSignal token',push?.token?'Aanwezig':'Ontbreekt');
+  add('OneSignal User ID',osReady.User?.onesignalId||'Ontbreekt');
+ }else{
+  add('Subscription ID','Niet te controleren: SDK niet gestart');
+ }
+ try{
+  if('serviceWorker' in navigator){
+   const reg=await navigator.serviceWorker.getRegistration('./');
+   add('Serviceworker',reg?.active?.scriptURL||'Geen actieve serviceworker');
+   const sub=await reg?.pushManager?.getSubscription();
+   add('Browser pushabonnement',sub?'Aanwezig':'Ontbreekt');
+  }
+ }catch(e){add('Serviceworker fout',e.message||String(e))}
+ osDiagLast=facts.map(([a,b])=>a+': '+b).join('\\n');
+}
+const osDialog=document.getElementById('osDiagnoseDialog');
+document.getElementById('osDiagnoseOpen').addEventListener('click',()=>{osDialog.classList.remove('hidden');void osDiagnose()});
+document.getElementById('osDiagClose').addEventListener('click',()=>osDialog.classList.add('hidden'));
+osDialog.addEventListener('click',e=>{if(e.target===osDialog)osDialog.classList.add('hidden')});
+document.getElementById('osDiagRefresh').addEventListener('click',()=>void osDiagnose());
+document.getElementById('osDiagCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(osDiagLast);toast('Diagnose gekopieerd.')}catch{toast('Kopiëren niet beschikbaar. Maak een screenshot.')}});
 
 let sessions=[],activeSession=null,participants=[],matchData=null,setData=[],sessionCounts={},currentUser=null,isAdmin=false;
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
