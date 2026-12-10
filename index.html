@@ -1193,7 +1193,7 @@ button:active{transform:scale(.985)}
     <div class="os-diag-head"><h2 id="osDiagTitle">🔔 Controle meldingen</h2><button id="osDiagClose" type="button" aria-label="Sluiten">✕</button></div>
     <p>Controleer of deze telefoon echt bij OneSignal is geregistreerd.</p>
     <dl id="osDiagRows" class="os-diag-rows" aria-live="polite"></dl>
-    <div class="os-diag-actions"><button type="button" id="osDiagRefresh">Opnieuw controleren</button><button type="button" id="osDiagCopy">Kopieer diagnose</button></div>
+    <div class="os-diag-actions"><button type="button" id="osDiagRefresh">Opnieuw controleren</button><button type="button" id="osDiagCopy">Kopieer diagnose</button><button type="button" id="osDiagBadge">Test rood bolletje</button></div>
     <small>De Subscription ID is een technische identificatie. Deel geen privé-inloggegevens of API-sleutels.</small>
   </section>
 </div>
@@ -1310,6 +1310,7 @@ async function osDiagnose(){
  add('OneSignal App ID',ONESIGNAL_APP_ID);
  add('SDK gestart',osReady?'Ja':'Nee');
  add('Toestemming',typeof Notification==='undefined'?'Niet beschikbaar':Notification.permission);
+ add('Badge ondersteund',('setAppBadge' in navigator)?'Ja':'Nee');
  add('Web Push ondersteund',('serviceWorker' in navigator&&'PushManager' in window)?'Ja':'Nee');
  if(osReady){
   const push=osReady.User?.PushSubscription;
@@ -1335,6 +1336,11 @@ document.getElementById('osDiagnoseOpen').addEventListener('click',()=>{osDialog
 document.getElementById('osDiagClose').addEventListener('click',()=>osDialog.classList.add('hidden'));
 osDialog.addEventListener('click',e=>{if(e.target===osDialog)osDialog.classList.add('hidden')});
 document.getElementById('osDiagRefresh').addEventListener('click',()=>void osDiagnose());
+document.getElementById('osDiagBadge').addEventListener('click',async()=>{
+ if(!('setAppBadge' in navigator)){toast('Rode bolletjes worden op dit toestel niet ondersteund.');return}
+ try{await navigator.setAppBadge(3);toast('Ga nu naar je beginscherm: je hoort een rode 3 te zien.')}
+ catch(e){toast('Badge mislukt: '+(e?.message||e))}
+});
 document.getElementById('osDiagCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(osDiagLast);toast('Diagnose gekopieerd.')}catch{toast('Kopiëren niet beschikbaar. Maak een screenshot.')}});
 
 let sessions=[],activeSession=null,participants=[],matchData=null,setData=[],sessionCounts={},currentUser=null,isAdmin=false;
@@ -2288,5 +2294,6 @@ renderHistory=function(){originalRenderHistory();if(archiveMode!=='past')return;
 };
 
 </script>
+  <script src="./padel-badge.js" defer></script>
 </body>
 </html>
