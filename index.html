@@ -1223,6 +1223,28 @@ const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null
 
 // OneSignal App ID is public; NEVER put a REST API key in this HTML.
 const ONESIGNAL_APP_ID='e00dd5c1-2725-4074-94b9-05581579746a';
+
+// Register each phone's own subscription ID in Supabase (not a fixed ID).
+let padelLastSubscriptionId=null;
+async function padelSyncDevice(){
+  if(!osReady||!db)return;
+  try{
+    const push=osReady.User?.PushSubscription;
+    const id=push?.id||padelLastSubscriptionId;
+    if(!id)return;
+    if(push?.id)padelLastSubscriptionId=push.id;
+    const {data:{session}}=await db.auth.getSession();
+    if(!session?.access_token)return;
+    const enabled=Boolean(push?.optedIn&&push?.id);
+    const response=await fetch(SUPABASE_URL+'/functions/v1/padel-onesignal',{
+      method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,
+        Authorization:'Bearer '+session.access_token},
+      body:JSON.stringify({action:'device',subscription_id:id,enabled})
+    });
+    if(!response.ok)throw Error('HTTP '+response.status);
+  }catch(e){console.warn('Registratie notificatietoestel mislukt:',e)}
+}
+
 let osReady=null;
 function osConfigured(){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ONESIGNAL_APP_ID)}
 function osUpdate(){
@@ -1234,33 +1256,18 @@ function osUpdate(){
  if(!osConfigured()){button.disabled=true;button.textContent='🔔 Niet ingesteld';status.textContent='OneSignal App ID ontbreekt.';return}
  if(!('serviceWorker' in navigator)){button.disabled=true;button.textContent='🔔 Niet beschikbaar';status.textContent='Open de app via het beginscherm van je iPhone.';return}
  const opted=!!osReady?.User?.PushSubscription?.optedIn;
- button.textContent=opted&&osReady?.User?.PushSubscription?.id?'🔔 Meldingen aan':opted?'🔔 Registratie controleren':'🔔 Meldingen uit';
- status.textContent=osReady?(opted&&!osReady.User.PushSubscription.id?'Toestemming actief, maar nog geen Subscription ID.':'Tik om meldingen '+(opted?'uit':'in')+' te schakelen.'):'OneSignal wordt geladen…';
+ button.textContent=opted?'🔔 Meldingen aan':'🔔 Meldingen uit';
+ status.textContent=osReady?(opted?'Tik om meldingen uit te zetten.':'Tik om meldingen in te schakelen.'):'OneSignal wordt geladen…';
 }
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 window.OneSignalDeferred.push(async function(OneSignal){
  if(!osConfigured())return;
  try{
-  // GitHub Pages project site: explicitly register the worker at the correct origin and scope.
-  const workerUrl=new URL('./OneSignalSDKWorker.js',location.href);
-  const workerScope=new URL('./',location.href).pathname;
-  if(!('serviceWorker' in navigator))throw Error('Serviceworkers worden niet ondersteund in deze browser.');
-  const registration=await navigator.serviceWorker.register(workerUrl.href,{scope:workerScope,updateViaCache:'none'});
-  await registration.update();
-  if(!registration.active){
-    await Promise.race([
-      new Promise((resolve,reject)=>{
-        const worker=registration.installing||registration.waiting;
-        if(!worker){reject(Error('Serviceworker niet actief.'));return;}
-        const listener=()=>{if(worker.state==='activated'){worker.removeEventListener('statechange',listener);resolve();}};
-        worker.addEventListener('statechange',listener);listener();
-      }),
-      new Promise((_,reject)=>setTimeout(()=>reject(Error('Serviceworker activering duurt te lang.')),12000))
-    ]);
-  }
-  await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:workerUrl.pathname,serviceWorkerParam:{scope:workerScope},notifyButton:{enable:false}});
+  await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'OneSignalSDKWorker.js',serviceWorkerParam:{scope:'./'},notifyButton:{enable:false}});
   osReady=OneSignal;
   OneSignal.User.PushSubscription.addEventListener('change',osUpdate);
+  OneSignal.User.PushSubscription.addEventListener('change',()=>{void padelSyncDevice()});
+  void padelSyncDevice();
   osUpdate();
  }catch(e){console.error('OneSignal:',e);const panel=document.getElementById('osPanel');panel.classList.add('has-error');document.getElementById('osStatus').textContent='OneSignal starten mislukt: '+(e?.message||'onbekende fout');osUpdate()}
 });
@@ -1270,7 +1277,7 @@ document.getElementById('osButton').addEventListener('click',async()=>{
  try{
   if(osReady.User.PushSubscription.optedIn){await osReady.User.PushSubscription.optOut();toast('Notificaties uitgeschakeld.');}
   else{await osReady.Notifications.requestPermission();await osReady.User.PushSubscription.optIn();toast('Notificaties ingeschakeld.');}
- }catch(e){toast('Notificaties: '+e.message)}finally{osUpdate()}
+ }catch(e){toast('Notificaties: '+e.message)}finally{osUpdate();void padelSyncDevice()}
 });
 
 
@@ -1298,12 +1305,8 @@ async function osDiagnose(){
  }
  try{
   if('serviceWorker' in navigator){
-   const scopeUrl=new URL('./',location.href);
-   const registrations=await navigator.serviceWorker.getRegistrations();
-   const reg=registrations.find(r=>r.scope===scopeUrl.href)||await navigator.serviceWorker.getRegistration(scopeUrl.href);
+   const reg=await navigator.serviceWorker.getRegistration('./');
    add('Serviceworker',reg?.active?.scriptURL||'Geen actieve serviceworker');
-   add('Serviceworker-status',reg?.active?.state||reg?.installing?.state||reg?.waiting?.state||'Niet geregistreerd');
-   add('Scope',reg?.scope||scopeUrl.href);
    const sub=await reg?.pushManager?.getSubscription();
    add('Browser pushabonnement',sub?'Aanwezig':'Ontbreekt');
   }
@@ -1393,7 +1396,7 @@ async function registerLoginIp(session){
     if(isAdmin)auditTodayTimer=setInterval(()=>void refreshAuditToday(),15000);
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isAdmin)void refreshAuditToday()});
-async function setAuth(session){currentUser=session?.user||null;osUpdate();if(!currentUser){isAdmin=false;clearInterval(auditTodayTimer);void refreshAuditToday();isGuest=false;document.body.classList.remove('guest-mode');$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');return}isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;startAuditToday();document.body.classList.toggle('guest-mode',isGuest);$('#guestBanner').hidden=!isGuest;$('.guest-only-help').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);if(!isAdmin&&archiveMode==='audit')archiveMode='future';$('#footerRole').textContent=isGuest?'Gast · alleen lezen':isAdmin?'Admin':'Groepsaccount';$('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await startApp()}
+async function setAuth(session){currentUser=session?.user||null;osUpdate();if(currentUser)setTimeout(()=>void padelSyncDevice(),1200);if(!currentUser){isAdmin=false;clearInterval(auditTodayTimer);void refreshAuditToday();isGuest=false;document.body.classList.remove('guest-mode');$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');return}isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;startAuditToday();document.body.classList.toggle('guest-mode',isGuest);$('#guestBanner').hidden=!isGuest;$('.guest-only-help').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);if(!isAdmin&&archiveMode==='audit')archiveMode='future';$('#footerRole').textContent=isGuest?'Gast · alleen lezen':isAdmin?'Admin':'Groepsaccount';$('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await startApp()}
 async function openAdminSession(id){if(!isAdmin)return;let s=sessions.find(x=>x.id==id);if(!s){const r=await db.from('sessions').select('*').eq('id',id).single();s=r.data;if(s)sessions.push(s)}if(s){$$('.nav button,.view').forEach(x=>x.classList.remove('active'));$('.nav button[data-view="week"]').classList.add('active');$('#week').classList.add('active');await loadSession(id);window.scrollTo({top:0,behavior:'smooth'});toast('Adminmodus: oude sessie geopend. Voorzichtig, dit is historisch bewijsmateriaal.')}}
 
 async function ensureSessions(){const dates=nextThursdays().map(iso);if(!configured){sessions=dates.map((d,i)=>({id:i+1,session_date:d,session_type:'training'}));return}
