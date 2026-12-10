@@ -1247,39 +1247,56 @@ async function padelSyncDevice(){
 
 let osReady=null;
 function osConfigured(){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ONESIGNAL_APP_ID)}
+let osInitializing=false,osInitError='';
 function osUpdate(){
  const panel=document.getElementById('osPanel'),button=document.getElementById('osButton'),status=document.getElementById('osStatus');
  if(!panel||!button||!status)return;
  panel.classList.toggle('hidden',!currentUser);
  if(!currentUser)return;
- button.disabled=!osReady;
- if(!osConfigured()){button.disabled=true;button.textContent='🔔 Niet ingesteld';status.textContent='OneSignal App ID ontbreekt.';return}
- if(!('serviceWorker' in navigator)){button.disabled=true;button.textContent='🔔 Niet beschikbaar';status.textContent='Open de app via het beginscherm van je iPhone.';return}
- const opted=!!osReady?.User?.PushSubscription?.optedIn;
- button.textContent=opted?'🔔 Meldingen aan':'🔔 Meldingen uit';
- status.textContent=osReady?(opted?'Tik om meldingen uit te zetten.':'Tik om meldingen in te schakelen.'):'OneSignal wordt geladen…';
+ // Keep the link clickable even when OneSignal initialization fails.
+ button.disabled=false;
+ if(!osConfigured()){button.textContent='🔔 Niet ingesteld';status.textContent='OneSignal App ID ontbreekt.';return}
+ if(!('serviceWorker' in navigator)){button.textContent='🔔 Niet beschikbaar';status.textContent='Open de app via het beginscherm van je iPhone.';return}
+ if(osReady){const push=osReady.User?.PushSubscription;button.textContent=push?.optedIn?'🔔 Meldingen aan':'🔔 Meldingen uit';status.textContent=push?.optedIn?'Meldingen staan aan.':'Tik om meldingen aan te zetten.';panel.classList.remove('has-error');return}
+ button.textContent='🔔 Meldingen instellen';status.textContent=osInitError||'OneSignal laden. Tik om opnieuw te proberen.';panel.classList.toggle('has-error',!!osInitError);
+}
+async function osInitialize(OneSignal){
+ if(osReady||osInitializing||!osConfigured())return;
+ osInitializing=true;osInitError='';osUpdate();
+ try{
+  const workerUrl=new URL('./OneSignalSDKWorker.js',location.href);
+  const workerScope=new URL('./',location.href).pathname;
+  const registration=await navigator.serviceWorker.register(workerUrl.href,{scope:workerScope,updateViaCache:'none'});
+  await registration.update();
+  if(!registration.active){
+   await Promise.race([
+    new Promise((resolve,reject)=>{const w=registration.installing||registration.waiting;if(!w){reject(Error('Serviceworker niet actief.'));return}const onChange=()=>{if(w.state==='activated'){w.removeEventListener('statechange',onChange);resolve()}};w.addEventListener('statechange',onChange);onChange()}),
+    new Promise((_,reject)=>setTimeout(()=>reject(Error('Serviceworker activering duurt te lang.')),12000))
+   ]);
+  }
+  await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:workerUrl.pathname,serviceWorkerParam:{scope:workerScope},notifyButton:{enable:false}});
+  osReady=OneSignal;
+  OneSignal.User.PushSubscription.addEventListener('change',()=>{osUpdate();void padelSyncDevice()});
+  void padelSyncDevice();
+ }catch(e){console.error('OneSignal initialisatie:',e);osInitError='OneSignal: '+(e?.message||'starten mislukt')}
+ finally{osInitializing=false;osUpdate()}
 }
 window.OneSignalDeferred=window.OneSignalDeferred||[];
-window.OneSignalDeferred.push(async function(OneSignal){
- if(!osConfigured())return;
- try{
-  await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'OneSignalSDKWorker.js',serviceWorkerParam:{scope:'./'},notifyButton:{enable:false}});
-  osReady=OneSignal;
-  OneSignal.User.PushSubscription.addEventListener('change',osUpdate);
-  OneSignal.User.PushSubscription.addEventListener('change',()=>{void padelSyncDevice()});
-  void padelSyncDevice();
-  osUpdate();
- }catch(e){console.error('OneSignal:',e);const panel=document.getElementById('osPanel');panel.classList.add('has-error');document.getElementById('osStatus').textContent='OneSignal starten mislukt: '+(e?.message||'onbekende fout');osUpdate()}
-});
+window.OneSignalDeferred.push(osInitialize);
 document.getElementById('osButton').addEventListener('click',async()=>{
- const b=document.getElementById('osButton');if(!osReady)return;
- b.disabled=true;
+ if(!osConfigured()){toast('OneSignal App ID ontbreekt.');return}
+ if(!('serviceWorker' in navigator)){toast('Open de webapp via het beginscherm van je iPhone.');return}
+ if(!osReady){
+  if(window.OneSignal?.init)await osInitialize(window.OneSignal);
+  else{osInitError='OneSignal SDK niet geladen. Heropen de webapp.';osUpdate();toast(osInitError);return}
+  if(!osReady){toast(osInitError||'OneSignal nog niet gereed.');return}
+ }
+ const b=document.getElementById('osButton');b.disabled=true;
  try{
   if(osReady.User.PushSubscription.optedIn){await osReady.User.PushSubscription.optOut();toast('Notificaties uitgeschakeld.');}
   else{await osReady.Notifications.requestPermission();await osReady.User.PushSubscription.optIn();toast('Notificaties ingeschakeld.');}
  }catch(e){toast('Notificaties: '+e.message)}finally{osUpdate();void padelSyncDevice()}
 });
-
 
 // Read-only device diagnostics. No subscription credentials are exposed.
 let osDiagLast='';
