@@ -231,6 +231,20 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
 .hok{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700}
 .whochips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.whochips span{padding:7px 11px;border-radius:99px;background:var(--row);font-size:14px;font-weight:650}.whochips small{font-weight:500;color:var(--mut)}
 .share-export-card .full-banner{display:none}
+
+/* ---- Baan, spelvorm, tijdkiezers ---- */
+.court-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:800;letter-spacing:.01em;margin-left:2px}
+.court-chip[hidden]{display:none}
+.share-export-card .court-chip{background:rgba(255,255,255,.22)!important;color:#fff!important}
+.time{flex-wrap:wrap}
+.court{position:relative;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.court::-webkit-scrollbar{display:none}
+.cp{flex:0 0 46px;height:46px;border:0;border-radius:12px;background:var(--row);color:var(--ink);font-size:17px;font-weight:750;display:grid;place-items:center;scroll-snap-align:center;box-shadow:inset 0 0 0 .5px var(--line)}
+.cp.none{flex:0 0 auto;padding:0 14px;font-size:14px;font-weight:650;color:var(--mut)}
+.cp.on{background:var(--fill);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--fill) 35%,transparent)}
+.opt{text-transform:none;letter-spacing:0;font-weight:500}
+.seg button small{font-size:11px;font-weight:500;opacity:.85;margin-left:2px}
+.two select.fld{min-height:46px}
 </style>
 </head>
 <body>
@@ -258,7 +272,7 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
    <div class="dates" aria-label="Kies een donderdag"><button type="button" class="dtab add" id="extraAdd" aria-label="Extra sessie plannen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b class="ax">Extra</b><em>sessie</em></button><div id="sessionTabs" class="dtabs"></div></div>
    <div id="attn" class="attn" hidden></div>
    <div id="sessionCard" class="card scard">
-    <div class="session-summary"><span id="sessionTypeBadge" class="session-type-badge">TRAINING</span><div class="session-info"><span class="session-dow">DONDERDAG</span><div id="dateTitle" class="date-title"></div><div class="time"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sessionTime"></span></div></div></div>
+    <div class="session-summary"><span id="sessionTypeBadge" class="session-type-badge">TRAINING</span><div class="session-info"><span class="session-dow">DONDERDAG</span><div id="dateTitle" class="date-title"></div><div class="time" id="timeLine"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sessionTime"></span></div></div></div>
     <div id="extraBanner" class="extra-banner" hidden><span class="xt"></span><button type="button" id="extraCancel" class="xlink"></button></div>
     <div id="fullBanner" class="full-banner" hidden><span class="ft"></span><button type="button" id="fullAct" class="xlink" hidden></button></div>
     <div id="noteLine" class="note-line" hidden></div>
@@ -273,7 +287,7 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
     <div class="actions note-actions"><button id="noteBtn" class="btn tint" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/></svg><span>Opmerking</span></button><button id="copyPlayers" class="btn wa" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>WhatsApp</span></button></div>
    </div>
    <div id="matchBox" class="card match-box">
-    <div class="ph"><h2>Match &amp; stand</h2><span class="pill match">2 tegen 2</span></div>
+    <div class="ph"><h2>Match &amp; stand</h2><span class="pill match" id="matchFmt">2 tegen 2</span></div>
     <div class="btnrow"><button id="randomTeams" type="button" class="btn tint grow">Willekeurige teams</button><button id="balancedTeams" type="button" class="btn tint grow">Gebalanceerd op stand</button></div>
     <div id="sets"></div>
     <button id="saveMatch" class="btn primary wide" type="button">Stand opslaan</button>
@@ -326,7 +340,7 @@ document.querySelectorAll('.season-year').forEach(e=>e.textContent=SEASON_YEAR);
 let sessions=[],activeSession=null,participants=[],matchData=null,setData=[],sessionCounts={},currentUser=null,isAdmin=false,isGuest=false,appStarted=false;
 const DEFAULT_PLAYERS=['Jaap','Edwin','Zalmiy','Baris','Mick','Bas','Erik'];
 let playerRows=DEFAULT_PLAYERS.map((name,i)=>({name,active:true,sort_order:i+1,start_credits:null}));
-let settings={places:4,time_label:'20:00 – 21:30 uur',credits:19,euro:13.5};
+let settings={court:null,places:4,time_label:'20:00 – 21:30 uur',credits:19,euro:13.5};
 let extReady=false,dbQuips=[];
 const ALL=()=>playerRows.map(p=>p.name),ACT=()=>playerRows.filter(p=>p.active).map(p=>p.name);
 const startFor=n=>{const r=playerRows.find(p=>p.name===n);return r&&r.start_credits!==null&&r.start_credits!==undefined&&Number.isFinite(+r.start_credits)?+r.start_credits:settings.credits};
@@ -408,7 +422,7 @@ async function loadExt(){
  const [pl,st,qp]=await Promise.all([db.from('padel_players').select('*').order('sort_order').order('name'),db.from('padel_settings').select('*'),db.from('padel_quips').select('*').order('id')]);
  extReady=!pl.error&&!st.error&&!qp.error;
  if(!pl.error&&pl.data?.length)playerRows=pl.data.map(r=>({name:r.name,active:r.active!==false,sort_order:r.sort_order,start_credits:r.start_credits}));
- if(!st.error)(st.data||[]).forEach(r=>{if(r.key==='places')settings.places=+r.value||4;if(r.key==='time_label'&&r.value)settings.time_label=r.value;if(r.key==='credits')settings.credits=+r.value||19;if(r.key==='euro')settings.euro=+r.value||13.5});
+ if(!st.error)(st.data||[]).forEach(r=>{if(r.key==='places')settings.places=+r.value||4;if(r.key==='time_label'&&r.value)settings.time_label=r.value;if(r.key==='credits')settings.credits=+r.value||19;if(r.key==='court'){const c=parseInt(r.value,10);settings.court=c>=1&&c<=16?c:null}if(r.key==='euro')settings.euro=+r.value||13.5});
  dbQuips=qp.error?[]:(qp.data||[]);
 }
 /* ---------- Inloggen ---------- */
@@ -505,6 +519,33 @@ async function loadSessions(){
 /* ---------- Niet volgeraakt: wel opgeslagen, geen credits (tenzij de groep bevestigt dat er toch gespeeld is) ---------- */
 const isReleased=(s,n)=>!!s&&!s.is_extra&&!s.cancelled&&String(s.session_date)<today()&&n>0&&n<placesFor(s)&&!s.confirmed_played;
 const isConfirmedShort=(s,n)=>!!s&&!s.is_extra&&!s.cancelled&&String(s.session_date)<today()&&n>0&&n<placesFor(s)&&!!s.confirmed_played;
+
+/* ---------- Baan (1 t/m 16), tijden (hele en halve uren) en spelvorm ---------- */
+const isSingles=s=>!!s&&s.format==='single';
+const teamSize=s=>isSingles(s)?1:2;
+const courtFor=s=>{if(!s)return null;const c=parseInt(s.court,10);if(c>=1&&c<=16)return c;return s.is_extra?null:settings.court};
+const fmtMin=m=>{const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+const timeLabel=(st,en)=>`${fmtMin(st)} – ${fmtMin(en)} uur`;
+function parseTimeLabel(t){const m=/^\s*(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return null;
+ const snap=v=>Math.round(v/30)*30;let st=snap(+m[1]*60+ +m[2]),en=snap(+m[3]*60+ +m[4]);if(en===0)en=1440;if(st<360)st=360;if(st>1350)st=1350;if(en<=st||en>1440)en=Math.min(1440,st+90);return {st,en}}
+const defaultTimes=()=>parseTimeLabel(settings.time_label)||{st:1200,en:1290};
+function timeSelectsHTML(idS,idE,st,en){
+ const o=(from,to,sel)=>{let h='';for(let m=from;m<=to;m+=30)h+=`<option value="${m}" ${m===sel?'selected':''}>${fmtMin(m)}</option>`;return h};
+ return `<div class="two"><div><label class="lbl" for="${idS}">Van</label><select class="fld" id="${idS}">${o(360,1350,st)}</select></div><div><label class="lbl" for="${idE}">Tot</label><select class="fld" id="${idE}">${o(390,1440,en)}</select></div></div>`}
+function bindTimeSelects(root,idS,idE){
+ const S=root.querySelector('#'+idS),E=root.querySelector('#'+idE);let touched=false;
+ E.addEventListener('change',()=>{touched=true});
+ S.addEventListener('change',()=>{if(!touched)E.value=String(Math.min(1440,(+S.value)+90))});
+ return ()=>({st:+S.value,en:+E.value})}
+function courtPickerHTML(id,val,noneLabel){
+ return `<div class="court" id="${id}" role="radiogroup" aria-label="Baan" data-val="${val==null?'':val}"><button type="button" class="cp none${val==null?' on':''}" data-v="" role="radio" aria-checked="${val==null}">${esc(noneLabel)}</button>${Array.from({length:16},(_,i)=>`<button type="button" class="cp${val===i+1?' on':''}" data-v="${i+1}" role="radio" aria-checked="${val===i+1}" aria-label="Baan ${i+1}">${i+1}</button>`).join('')}</div>`}
+function bindCourtPicker(root,id){
+ const c=root.querySelector('#'+id);
+ c.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;c.dataset.val=b.dataset.v;c.querySelectorAll('.cp').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})});
+ const on=c.querySelector('.on');if(on)requestAnimationFrame(()=>{c.scrollLeft=Math.max(0,on.offsetLeft-(c.clientWidth-on.offsetWidth)/2)});
+ return ()=>{const v=parseInt(c.dataset.val,10);return v>=1&&v<=16?v:null}}
+const formatSegHTML=(id,val)=>`<div class="seg" id="${id}" role="radiogroup" aria-label="Spelvorm"><button type="button" data-f="double" class="${val!=='single'?'active':''}" role="radio" aria-checked="${val!=='single'}">Dubbel <small>2 tegen 2</small></button><button type="button" data-f="single" class="${val==='single'?'active':''}" role="radio" aria-checked="${val==='single'}">Enkel <small>1 tegen 1</small></button></div>`;
+function bindFormatSeg(root,id,onChange){const g=root.querySelector('#'+id);let cur=g.querySelector('.active')?.dataset.f||'double';g.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.dataset.f===cur)return;cur=b.dataset.f;g.querySelectorAll('[data-f]').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-checked',String(on))});if(onChange)onChange(cur)});return ()=>cur}
 const sessionNo=s=>{let n=0;for(const x of sessions){if(!x.is_extra)n++;if(x.id===s.id)return x.is_extra?0:n}return 0};
 async function ensureSessions(){
  const dates=nextThursdays().map(isoDate);
@@ -561,13 +602,13 @@ function renderSession(){
  const s=activeSession,places=placesFor(s),n=participants.length,isMatch=s.session_type==='match',reserves=Math.max(0,n-places),open=Math.max(0,places-n);
  sessionCounts[s.id]=n;$('#week').classList.toggle('match',isMatch);$('#week').classList.toggle('is-cancelled',!!s.cancelled);
  const b=$('#sessionTypeBadge');b.textContent=s.cancelled?'AFGELAST':isMatch?'MATCH':'TRAINING';b.classList.toggle('is-match',isMatch);b.classList.toggle('is-off',!!s.cancelled);
- $('#dateTitle').textContent=longDate(s.session_date);$('#sessionTime').textContent=s.time_label||settings.time_label;
+ $('#dateTitle').textContent=longDate(s.session_date);$('#sessionTime').textContent=s.time_label||settings.time_label;{const c=courtFor(s),t=$('#timeLine');let el=t.querySelector('.court-chip');if(!el){el=document.createElement('span');el.className='court-chip';t.append(el)}el.hidden=!c;el.textContent=c?'Baan '+c:''}
  $('#occ').innerHTML=`<b class="${n>=places?'ok':''}">${Math.min(n,places)}/${places}</b> op de baan${reserves?` · <em>+${reserves} ${reserves===1?'reserve':'reserves'}</em>`:open?` · nog ${open} ${open===1?'plek':'plekken'}`:''}`;
  $('#pips').innerHTML=Array.from({length:places},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
  $('#quip').textContent=s.cancelled?quip('cancelled'):occQuip(s.id,n);
  $('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);
  $('#matchBtn').setAttribute('aria-pressed',String(isMatch));$('#trainingBtn').setAttribute('aria-pressed',String(!isMatch));
- $('#matchBox').classList.toggle('show',isMatch);if(isMatch)renderMatch();
+ $('#matchBox').classList.toggle('show',isMatch);if(isMatch){$('#matchFmt').textContent=isSingles(s)?'1 tegen 1':'2 tegen 2';renderMatch()}
  renderExtraBanner(s);renderFullBanner(s);$('#cancelBanner').hidden=!s.cancelled;$('#lockNote').hidden=!(isPast()&&!isAdmin&&!isGuest&&!s.cancelled);
  for(const id of ['#copyPlayers','#copyMatch'])$(id).disabled=sessionShareBusy;
  renderList();renderTabs();renderNoteLine();void unifiedLoadCredits().then(()=>{if(activeSession===s)renderList()})}
@@ -622,20 +663,20 @@ async function setType(type){
 const isCompleteSet=(a,b)=>{if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a===b)return false;const hi=Math.max(a,b),lo=Math.min(a,b);return (hi===6&&lo<=4)||(hi===7&&(lo===5||lo===6))};
 const scoreIsEntered=(a,b)=>a!==''||b!=='';
 function renderMatch(){
- const names=participants.map(p=>p.player_name),v=matchData||{},opts=x=>'<option value="">Kies speler</option>'+names.map(n=>`<option value="${esc(n)}" ${n===x?'selected':''}>${esc(n)}</option>`).join('');
+ const sz=teamSize(activeSession),names=participants.map(p=>p.player_name),v=matchData||{},opts=x=>'<option value="">Kies speler</option>'+names.map(n=>`<option value="${esc(n)}" ${n===x?'selected':''}>${esc(n)}</option>`).join('');
  const sc=n=>{const x=setData.find(q=>q.set_number===n)||{};return [x.team1_score??'',x.team2_score??'']};
- const col=(t,a,b,k)=>`<div class="team-col"><h4>Team ${t}</h4><select class="fld" id="t${t}1" aria-label="Team ${t} speler 1">${opts(a)}</select><select class="fld" id="t${t}2" aria-label="Team ${t} speler 2">${opts(b)}</select><div class="tsl">Stand per set</div>${[1,2,3].map(n=>`<label class="tset"><span>Set ${n}</span><input class="fld" id="s${n}${k}" type="text" inputmode="numeric" maxlength="2" value="${sc(n)[k==='a'?0:1]}" aria-label="Team ${t} set ${n}"></label>`).join('')}</div>`;
+ const col=(t,a,b,k)=>`<div class="team-col"><h4>${sz===1?'Speler':'Team'} ${t}</h4><select class="fld" id="t${t}1" aria-label="${sz===1?'Speler':'Team '+t+' speler 1'}${sz===1?' '+t:''}">${opts(a)}</select>${sz>1?`<select class="fld" id="t${t}2" aria-label="Team ${t} speler 2">${opts(b)}</select>`:''}<div class="tsl">Stand per set</div>${[1,2,3].map(n=>`<label class="tset"><span>Set ${n}</span><input class="fld" id="s${n}${k}" type="text" inputmode="numeric" maxlength="2" value="${sc(n)[k==='a'?0:1]}" aria-label="${sz===1?'Speler':'Team'} ${t} set ${n}"></label>`).join('')}</div>`;
  $('#sets').innerHTML=`<div class="match-grid">${col(1,v.team1_player1,v.team1_player2,'a')}${col(2,v.team2_player1,v.team2_player2,'b')}</div><p class="mut small">Alleen volledig gespeelde sets tellen mee: 6-0 t/m 6-4, 7-5 of 7-6. Een tussenstand zoals 2-1 telt niet.</p>`;
  const sels=$$('#sets select'),upd=()=>{const ch=sels.map(x=>x.value).filter(Boolean);sels.forEach(sel=>[...sel.options].forEach(o=>{o.disabled=!!o.value&&o.value!==sel.value&&ch.includes(o.value)}))};
  sels.forEach(x=>x.addEventListener('change',upd));upd();$$('#sets input').forEach(i=>i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(0,2)}));
  const dis=isGuest||!canEdit();$$('#sets select,#sets input,#saveMatch,#randomTeams,#balancedTeams').forEach(x=>{x.disabled=dis});
  $('#matchReportBtn span').textContent=(noteCache.get(noteKey(activeSession.id,'match'))||'')?'Wedstrijdverslag lezen of aanpassen':'Wedstrijdverslag schrijven'}
-const candidatePlayers=()=>[...participants].sort(byCreated).slice(0,4).map(p=>p.player_name);
-function assignTeams(n){if(isGuest)return;['#t11','#t12','#t21','#t22'].forEach((id,i)=>{$(id).value=n[i]});$('#t11').dispatchEvent(new Event('change'));toast('Teams staan klaar',quip('teams_ready'))}
+const candidatePlayers=()=>[...participants].sort(byCreated).slice(0,teamSize(activeSession)*2).map(p=>p.player_name);
+function assignTeams(n){if(isGuest)return;const ids=teamSize(activeSession)===1?['#t11','#t21']:['#t11','#t12','#t21','#t22'];ids.forEach((id,i)=>{$(id).value=n[i]});$('#t11').dispatchEvent(new Event('change'));toast('Teams staan klaar',quip('teams_ready'))}
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 async function generateTeams(balanced){
- if(!requireEdit())return;const names=candidatePlayers();if(names.length<4||new Set(names).size<4)return toast('Teams indelen kan pas met vier aanmeldingen','Pannenkoek.');
- if(!balanced){assignTeams(shuffle(names));return}
+ if(!requireEdit())return;const names=candidatePlayers();const need=teamSize(activeSession)*2;if(names.length<need||new Set(names).size<need)return need===2?toast('Indelen kan pas met twee aanmeldingen','Een duel met jezelf blijft lastig.'):toast('Teams indelen kan pas met vier aanmeldingen','Pannenkoek.');
+ if(!balanced||need===2){assignTeams(shuffle(names));return}
  await loadLeaderboard();const {stats}=lbStatsFor('all');const rating=n=>{const x=stats[n];if(!x||!x.played)return 0;return (x.wins/x.played-.5)*100*Math.min(1,x.played/5)+Math.min(30,x.games/10)};
  const ranked=[[0,1,2,3],[0,2,1,3],[0,3,1,2]].map(p=>({p,diff:Math.abs(rating(names[p[0]])+rating(names[p[1]])-rating(names[p[2]])-rating(names[p[3]]))})).sort((a,b)=>a.diff-b.diff);
  const best=ranked.filter(x=>Math.abs(x.diff-ranked[0].diff)<.0001);assignTeams(rnd(best).p.map(i=>names[i]));
@@ -647,15 +688,18 @@ async function saveMatchSets(matchId,rows){
  if(rows.length){const {error}=await db.from('sets').insert(rows);if(error?.code==='23505'){const del=await db.from('sets').delete().eq('match_id',matchId);if(del.error)return {error:del.error};const ins=await db.from('sets').insert(rows);return {error:ins.error||null}}if(error)return {error}}
  const ids=(old||[]).map(x=>x.id);if(ids.length){const {error}=await db.from('sets').delete().in('id',ids);if(error)return {error}}return {error:null}}
 async function saveMatch(){
- if(!requireEdit())return;const vals=['#t11','#t12','#t21','#t22'].map(i=>$(i).value);
- if(vals.some(x=>!x)||new Set(vals).size<4)return toast('Vier verschillende spelers graag','Zelfs wij spelen geen dubbelrol.');
+ const sz=teamSize(activeSession);
+ if(!requireEdit())return;const vals=(sz===1?['#t11','#t21']:['#t11','#t12','#t21','#t22']).map(i=>$(i).value);
+ if(vals.some(x=>!x)||new Set(vals).size<vals.length)return sz===1?toast('Twee verschillende spelers graag','Een duel met jezelf telt niet.'):toast('Vier verschillende spelers graag','Zelfs wij spelen geen dubbelrol.');
  const raw=[1,2,3].map(n=>[$('#s'+n+'a').value.trim(),$('#s'+n+'b').value.trim()]);
  for(const [a,b] of raw)if(scoreIsEntered(a,b)&&(a===''||b===''||!isCompleteSet(Number(a),Number(b))))return toast('Setstand niet geldig',quip('score_invalid'));
  const done=raw.map((x,i)=>({set_number:i+1,a:x[0],b:x[1]})).filter(x=>x.a!==''&&x.b!=='');
- const payload={session_id:activeSession.id,team1_player1:vals[0],team1_player2:vals[1],team2_player1:vals[2],team2_player2:vals[3]};
- let m=matchData;
- if(m){const {data,error}=await db.from('matches').update(payload).eq('id',m.id).select().single();if(error)return toast('Opslaan mislukt',quip('error'));m=data}
- else{const {data,error}=await db.from('matches').insert(payload).select().single();if(error)return toast('Opslaan mislukt',quip('error'));m=data}
+ const mk=empty=>sz===1?{session_id:activeSession.id,team1_player1:vals[0],team1_player2:empty,team2_player1:vals[1],team2_player2:empty}:{session_id:activeSession.id,team1_player1:vals[0],team1_player2:vals[1],team2_player1:vals[2],team2_player2:vals[3]};
+ const save=p=>matchData?db.from('matches').update(p).eq('id',matchData.id).select().single():db.from('matches').insert(p).select().single();
+ let res=await save(mk(null));
+ if(res.error&&sz===1&&(res.error.code==='23502'||/null value|not-null/i.test(res.error.message||'')))res=await save(mk(''));
+ if(res.error)return toast(sz===1&&/null|not-null/i.test(res.error.message||'')?'Eerst baan_en_enkelspel.sql uitvoeren':'Opslaan mislukt',quip('error'));
+ let m=res.data;
  const {error:se}=await saveMatchSets(m.id,done.map(x=>({match_id:m.id,set_number:x.set_number,team1_score:Number(x.a),team2_score:Number(x.b)})));
  if(se)return toast('Teams bekend, score spoorloos',quip('error'));
  toast('Stand opgeslagen',quip('score_saved'));await loadSession(activeSession.id)}
@@ -680,8 +724,8 @@ function openNoteSheet(id,kind,archive=false){
 /* ---------- Sessiekaart delen als afbeelding (WhatsApp) ---------- */
 let sessionShareCache=null,sessionShareBusy=false;
 const sessionSharePlayers=()=>[...participants].sort(byCreated);
-function selectedTeams(){return ['#t11','#t12','#t21','#t22'].map(id=>$(id)?.value||'')}
-function matchShareDetails(){const n=selectedTeams(),teams=n.every(Boolean)&&new Set(n).size===4?[n.slice(0,2),n.slice(2)]:[];
+function selectedTeams(){return (teamSize(activeSession)===1?['#t11','#t21']:['#t11','#t12','#t21','#t22']).map(id=>$(id)?.value||'')}
+function matchShareDetails(){const n=selectedTeams(),teams=n.every(Boolean)&&new Set(n).size===n.length?(n.length===2?[[n[0]],[n[1]]]:[n.slice(0,2),n.slice(2)]):[];
  const scores=teams.length?[1,2,3].flatMap(k=>{const a=$('#s'+k+'a')?.value?.trim(),b=$('#s'+k+'b')?.value?.trim();return a&&b&&isCompleteSet(Number(a),Number(b))?[{n:k,a:Number(a),b:Number(b)}]:[]}):[];return {teams,scores}}
 function sessionShareSnapshot(includeMatch=false){
  const card=$('#sessionCard'),all=sessionSharePlayers(),date=activeSession.session_date,type=activeSession.session_type,stats=lbStatsFor('all').stats;
@@ -730,7 +774,7 @@ async function shareSessionCard(ev){
 function renderExtraBanner(s){
  const dow=new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long'}).toUpperCase();const d=$('.session-dow');if(d)d.textContent=dow;
  const b=$('#extraBanner');if(!b)return;b.hidden=!s.is_extra;if(!s.is_extra)return;
- b.querySelector('.xt').innerHTML=`<b>Extra sessie${s.title?' · '+esc(s.title):''}</b><small>Telt niet mee voor credits</small>`;
+ b.querySelector('.xt').innerHTML=`<b>Extra sessie${s.title?' · '+esc(s.title):''}</b><small>Telt niet mee voor credits${isSingles(s)?' · Enkelspel (1 tegen 1)':''}</small>`;
  const can=!isGuest&&(isAdmin||!isPast()),c=$('#extraCancel');c.hidden=!can;c.textContent=s.cancelled?'Herstellen':'Afgelasten'}
 const nfCache={};
 const nfQuip=id=>nfCache[id]||(nfCache[id]=quip('not_full'));
@@ -780,18 +824,23 @@ async function openPlayedSheet(id){
 function nextSaturdayIso(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return isoDate(d)}
 function openExtraSheet(){
  if(isGuest){toast('Gastmodus','Alleen kijken, niet plannen.');return}
- openSheet('Extra sessie plannen',`<p class="mut small" style="margin:2px 0 0">Een losse sessie naast de donderdagen. Hij telt niet mee voor credits, wel voor alle andere statistieken.</p><label class="lbl" for="exDate">Datum</label><input class="fld" id="exDate" type="date" min="${today()}" value="${nextSaturdayIso()}"><div class="two"><div><label class="lbl" for="exS">Van</label><input class="fld" id="exS" type="time" value="20:00"></div><div><label class="lbl" for="exE">Tot</label><input class="fld" id="exE" type="time" value="21:30"></div></div><label class="lbl" for="exT">Naam (optioneel)</label><input class="fld" id="exT" maxlength="30" autocomplete="off" placeholder="Bijv. Zaterdagochtend"><label class="lbl" for="exP">Aantal speelplekken</label><input class="fld" id="exP" type="number" inputmode="numeric" min="1" max="12" value="${settings.places}"><button type="button" class="btn primary wide" id="exSave">${ICON.plus}Extra sessie plannen</button>`,b=>{
+ const dt=defaultTimes();
+ openSheet('Extra sessie plannen',`<p class="mut small" style="margin:2px 0 0">Een losse sessie naast de donderdagen. Hij telt niet mee voor credits, wel voor alle andere statistieken.</p><label class="lbl" for="exDate">Datum</label><input class="fld" id="exDate" type="date" min="${today()}" value="${nextSaturdayIso()}">${timeSelectsHTML('exS','exE',dt.st,dt.en)}<p class="mut small" style="margin:6px 0 0">Hele en halve uren. De eindtijd volgt automatisch 1,5 uur na de start.</p><label class="lbl">Spelvorm</label>${formatSegHTML('exF','double')}<label class="lbl">Baan <span class="opt">(optioneel)</span></label>${courtPickerHTML('exC',null,'Nog onbekend')}<label class="lbl" for="exT">Naam (optioneel)</label><input class="fld" id="exT" maxlength="30" autocomplete="off" placeholder="Bijv. Zaterdagochtend"><label class="lbl" for="exP">Aantal speelplekken</label><input class="fld" id="exP" type="number" inputmode="numeric" min="1" max="12" value="${settings.places}"><button type="button" class="btn primary wide" id="exSave">${ICON.plus}Extra sessie plannen</button>`,b=>{
+  b._getTimes=bindTimeSelects(b,'exS','exE');b._getCourt=bindCourtPicker(b,'exC');
+  let prev='double';b._getFormat=bindFormatSeg(b,'exF',f=>{const P=b.querySelector('#exP'),oldDef=prev==='single'?2:settings.places,newDef=f==='single'?2:settings.places;if(parseInt(P.value,10)===oldDef)P.value=newDef;prev=f});
   b.querySelector('#exSave').onclick=()=>createExtra(b)})}
 async function createExtra(b){
- if(isGuest)return;const date=b.querySelector('#exDate').value,st=b.querySelector('#exS').value,en=b.querySelector('#exE').value,title=b.querySelector('#exT').value.trim(),pl=parseInt(b.querySelector('#exP').value,10);
+ if(isGuest)return;const date=b.querySelector('#exDate').value,{st,en}=b._getTimes(),court=b._getCourt(),fmt=b._getFormat(),title=b.querySelector('#exT').value.trim(),pl=parseInt(b.querySelector('#exP').value,10);
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return toast('Kies een datum','Zonder datum geen padel.');
  if(date<today())return toast('Die datum is al geweest','Tijdreizen is nog niet beschikbaar.');
- if(!st||!en||en<=st)return toast('Controleer de tijden','De eindtijd moet na de starttijd liggen.');
+ if(!(st>=360&&en>st&&en<=1440))return toast('Controleer de tijden','De eindtijd moet na de starttijd liggen.');
  if(!(pl>=1&&pl<=12))return toast('Aantal plekken: 1 tot 12');
+ const payload={session_date:date,session_type:'training',is_extra:true,title:title||null,max_places:Math.min(12,pl),time_label:timeLabel(st,en)};
+ if(court)payload.court=court;if(fmt==='single')payload.format='single';
  const btn=b.querySelector('#exSave');btn.disabled=true;
- const {data,error}=await db.from('sessions').insert({session_date:date,session_type:'training',is_extra:true,title:title||null,max_places:Math.min(12,pl),time_label:`${st} – ${en} uur`}).select().single();
+ const {data,error}=await db.from('sessions').insert(payload).select().single();
  if(error||!data){btn.disabled=false;console.warn('Extra sessie:',error);
-  if(error&&isMissing(error))toast('Eerst extra_sessies.sql uitvoeren','Daarna kun je extra sessies plannen.');
+  if(error&&isMissing(error))toast((payload.court||payload.format)?'Eerst baan_en_enkelspel.sql uitvoeren':'Eerst extra_sessies.sql uitvoeren','Daarna kun je dit plannen.');
   else if(error&&(error.code==='23505'||/duplicate|unique/i.test(error.message||'')))toast('Op deze datum bestaat al een sessie','Voer extra_sessies.sql uit, dan mogen er meerdere per dag.');
   else toast('Plannen mislukt',quip('error'));return}
  closeSheet();sessions=await loadSessions();if(!sessions.some(x=>String(x.id)===String(data.id)))sessions=sortSessions([...sessions,data]);await refreshSessionCounts();await loadSession(data.id);toast('Extra sessie gepland',quip('extra_new'))}
@@ -978,7 +1027,7 @@ async function loadHistory(){
  ps.forEach(p=>{if(!pBy.has(p.session_id))pBy.set(p.session_id,[]);pBy.get(p.session_id).push(p)});ms.forEach(m=>mBy.set(m.session_id,m));allSets.forEach(x=>{if(!sBy.has(x.match_id))sBy.set(x.match_id,[]);sBy.get(x.match_id).push(x)});
  let rn=0;historyRecords=ss.map((s,i)=>{const names=(pBy.get(s.id)||[]).sort(byCreated).map(p=>p.player_name),m=mBy.get(s.id),scores=m?(sBy.get(m.id)||[]).filter(x=>isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number).map(x=>`${x.team1_score}-${x.team2_score}`):[];
   const type=s.session_type==='match'?'match':'training',date=longDate(s.session_date),teams=m?[m.team1_player1,m.team1_player2,m.team2_player1,m.team2_player2]:[];
-  return {id:s.id,rel:isReleased(s,names.length),conf:isConfirmedShort(s,names.length),n:s.is_extra?0:++rn,extra:!!s.is_extra,title:s.title||'',iso:s.session_date,type,date,names,scores,places:placesFor(s),cancelled:!!s.cancelled,missing:type==='match'&&!scores.length&&!s.cancelled,search:[date,s.session_date,type,s.title||'',s.is_extra?'extra':'',...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')}});
+  return {court:courtFor(s),single:isSingles(s),id:s.id,rel:isReleased(s,names.length),conf:isConfirmedShort(s,names.length),n:s.is_extra?0:++rn,extra:!!s.is_extra,title:s.title||'',iso:s.session_date,type,date,names,scores,places:placesFor(s),cancelled:!!s.cancelled,missing:type==='match'&&!scores.length&&!s.cancelled,search:[date,s.session_date,type,s.title||'',s.is_extra?'extra':'',...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')}});
  renderHistory()}
 function renderHistory(){
  $$('.archive-tab').forEach(b=>{const on=b.dataset.archive===archiveMode;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
@@ -987,7 +1036,7 @@ function renderHistory(){
  const filter=$('#historyFilter').value,q=$('#historySearch').value.trim().toLocaleLowerCase('nl'),t=today();
  const rows=historyRecords.filter(r=>(archiveMode==='past'?r.iso<t:(r.iso>=t&&(r.names.length>0||r.cancelled||r.extra)))&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
  $('#historyList').innerHTML=rows.length?rows.map(r=>{const d=new Date(r.iso+'T12:00:00'),dn=noteCache.get(noteKey(r.id,'day'))||'',rep=noteCache.get(noteKey(r.id,'match'))||'',playedBtn=(r.rel||r.conf)&&!isGuest?`<button type="button" class="btn small ${r.rel?'primary':'tint'}" data-played="${esc(r.id)}">${r.rel?'Toch gespeeld?':'Ongedaan maken'}</button>`:'';
-  return `<article class="hitem ${r.cancelled?'off':''}"><div class="htile ${r.type==='match'?'match':''} ${r.extra?'extra':''}"><b>${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</b><strong>${String(d.getDate()).padStart(2,'0')}</strong><span>${r.extra?'Extra':'Sessie '+r.n}</span></div><div class="hbody"><div class="hkind ${r.type==='match'?'match':''}">${r.type==='match'?'Match':'Training'}${r.extra?' · <span class="xtag">Extra</span>':''}${r.cancelled?' · <em>afgelast</em>':''}</div><div class="hdate">${esc(r.date)}${r.title?' · '+esc(r.title):''}</div><div class="hpl">${esc(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>r.places?` · +${r.names.length-r.places} ${r.names.length-r.places===1?'reserve':'reserves'}`:''}</div>${r.scores.length?`<div class="hscore">Stand: ${esc(r.scores.join(' · '))}</div>`:''}${r.missing&&r.iso<t?'<div class="hwarn">Stand nog niet ingevuld</div>':''}${r.rel?'<div class="hwarn">Niet volgeraakt · telt niet voor credits</div>':''}${r.conf?'<div class="hok">Toch gespeeld · credits afgeschreven</div>':''}${dn?`<div class="hnote"><strong><em>Opmerking:</em></strong> <em>${esc(dn)}</em></div>`:''}
+  return `<article class="hitem ${r.cancelled?'off':''}"><div class="htile ${r.type==='match'?'match':''} ${r.extra?'extra':''}"><b>${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</b><strong>${String(d.getDate()).padStart(2,'0')}</strong><span>${r.extra?'Extra':'Sessie '+r.n}</span></div><div class="hbody"><div class="hkind ${r.type==='match'?'match':''}">${r.type==='match'?'Match':'Training'}${r.extra?' · <span class="xtag">Extra</span>':''}${r.single?' · <span class="xtag">Enkel</span>':''}${r.cancelled?' · <em>afgelast</em>':''}</div><div class="hdate">${esc(r.date)}${r.court?' · Baan '+r.court:''}${r.title?' · '+esc(r.title):''}</div><div class="hpl">${esc(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>r.places?` · +${r.names.length-r.places} ${r.names.length-r.places===1?'reserve':'reserves'}`:''}</div>${r.scores.length?`<div class="hscore">Stand: ${esc(r.scores.join(' · '))}</div>`:''}${r.missing&&r.iso<t?'<div class="hwarn">Stand nog niet ingevuld</div>':''}${r.rel?'<div class="hwarn">Niet volgeraakt · telt niet voor credits</div>':''}${r.conf?'<div class="hok">Toch gespeeld · credits afgeschreven</div>':''}${dn?`<div class="hnote"><strong><em>Opmerking:</em></strong> <em>${esc(dn)}</em></div>`:''}
   <div class="hact">${playedBtn}${isAdmin&&r.iso<t&&!r.cancelled?`<button type="button" class="btn small primary" data-fix="${esc(r.id)}">${r.missing?'Stand invullen':'Aanpassen'}</button>`:''}${isAdmin||dn?`<button type="button" class="btn small" data-note="${esc(r.id)}:day">${ICON.pencil}${dn?'Opmerking':'Opmerking plaatsen'}</button>`:''}${r.type==='match'&&(rep||isAdmin)?`<button type="button" class="btn small" data-note="${esc(r.id)}:match">${rep?'Verslag':'Verslag schrijven'}</button>`:''}</div></div></article>`}).join(''):'<div class="empty">Geen sessies gevonden.</div>'}
 $('#historyList').addEventListener('click',e=>{const pl=e.target.closest('[data-played]');if(pl){openPlayedSheet(pl.dataset.played);return}const f=e.target.closest('[data-fix]');if(f)openAdminSession(f.dataset.fix);const n=e.target.closest('[data-note]');if(n){const [id,k]=n.dataset.note.split(':');openNoteSheet(id,k,true)}});
 $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!isAdmin)return;archiveMode=b.dataset.archive;renderHistory();if(archiveMode==='audit')loadAudit(true)});
@@ -1050,17 +1099,21 @@ function renderAdmin(){
 const isMissing=e=>e&&(['PGRST204','42703','PGRST205','42P01'].includes(e.code)||/column|relation|schema cache/i.test(e.message||''));
 /* Sessies */
 function adminSessies(){
- adminShell('Sessies',`${extReady?'':sqlNote()}<p class="mut">Tik op een sessie om het type, de plekken, de tijd of afgelasten aan te passen.</p><div class="agroup">${sessions.map((s,i)=>{const n=sessionCounts[s.id]||0;return `<button type="button" class="arow" data-sid="${s.id}"><span class="at"><b>${new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}</b><small>${s.is_extra?'Extra sessie'+(s.title?' · '+esc(s.title):''):'Sessie '+sessionNo(s)} · ${n} aangemeld · ${placesFor(s)} plekken${s.time_label?' · '+esc(s.time_label):''}</small></span>${s.is_extra?'<span class="pill ex">Extra</span>':''}<span class="pill ${s.cancelled?'off':s.session_type==='match'?'match':'tr'}">${s.cancelled?'Afgelast':s.session_type==='match'?'Match':'Training'}</span>${ICON.chev}</button>`}).join('')}</div>`);
+ adminShell('Sessies',`${extReady?'':sqlNote()}<p class="mut">Tik op een sessie om het type, de plekken, de tijd of afgelasten aan te passen.</p><div class="agroup">${sessions.map((s,i)=>{const n=sessionCounts[s.id]||0;return `<button type="button" class="arow" data-sid="${s.id}"><span class="at"><b>${new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}</b><small>${s.is_extra?'Extra sessie'+(s.title?' · '+esc(s.title):''):'Sessie '+sessionNo(s)} · ${n} aangemeld · ${placesFor(s)} plekken${courtFor(s)?' · baan '+courtFor(s):''}${s.time_label?' · '+esc(s.time_label):''}${isSingles(s)?' · enkel':''}</small></span>${s.is_extra?'<span class="pill ex">Extra</span>':''}<span class="pill ${s.cancelled?'off':s.session_type==='match'?'match':'tr'}">${s.cancelled?'Afgelast':s.session_type==='match'?'Match':'Training'}</span>${ICON.chev}</button>`}).join('')}</div>`);
  $('#adminBody').onclick=e=>{const b=e.target.closest('[data-sid]');if(b)editSessionSheet(sessions.find(s=>s.id==b.dataset.sid))}}
 function editSessionSheet(s){
- openSheet(new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}),`${s.is_extra?`<label class="lbl" for="sNm">Naam (extra sessie)</label><input class="fld" id="sNm" maxlength="30" value="${esc(s.title||'')}"><label class="lbl" for="sDt">Datum</label><input class="fld" id="sDt" type="date" value="${esc(s.session_date)}">`:''}<label class="lbl">Type</label><div class="seg mode-switch"><button type="button" data-t="training" class="${s.session_type!=='match'?'active':''}">Training</button><button type="button" data-t="match" class="${s.session_type==='match'?'active':''}">Match</button></div><label class="lbl" for="sPl">Aantal speelplekken</label><input class="fld" id="sPl" type="number" inputmode="numeric" min="1" max="12" placeholder="Standaard (${settings.places})" value="${s.max_places||''}"><label class="lbl" for="sTm">Tijd</label><input class="fld" id="sTm" maxlength="30" placeholder="Standaard (${esc(settings.time_label)})" value="${esc(s.time_label||'')}"><label class="swrow"><span><b>Sessie afgelasten</b><small>Niemand kan zich meer aanmelden. Credits worden niet gebruikt.</small></span><input type="checkbox" id="sCx" ${s.cancelled?'checked':''}><i class="sw"></i></label><button type="button" class="btn primary wide" id="sSave">Opslaan</button>${s.is_extra?'<button type="button" class="btn danger wide" id="sDel">Extra sessie verwijderen</button>':''}`,b=>{
+ openSheet(new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}),`${s.is_extra?`<label class="lbl" for="sNm">Naam (extra sessie)</label><input class="fld" id="sNm" maxlength="30" value="${esc(s.title||'')}"><label class="lbl" for="sDt">Datum</label><input class="fld" id="sDt" type="date" value="${esc(s.session_date)}">`:''}<label class="lbl">Type</label><div class="seg mode-switch"><button type="button" data-t="training" class="${s.session_type!=='match'?'active':''}">Training</button><button type="button" data-t="match" class="${s.session_type==='match'?'active':''}">Match</button></div><label class="lbl" for="sPl">Aantal speelplekken</label><input class="fld" id="sPl" type="number" inputmode="numeric" min="1" max="12" placeholder="Standaard (${settings.places})" value="${s.max_places||''}">${s.is_extra?`<label class="lbl">Spelvorm</label>${formatSegHTML('sF',s.format)}`:''}<label class="lbl">Baan</label>${courtPickerHTML('sC',parseInt(s.court,10)>=1?parseInt(s.court,10):null,s.is_extra?'Nog onbekend':'Standaard'+(settings.court?' ('+settings.court+')':''))}<label class="swrow"><span><b>Afwijkende tijd</b><small id="sTmNote">Standaard: ${esc(settings.time_label)}</small></span><input type="checkbox" id="sTmOn" ${s.time_label?'checked':''}><i class="sw"></i></label><div id="sTmBox" ${s.time_label?'':'hidden'}>${timeSelectsHTML('sTS','sTE',(parseTimeLabel(s.time_label)||defaultTimes()).st,(parseTimeLabel(s.time_label)||defaultTimes()).en)}</div><label class="swrow"><span><b>Sessie afgelasten</b><small>Niemand kan zich meer aanmelden. Credits worden niet gebruikt.</small></span><input type="checkbox" id="sCx" ${s.cancelled?'checked':''}><i class="sw"></i></label><button type="button" class="btn primary wide" id="sSave">Opslaan</button>${s.is_extra?'<button type="button" class="btn danger wide" id="sDel">Extra sessie verwijderen</button>':''}`,b=>{
+  const getTimes=bindTimeSelects(b,'sTS','sTE'),getCourt=bindCourtPicker(b,'sC'),getFmt=s.is_extra?bindFormatSeg(b,'sF',()=>{}):null;
+  b.querySelector('#sTmOn').addEventListener('change',e=>{b.querySelector('#sTmBox').hidden=!e.target.checked});
   let type=s.session_type==='match'?'match':'training';b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{type=x.dataset.t;b.querySelectorAll('[data-t]').forEach(y=>y.classList.toggle('active',y===x))});
-  b.querySelector('#sSave').onclick=async()=>{const pl=parseInt(b.querySelector('#sPl').value,10),full={session_type:type,max_places:pl>0?Math.min(12,pl):null,time_label:b.querySelector('#sTm').value.trim()||null,cancelled:b.querySelector('#sCx').checked};
+  b.querySelector('#sSave').onclick=async()=>{const pl=parseInt(b.querySelector('#sPl').value,10),full={session_type:type,max_places:pl>0?Math.min(12,pl):null,time_label:b.querySelector('#sTmOn').checked?(()=>{const t=getTimes();return t.en>t.st?timeLabel(t.st,t.en):null})():null,cancelled:b.querySelector('#sCx').checked};
+   const courtNew=getCourt(),courtOld=parseInt(s.court,10)>=1?parseInt(s.court,10):null;if(courtNew!==courtOld)full.court=courtNew;
+   if(getFmt){const fo=s.format==='single'?'single':'double',fn=getFmt();if(fn!==fo)full.format=fn}
    if(s.is_extra){full.title=b.querySelector('#sNm').value.trim()||null;const dt=b.querySelector('#sDt').value;if(/^\d{4}-\d{2}-\d{2}$/.test(dt))full.session_date=dt}
    const dateMoved=s.is_extra&&full.session_date&&full.session_date!==s.session_date;
    let {error}=await db.from('sessions').update(full).eq('id',s.id);let partial=false;
    if(error&&isMissing(error)){partial=true;({error}=await db.from('sessions').update({session_type:type}).eq('id',s.id));Object.assign(s,{session_type:type})}else if(!error)Object.assign(s,full);
-   if(error){toast('Opslaan mislukt',quip('error'));return}closeSheet();invalidateCredits();toast(partial?'Alleen het type is opgeslagen':'Sessie bijgewerkt',partial?'Voor plekken, tijd en afgelasten is beheer.sql nodig.':(s.cancelled?quip('cancelled'):'Staat erin.'));
+   if(error){toast('Opslaan mislukt',quip('error'));return}closeSheet();invalidateCredits();toast(partial?'Alleen het type is opgeslagen':'Sessie bijgewerkt',partial?((full.court!==undefined||full.format!==undefined)?'Voor baan en enkelspel is baan_en_enkelspel.sql nodig. Voor plekken, tijd en afgelasten ook beheer.sql.':'Voor plekken, tijd en afgelasten is beheer.sql nodig.'):(s.cancelled?quip('cancelled'):'Staat erin.'));
    if(dateMoved){sessions=await loadSessions();activeSession=sessions.find(x=>x.id===activeSession?.id)||activeSession;invalidateCredits()}
    renderTabs();if(activeSession?.id===s.id)renderSession();renderAdmin()};
   b.querySelector('#sDel')?.addEventListener('click',async()=>{
@@ -1142,10 +1195,12 @@ async function adminMeldingen(){
 /* Instellingen */
 function adminInstellingen(){
  if(!extReady){adminShell('Instellingen',sqlNote());return}
- adminShell('Instellingen',`<label class="lbl" for="stP">Speelplekken per sessie</label><input class="fld" id="stP" type="number" inputmode="numeric" min="1" max="12" value="${settings.places}"><label class="lbl" for="stT">Standaardtijd</label><input class="fld" id="stT" maxlength="30" value="${esc(settings.time_label)}"><label class="lbl" for="stC">Startcredits per speler</label><input class="fld" id="stC" type="number" inputmode="numeric" min="0" value="${settings.credits}"><label class="lbl" for="stE">Waarde van één credit (€)</label><input class="fld" id="stE" type="text" inputmode="decimal" value="${String(settings.euro).replace('.',',')}"><button type="button" class="btn primary wide" id="stS">Opslaan</button>`);
- $('#stS').onclick=async()=>{const p=parseInt($('#stP').value,10),t=$('#stT').value.trim(),c=parseInt($('#stC').value,10),e=parseFloat($('#stE').value.replace(',','.'));if(!(p>0)||!t||!(c>=0)||!(e>=0))return toast('Controleer de ingevulde waarden');
-  const {error}=await db.from('padel_settings').upsert([{key:'places',value:String(p)},{key:'time_label',value:t},{key:'credits',value:String(c)},{key:'euro',value:String(e)}],{onConflict:'key'});if(error)return toast('Opslaan mislukt',quip('error'));
-  settings={places:p,time_label:t,credits:c,euro:e};invalidateCredits();toast('Instellingen opgeslagen','Zo is het geregeld.');if(activeSession)renderSession();renderTabs()}}
+ const dt=defaultTimes();
+ adminShell('Instellingen',`<label class="lbl" for="stP">Speelplekken per sessie</label><input class="fld" id="stP" type="number" inputmode="numeric" min="1" max="12" value="${settings.places}"><label class="lbl">Vaste baan op donderdag</label>${courtPickerHTML('stCt',settings.court,'Nog niet bekend')}<p class="mut small" style="margin:6px 0 0">Verschijnt op elke donderdagsessie. Per sessie kun je een andere baan kiezen in Sessies.</p><label class="lbl" style="margin-bottom:0">Standaardtijd donderdag</label>${timeSelectsHTML('stS','stE',dt.st,dt.en)}<p class="mut small" style="margin:6px 0 0">Hele en halve uren. De eindtijd volgt automatisch 1,5 uur na de start.</p><label class="lbl" for="stC">Startcredits per speler</label><input class="fld" id="stC" type="number" inputmode="numeric" min="0" value="${settings.credits}"><label class="lbl" for="stE2">Waarde van één credit (€)</label><input class="fld" id="stE2" type="text" inputmode="decimal" value="${String(settings.euro).replace('.',',')}"><button type="button" class="btn primary wide" id="stSave">Opslaan</button>`);
+ const root=$('#adminBody'),getTimes=bindTimeSelects(root,'stS','stE'),getCourt=bindCourtPicker(root,'stCt');
+ $('#stSave').onclick=async()=>{const p=parseInt($('#stP').value,10),tm=getTimes(),t=timeLabel(tm.st,tm.en),c=parseInt($('#stC').value,10),e=parseFloat($('#stE2').value.replace(',','.')),court=getCourt();if(!(p>0)||!(tm.en>tm.st)||!(c>=0)||!(e>=0))return toast('Controleer de ingevulde waarden');
+  const {error}=await db.from('padel_settings').upsert([{key:'places',value:String(p)},{key:'time_label',value:t},{key:'credits',value:String(c)},{key:'euro',value:String(e)},{key:'court',value:court?String(court):''}],{onConflict:'key'});if(error)return toast('Opslaan mislukt',quip('error'));
+  settings={court,places:p,time_label:t,credits:c,euro:e};invalidateCredits();toast('Instellingen opgeslagen',court?`Donderdag speelt op baan ${court}.`:'Zo is het geregeld.');if(activeSession)renderSession();renderTabs()}}
 /* ---------- Navigatie, realtime en opstarten ---------- */
 function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.tabbar button').forEach(b=>{const on=b.dataset.view===id;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});window.scrollTo({top:0})}
 $$('.tabbar button').forEach(b=>b.onclick=()=>{const id=b.dataset.view;showView(id);
