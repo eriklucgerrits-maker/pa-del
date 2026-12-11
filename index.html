@@ -196,6 +196,41 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @media(min-width:700px){body{background:var(--bg)}.dtabs{padding-left:calc(16px)}}
 @media(max-width:360px){.pbtn{font-size:15px}.pb{padding:5px 8px}.actions .btn{font-size:14px;padding:0 10px}.logo{font-size:22px}.login-roles{gap:6px}}
 @media(max-height:760px) and (max-width:480px){.prow,.pbtn{min-height:41px}.plist{gap:5px}.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}}
+
+/* ---- Extra sessies ---- */
+:root{--ex:#6B4FE0;--ex-soft:rgba(107,79,224,.13)}
+html[data-theme=dark]{--ex:#A593FF;--ex-soft:rgba(165,147,255,.18)}
+.dtab.add{gap:1px;border:1.5px dashed color-mix(in srgb,var(--ex) 70%,transparent);background:transparent;box-shadow:none;color:var(--ex)}
+.dtab.add .ic{width:22px;height:22px}.dtab.add b{font-size:13px;letter-spacing:-.01em;color:var(--ex)}.dtab.add em{color:var(--ex);opacity:.85}
+.dtab.extra:not(.active){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ex) 55%,transparent)}
+.dtab.extra:not(.active) i,.dtab.extra:not(.active) b,.dtab.extra:not(.active) em{color:var(--ex)}
+.dtab.extra.active{background:var(--ex);box-shadow:0 5px 14px color-mix(in srgb,var(--ex) 38%,transparent)}
+.extra-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--ex-soft);color:var(--ex)}
+.extra-banner .xt{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.extra-banner .xt small{font-size:12px;font-weight:500;opacity:.92}
+.xlink{flex:none;border:0;background:none;color:var(--ex);font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:36px}
+.pill.ex{background:var(--ex-soft);color:var(--ex)}.xtag{color:var(--ex);font-weight:800}.htile.extra span{background:var(--ex)}.htile.extra b{color:var(--ex)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}
+input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:left;-webkit-appearance:none;appearance:none;min-height:46px}
+.share-export-card .extra-banner{background:rgba(255,255,255,.18)!important;color:#fff!important;padding:7px 10px}.share-export-card .extra-banner .xt b,.share-export-card .extra-banner .xt small{color:#fff!important}
+
+/* ---- Datumreeks: Extra-tegel altijd zichtbaar, niet-vol-meldingen ---- */
+.dates{display:flex;align-items:flex-start}
+.dtab.add{flex:0 0 62px;margin:10px 0 10px 16px}
+.dtabs{position:relative;flex:1 1 auto;min-width:0;padding:10px 16px 10px 10px;scroll-padding:0 16px 0 10px}
+.dtab.nofull:not(.active) .ds{color:var(--amber)}
+.dtabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 8px,#000 20px);mask-image:linear-gradient(90deg,transparent 0,transparent 8px,#000 20px)}
+.full-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:12px}
+.full-banner .ft{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.full-banner .ft small{font-size:12px;font-weight:500;opacity:.92}
+.full-banner.info{background:var(--row);color:var(--mut)}.full-banner.info .ft b{color:var(--ink);font-weight:650}
+.full-banner.warn{background:var(--amber-soft);color:var(--amber)}.full-banner.ok{background:var(--green-soft);color:var(--green)}
+.full-banner .xlink{color:inherit}
+.attn{display:grid;gap:6px;margin:0 0 10px}
+.arow2{display:flex;align-items:center;gap:2px;background:var(--amber-soft);color:var(--amber);border-radius:14px;padding-right:4px}
+.arow2 .atxt{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;padding:10px 12px;border:0;background:none;color:inherit;font-size:14px;line-height:1.25}.arow2 .atxt small{font-size:12px;font-weight:500;opacity:.95}
+.arow2 .adis{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;opacity:.8}
+.hok{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700}
+.whochips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.whochips span{padding:7px 11px;border-radius:99px;background:var(--row);font-size:14px;font-weight:650}.whochips small{font-weight:500;color:var(--mut)}
+.share-export-card .full-banner{display:none}
 </style>
 </head>
 <body>
@@ -220,9 +255,12 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
  <div id="guestBanner" class="guest-banner" hidden><b>Gastmodus</b> · Je kunt datums, spelers en het archief bekijken. Aanmelden of wijzigen is niet mogelijk.</div>
  <main>
   <section id="week" class="view active">
-   <div class="dates" aria-label="Kies een donderdag"><div id="sessionTabs" class="dtabs"></div></div>
+   <div class="dates" aria-label="Kies een donderdag"><button type="button" class="dtab add" id="extraAdd" aria-label="Extra sessie plannen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b class="ax">Extra</b><em>sessie</em></button><div id="sessionTabs" class="dtabs"></div></div>
+   <div id="attn" class="attn" hidden></div>
    <div id="sessionCard" class="card scard">
     <div class="session-summary"><span id="sessionTypeBadge" class="session-type-badge">TRAINING</span><div class="session-info"><span class="session-dow">DONDERDAG</span><div id="dateTitle" class="date-title"></div><div class="time"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sessionTime"></span></div></div></div>
+    <div id="extraBanner" class="extra-banner" hidden><span class="xt"></span><button type="button" id="extraCancel" class="xlink"></button></div>
+    <div id="fullBanner" class="full-banner" hidden><span class="ft"></span><button type="button" id="fullAct" class="xlink" hidden></button></div>
     <div id="noteLine" class="note-line" hidden></div>
     <div id="cancelBanner" class="cancel-banner" hidden>Deze sessie is afgelast. De baan huilt zacht.</div>
     <div class="seg mode-switch"><button id="trainingBtn" class="active" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7 7h.01M11 6h.01M9 11h.01M13 10h.01"/></svg><span>Training</span></button><button id="matchBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg><span>Match</span></button></div>
@@ -322,7 +360,7 @@ function closeSheet(){$('#sheetOv')?.remove()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- Sarcastische regels: standaard + eigen regels uit Beheer ---------- */
 const S=s=>s.split('|');
-const SIT={signup:'Aanmelden',signup_reserve:'Aanmelden als reserve',signup_full:'Baan wordt vol (4/4)',signoff:'Afmelden',signoff_reserve:'Reserve meldt zich af',promote:'Reserve schuift door',occ_0:'Bezetting: 0 spelers',occ_1:'Bezetting: 1 speler',occ_2:'Bezetting: 2 spelers',occ_3:'Bezetting: 3 spelers',occ_4:'Bezetting: 4 spelers (vol)',occ_5:'Bezetting: 5 spelers',occ_6:'Bezetting: 6 spelers',occ_7:'Bezetting: 7+ spelers',match_on:'Match gekozen',training_on:'Training gekozen',score_saved:'Stand opgeslagen',score_invalid:'Ongeldige setstand',guest_add:'Gast toegevoegd',guest_remove:'Gast verwijderd',note_saved:'Opmerking geplaatst',cancelled:'Sessie afgelast',error:'Fout / mislukt',teams_ready:'Teams ingedeeld'};
+const SIT={signup:'Aanmelden',signup_reserve:'Aanmelden als reserve',signup_full:'Baan wordt vol (4/4)',signoff:'Afmelden',signoff_reserve:'Reserve meldt zich af',promote:'Reserve schuift door',occ_0:'Bezetting: 0 spelers',occ_1:'Bezetting: 1 speler',occ_2:'Bezetting: 2 spelers',occ_3:'Bezetting: 3 spelers',occ_4:'Bezetting: 4 spelers (vol)',occ_5:'Bezetting: 5 spelers',occ_6:'Bezetting: 6 spelers',occ_7:'Bezetting: 7+ spelers',match_on:'Match gekozen',training_on:'Training gekozen',score_saved:'Stand opgeslagen',score_invalid:'Ongeldige setstand',guest_add:'Gast toegevoegd',guest_remove:'Gast verwijderd',note_saved:'Opmerking geplaatst',cancelled:'Sessie afgelast',extra_new:'Extra sessie gepland',not_full:'Sessie niet volgeraakt',played_confirmed:'Toch gespeeld bevestigd',played_undo:'Bevestiging ongedaan',error:'Fout / mislukt',teams_ready:'Teams ingedeeld'};
 const DQ={
 signup:S('Kijk aan, {name}. Agenda blijkbaar leeg.|Sterk, {name}. Nu alleen nog komen.|Genoteerd. Afzeggen om 19:58 telt niet.|{name} doet mee. De lat ligt laag.|Welkom, {name}. Verwachtingen: beheersbaar.|{name} is erbij. De baan is gewaarschuwd.|Mooi, {name}. Racket al gevonden?|{name} erbij. Excuses zijn al voorbereid.|Held. Of in elk geval aanwezig.|{name} staat erop. Het ergste moet nog komen.'),
 signup_reserve:S('Reserve. Ook een vak apart.|{name} warmt de bank alvast op.|Even geduld, {name}. Bankzitten is een kunst.|Reservebank: nu met extra comfort.|{name} wacht op een wonder. Of een blessure.|Strategisch wachten, heet dat.'),
@@ -346,6 +384,10 @@ guest_add:S('Gast erbij. Sterkte voor de rest.|Gast genoteerd. Geen paniek.|Nieu
 guest_remove:S('Gast eraf. Tot ziens, held.|Gast afgemeld. Dat was kort.|Gast weg. De thee wordt koud.'),
 note_saved:S('Opmerking staat. Iedereen leest mee.|Genoteerd, met de ballen op tafel.|Opgeslagen. Reageren mag.|Je mening is nu officieel.'),
 cancelled:S('Afgelast. De baan huilt zacht.|Geen padel deze week. Sorry, spieren.|Sessie afgelast. Tot de volgende.'),
+extra_new:S('Extra sessie. Alsof donderdag niet genoeg was.|Nog meer padel. Het lichaam protesteert zacht.|Bonussessie! Credits blijven onaangeroerd.|Extra baan, extra excuses.|Gratis padel. Op papier dan.|Sessie erbij. Motivatie: onduidelijk.|Extra sessie. De fysio belt zo.|Meer padel. Minder uitvluchten. Hopelijk.'),
+not_full:S('Drie man, één baan. Wiskunde doet niet mee.|Niet vol: de credits blijven lekker zitten.|Geen vier, geen credits. Zo simpel is het.|Half vol is ook leeg. Credits: terug.|Te weinig man voor padel. Genoeg voor discussie.|Te weinig spelers. De ballen konden rusten.|Niet compleet. De portemonnee blijft dicht.'),
+played_confirmed:S('Toch gespeeld. De credits gaan er alsnog af.|Bevestigd. Wie niet speelt, betaalt ook.|Officieel gespeeld. Boekhouding bijgewerkt.|Gespeeld met te weinig man. Dapper.|Credits alsnog afgeschreven. Zo werkt dat.'),
+played_undo:S('Toch niet gespeeld. Credits teruggegeven.|Bevestiging ingetrokken. Credits terug.|Het was dus een luchtkasteel. Credits terug.'),
 error:S('Dat ging mis. Technisch niveau: amateur.|De database zucht. Probeer opnieuw.|Mislukt. Dat ligt niet aan jou.'),
 teams_ready:S('Teams staan klaar. Controleer en sla op.|Indeling klaar. Bezwaar mag.|Teams: geloot. Excuses: later.')};
 const DP={signup:{Jaap:S('Jaap doet mee. Twintig minuten tactiek in aantocht.|Jaap erbij. Die bal was écht uit.'),Edwin:S('Edwin erbij. Scorebord, schrap u.|Edwin doet mee. Warming-up lang, excuus langer.'),Zalmiy:S('Zalmiy doet mee. Subtiliteit: optioneel.|Zalmiy erbij. De glazen wand tekent niet.'),Baris:S('Baris erbij. Objectieve analyse volgt, zogenaamd.|Baris doet mee. Wie won er écht? Onduidelijk.'),Mick:S('Mick doet mee. De baan is gewaarschuwd.|Mick erbij. Een rustige donderdag? Nee.'),Bas:S('Bas doet mee. Niveau stijgt, volgens Bas.|Bas erbij. Nu nog dat racket vinden.'),Erik:S('Erik doet mee. Dashboard dicht, racket open.|Erik erbij. KPI aanwezigheid: groen.')}};
@@ -453,12 +495,23 @@ $('#osDiagnoseOpen').addEventListener('click',openOsDiag);
 /* ---------- Sessies ---------- */
 let lastSessionLoadStart=0;
 function nextThursdays(){const d=new Date(SEASON_YEAR,0,1,12);d.setDate(d.getDate()+(4-d.getDay()+7)%7);return Array.from({length:34},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+7*i);return x})}
+const sortSessions=a=>[...a].sort((x,y)=>String(x.session_date).localeCompare(String(y.session_date))||(x.is_extra?1:0)-(y.is_extra?1:0)||String(x.id).localeCompare(String(y.id),undefined,{numeric:true}));
+async function loadSessions(){
+ const dates=nextThursdays().map(isoDate);
+ const {data:reg,error}=await db.from('sessions').select('*').in('session_date',dates).order('session_date');if(error)throw error;
+ const regular=(reg||[]).filter(x=>!x.is_extra);
+ const r=await db.from('sessions').select('*').eq('is_extra',true).gte('session_date',`${SEASON_YEAR-1}-01-01`).order('session_date').range(0,499);
+ return sortSessions([...regular,...(r.error?[]:(r.data||[]))])}
+/* ---------- Niet volgeraakt: wel opgeslagen, geen credits (tenzij de groep bevestigt dat er toch gespeeld is) ---------- */
+const isReleased=(s,n)=>!!s&&!s.is_extra&&!s.cancelled&&String(s.session_date)<today()&&n>0&&n<placesFor(s)&&!s.confirmed_played;
+const isConfirmedShort=(s,n)=>!!s&&!s.is_extra&&!s.cancelled&&String(s.session_date)<today()&&n>0&&n<placesFor(s)&&!!s.confirmed_played;
+const sessionNo=s=>{let n=0;for(const x of sessions){if(!x.is_extra)n++;if(x.id===s.id)return x.is_extra?0:n}return 0};
 async function ensureSessions(){
  const dates=nextThursdays().map(isoDate);
  const {data:existing,error}=await db.from('sessions').select('*').in('session_date',dates);if(error)throw error;
- const found=new Set(existing.map(x=>x.session_date)),missing=dates.filter(x=>!found.has(x)).map(session_date=>({session_date,session_type:'training'}));
+ const found=new Set((existing||[]).filter(x=>!x.is_extra).map(x=>x.session_date)),missing=dates.filter(x=>!found.has(x)).map(session_date=>({session_date,session_type:'training'}));
  if(missing.length&&!isGuest){const {error:e}=await db.from('sessions').insert(missing);if(e)throw e}
- const {data,error:e2}=await db.from('sessions').select('*').in('session_date',dates).order('session_date');if(e2)throw e2;sessions=data}
+ sessions=await loadSessions()}
 const isPast=()=>!!activeSession&&activeSession.session_date<today();
 const isCancelled=()=>!!activeSession?.cancelled;
 const canEdit=()=>!isGuest&&!isCancelled()&&(isAdmin||!isPast());
@@ -480,17 +533,22 @@ async function refreshSessionCounts(){sessionCounts={};sessions.forEach(s=>sessi
  if(sessions.length){const {data,error}=await db.from('participants').select('session_id').in('session_id',sessions.map(s=>s.id)).range(0,4999);if(!error)(data||[]).forEach(p=>sessionCounts[p.session_id]=(sessionCounts[p.session_id]||0)+1)}renderTabs()}
 function renderTabs(){
  const strip=$('#sessionTabs');
- const need=strip.children.length!==sessions.length||[...strip.children].some((el,i)=>el.dataset.id!==String(sessions[i]?.id));
- if(need){strip.innerHTML=sessions.map((s,i)=>{const d=new Date(s.session_date+'T12:00:00');return `<button type="button" class="dtab" data-id="${s.id}" aria-label="${longDate(s.session_date)}"><i class="dm">${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</i><b class="dd">${String(d.getDate()).padStart(2,'0')}</b><em class="ds"></em><span class="dbadge"></span></button>`}).join('');
-  strip.onclick=e=>{const b=e.target.closest('.dtab');if(b)loadSession(b.dataset.id).catch(console.error)}}
- [...strip.children].forEach((b,i)=>{const s=sessions[i],n=sessionCounts[s.id]||0,on=s.id==activeSession?.id,wasOn=b.classList.contains('active');
-  b.classList.toggle('active',on);b.classList.toggle('match',s.session_type==='match');b.classList.toggle('cancelled',!!s.cancelled);
-  b.querySelector('.ds').textContent=s.cancelled?'Afgelast':'Sessie '+(i+1);const bd=b.querySelector('.dbadge');bd.textContent=n;bd.className='dbadge '+badgeClass(n,s);
+ let items=[...strip.querySelectorAll('.dtab[data-id]')];
+ const need=items.length!==sessions.length||items.some((el,i)=>el.dataset.id!==String(sessions[i]?.id));
+ if(need){
+  strip.innerHTML=sessions.map(s=>{const d=new Date(s.session_date+'T12:00:00');return `<button type="button" class="dtab" data-id="${s.id}" aria-label="${longDate(s.session_date)}${s.is_extra?' (extra sessie)':''}"><i class="dm">${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</i><b class="dd">${String(d.getDate()).padStart(2,'0')}</b><em class="ds"></em><span class="dbadge"></span></button>`}).join('');
+  strip.onclick=e=>{const b=e.target.closest('.dtab');if(b)loadSession(b.dataset.id).catch(console.error)};
+  items=[...strip.querySelectorAll('.dtab[data-id]')]}
+ let reg=0;
+ items.forEach((b,i)=>{const s=sessions[i],n=sessionCounts[s.id]||0,on=s.id==activeSession?.id,wasOn=b.classList.contains('active'),rel=isReleased(s,n);if(!s.is_extra)reg++;
+  b.classList.toggle('active',on);b.classList.toggle('match',s.session_type==='match');b.classList.toggle('cancelled',!!s.cancelled);b.classList.toggle('extra',!!s.is_extra);b.classList.toggle('nofull',rel);
+  b.querySelector('.ds').textContent=s.cancelled?'Afgelast':s.is_extra?'Extra':rel?'Niet vol':'Sessie '+reg;const bd=b.querySelector('.dbadge');bd.textContent=n;bd.className='dbadge '+badgeClass(n,s);
   if(on&&!wasOn&&strip.dataset.ready){try{b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch{}}});
- if(!strip.dataset.ready&&activeSession){strip.dataset.ready='1';const a=strip.querySelector('.active');if(a)strip.scrollLeft=Math.max(0,a.offsetLeft-12)}}
+ if(!strip.dataset.ready&&activeSession){strip.dataset.ready='1';const a=strip.querySelector('.active');if(a)strip.scrollLeft=Math.max(0,a.offsetLeft-22)}
+ renderAttention()}
 /* ---------- Week: lijst met spelers ---------- */
 const nlSort=(a,b)=>a.localeCompare(b,'nl',{sensitivity:'base'});
-function creditText(name){if(unifiedCreditsState!=='ready')return '';const v=unifiedCredits?.[name]||{past:0,future:0};const left=startFor(name)+(creditAdj[name]||0)-v.past-v.future;return `<small class="cr${left<0?' neg':''}">${left} cr</small>`}
+function creditText(name){if(unifiedCreditsState!=='ready'||activeSession?.is_extra)return '';const v=unifiedCredits?.[name]||{past:0,future:0};const left=startFor(name)+(creditAdj[name]||0)-v.past-v.future;return `<small class="cr${left<0?' neg':''}">${left} cr</small>`}
 function renderList(){
  const s=activeSession;if(!s)return;const places=placesFor(s),ord=[...participants].sort(byCreated),edit=canEdit();
  const inSet=new Set(ord.filter(p=>!p.is_guest).map(p=>p.player_name));
@@ -510,7 +568,7 @@ function renderSession(){
  $('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);
  $('#matchBtn').setAttribute('aria-pressed',String(isMatch));$('#trainingBtn').setAttribute('aria-pressed',String(!isMatch));
  $('#matchBox').classList.toggle('show',isMatch);if(isMatch)renderMatch();
- $('#cancelBanner').hidden=!s.cancelled;$('#lockNote').hidden=!(isPast()&&!isAdmin&&!isGuest&&!s.cancelled);
+ renderExtraBanner(s);renderFullBanner(s);$('#cancelBanner').hidden=!s.cancelled;$('#lockNote').hidden=!(isPast()&&!isAdmin&&!isGuest&&!s.cancelled);
  for(const id of ['#copyPlayers','#copyMatch'])$(id).disabled=sessionShareBusy;
  renderList();renderTabs();renderNoteLine();void unifiedLoadCredits().then(()=>{if(activeSession===s)renderList()})}
 $('#plist').addEventListener('click',e=>{const x=e.target.closest('.gx');if(x){removeGuest(x.dataset.gid);return}const b=e.target.closest('.pbtn[data-name]');if(b)togglePlayer(b.dataset.name)});
@@ -534,7 +592,7 @@ async function togglePlayer(name){
    const {error}=await db.from('participants').insert({session_id:sid,player_name:name,is_guest:false});if(error)throw error;
    await afterChange(sid);await unifiedLoadCredits();
    const ord2=[...participants].sort(byCreated),pos=ord2.findIndex(p=>p.player_name===name&&!p.is_guest)+1,left=startFor(name)+(creditAdj[name]||0)-((unifiedCredits?.[name]?.past||0)+(unifiedCredits?.[name]?.future||0));
-   const cred=unifiedCreditsState==='ready'&&pos>0&&pos<=places?` · ${left} credits over`:'';
+   const cred=s.is_extra?(pos>0&&pos<=places?' · extra, telt niet voor credits':''):unifiedCreditsState==='ready'&&pos>0&&pos<=places?` · ${left} credits over`:'';
    if(pos>places)toast(`${name} · reserve ${pos-places}${cred}`,quip('signup_reserve',{name},name));
    else toast(`${name} · plek ${pos} van ${places}${cred}`,quip(pos===places?'signup_full':'signup',{name},name));
   }
@@ -641,7 +699,7 @@ async function makeSessionShareFile(snap){
  const {card,rows,date,type,details,note,occ}=snap,photos=await Promise.all(rows.map(r=>sessionSharePhoto(r.photo)));
  const canvas=await window.html2canvas(card,{scale:2,backgroundColor:null,logging:false,onclone:async(doc,clone)=>{
   clone=clone||doc.querySelector('#sessionCard');clone.classList.add('share-export-card');clone.classList.toggle('is-match',type==='match');
-  clone.querySelectorAll('.mode-switch,.note-actions,#cancelBanner').forEach(e=>e.remove());
+  clone.querySelectorAll('.mode-switch,.note-actions,#cancelBanner,#fullBanner,.xlink').forEach(e=>e.remove());
   const nl=clone.querySelector('#noteLine');if(nl){nl.hidden=!note;nl.innerHTML=note?'<strong><em>Opmerking:</em></strong> <em>'+esc(note)+'</em>':''}
   const head=doc.createElement('header');head.className='sx-head';const b=doc.createElement('div');b.className='sx-brand';b.innerHTML='Padel <span>Thursday</span><small>Deelnemers & spelersstats</small>';head.append(b);const badge=clone.querySelector('#sessionTypeBadge');if(badge)head.append(badge);clone.prepend(head);
   const add=(p,t,c,x)=>{const e=doc.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e};
@@ -667,6 +725,83 @@ async function shareSessionCard(ev){
   downloadSessionShare(file)}
  catch(e){console.warn('Sessiekaart delen:',e);toast('De afbeelding kon niet worden gemaakt','Probeer het opnieuw.')}
  finally{sessionShareBusy=false;lab.textContent=old;$$('#copyPlayers,#copyMatch').forEach(b=>b.disabled=false)}}
+
+/* ---------- Extra (losse) sessies: buiten de credits ---------- */
+function renderExtraBanner(s){
+ const dow=new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long'}).toUpperCase();const d=$('.session-dow');if(d)d.textContent=dow;
+ const b=$('#extraBanner');if(!b)return;b.hidden=!s.is_extra;if(!s.is_extra)return;
+ b.querySelector('.xt').innerHTML=`<b>Extra sessie${s.title?' · '+esc(s.title):''}</b><small>Telt niet mee voor credits</small>`;
+ const can=!isGuest&&(isAdmin||!isPast()),c=$('#extraCancel');c.hidden=!can;c.textContent=s.cancelled?'Herstellen':'Afgelasten'}
+const nfCache={};
+const nfQuip=id=>nfCache[id]||(nfCache[id]=quip('not_full'));
+function renderFullBanner(s){
+ const b=$('#fullBanner');if(!b)return;const n=participants.length,pl=placesFor(s);let kind='',html='',act='';
+ if(!s.is_extra&&!s.cancelled&&n>0&&n<pl){
+  if(String(s.session_date)>=today()){kind='info';html=`<b>Nog niet vol (${n}/${pl})</b><small>Blijft de baan zo, dan komen de credits na afloop terug.</small>`}
+  else if(!s.confirmed_played){kind='warn';html=`<b>Niet volgeraakt · geen credits</b><small>${esc(nfQuip(s.id))}</small>`;act=isGuest?'':'Toch gespeeld?'}
+  else{kind='ok';html=`<b>Toch gespeeld</b><small>Credits afgeschreven · bevestigd door de groep.</small>`;act=isGuest?'':'Ongedaan maken'}}
+ b.className='full-banner '+kind;b.hidden=!kind;if(!kind)return;
+ b.querySelector('.ft').innerHTML=html;const a=$('#fullAct');a.hidden=!act;a.textContent=act}
+$('#fullAct').onclick=()=>{if(activeSession)openPlayedSheet(activeSession.id)};
+const attnDismissed=()=>{try{return JSON.parse(localStorage.getItem('padel_attn_dismissed')||'[]').map(String)}catch{return []}};
+function renderAttention(){
+ const el=$('#attn');if(!el)return;if(isGuest||!currentUser){el.hidden=true;return}
+ const lim=new Date(Date.now()-8*864e5).toLocaleDateString('sv-SE'),dis=attnDismissed();
+ const list=sessions.filter(s=>String(s.session_date)>=lim&&!dis.includes(String(s.id))&&isReleased(s,sessionCounts[s.id]||0));
+ if(!list.length){el.hidden=true;el.innerHTML='';return}
+ el.hidden=false;
+ el.innerHTML=list.map(s=>{const n=sessionCounts[s.id]||0,d=new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+  return `<div class="arow2"><button type="button" class="atxt" data-open="${s.id}"><b>Niet volgeraakt · geen credits</b><small>${esc(d)} · ${n} van ${placesFor(s)} spelers. Toch gespeeld? Tik om te bevestigen.</small></button><button type="button" class="adis" data-dis="${s.id}" aria-label="Melding sluiten">${ICON.x}</button></div>`}).join('')}
+$('#attn').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-dis]');
+ if(o)loadSession(o.dataset.open).then(()=>openPlayedSheet(o.dataset.open)).catch(console.error);
+ if(x){const l=attnDismissed();l.push(x.dataset.dis);try{localStorage.setItem('padel_attn_dismissed',JSON.stringify(l.slice(-60)))}catch{}renderAttention()}});
+async function openPlayedSheet(id){
+ if(isGuest){toast('Gastmodus','Alleen kijken, niet bevestigen.');return}
+ let s=sessions.find(x=>String(x.id)===String(id));
+ if(!s){const r=await db.from('sessions').select('*').eq('id',id).single();s=r.data}
+ if(!s)return;
+ const {data,error}=await db.from('participants').select('*').eq('session_id',s.id).order('created_at');
+ if(error){toast('Dat ging mis',quip('error'));return}
+ const ps=(data||[]).sort(byCreated),pl=placesFor(s),on=ps.slice(0,pl),confirmed=!!s.confirmed_played,date=longDate(s.session_date);
+ const chips=on.map(p=>`<span>${p.is_guest?esc(p.guest_owner||'?')+' <small>(gast '+esc(p.player_name)+')</small>':esc(p.player_name)}</span>`).join('');
+ const html=confirmed
+  ?`<p class="info-text"><b>${esc(date)}</b>: ${ps.length} van ${pl} spelers. Deze sessie is bevestigd als gespeeld, dus de credits zijn afgeschreven.</p><p class="info-text">Ongedaan maken geeft 1 credit terug aan:</p><div class="whochips">${chips}</div><button type="button" class="btn danger wide" id="plGo">Bevestiging ongedaan maken</button>`
+  :`<p class="info-text"><b>${esc(date)}</b>: ${ps.length} van ${pl} spelers. De baan werd niet vol, dus er zijn geen credits afgeschreven. De sessie blijft wel opgeslagen en telt mee in de statistieken.</p><p class="info-text">Is er toch gespeeld? Dan gaat er 1 credit af voor:</p><div class="whochips">${chips}</div><button type="button" class="btn primary wide" id="plGo">Ja, toch gespeeld · credits afschrijven</button>`;
+ openSheet(confirmed?'Bevestiging ongedaan maken':'Toch gespeeld?',html,b=>{
+  b.querySelector('#plGo').onclick=async()=>{
+   const btn=b.querySelector('#plGo'),to=!confirmed;btn.disabled=true;
+   const {data:upd,error:e}=await db.from('sessions').update({confirmed_played:to,confirmed_at:to?new Date().toISOString():null}).eq('id',s.id).select('id');
+   if(e){btn.disabled=false;const miss=isMissing(e);toast(miss?'Eerst sessie_bevestigen.sql uitvoeren':'Opslaan mislukt',miss?'Daarna kun je een sessie bevestigen.':quip('error'));return}
+   if(!upd||!upd.length){btn.disabled=false;toast('Opslaan niet toegestaan','Controleer de Supabase-rechten voor sessions.');return}
+   s.confirmed_played=to;const loc=sessions.find(x=>String(x.id)===String(s.id));if(loc)loc.confirmed_played=to;
+   closeSheet();invalidateCredits();toast(to?'Toch gespeeld · credits afgeschreven':'Bevestiging ingetrokken',quip(to?'played_confirmed':'played_undo'));
+   if(activeSession?.id===s.id)renderSession();else renderTabs();
+   if($('#view-history').classList.contains('active'))void loadHistory()}})}
+function nextSaturdayIso(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return isoDate(d)}
+function openExtraSheet(){
+ if(isGuest){toast('Gastmodus','Alleen kijken, niet plannen.');return}
+ openSheet('Extra sessie plannen',`<p class="mut small" style="margin:2px 0 0">Een losse sessie naast de donderdagen. Hij telt niet mee voor credits, wel voor alle andere statistieken.</p><label class="lbl" for="exDate">Datum</label><input class="fld" id="exDate" type="date" min="${today()}" value="${nextSaturdayIso()}"><div class="two"><div><label class="lbl" for="exS">Van</label><input class="fld" id="exS" type="time" value="20:00"></div><div><label class="lbl" for="exE">Tot</label><input class="fld" id="exE" type="time" value="21:30"></div></div><label class="lbl" for="exT">Naam (optioneel)</label><input class="fld" id="exT" maxlength="30" autocomplete="off" placeholder="Bijv. Zaterdagochtend"><label class="lbl" for="exP">Aantal speelplekken</label><input class="fld" id="exP" type="number" inputmode="numeric" min="1" max="12" value="${settings.places}"><button type="button" class="btn primary wide" id="exSave">${ICON.plus}Extra sessie plannen</button>`,b=>{
+  b.querySelector('#exSave').onclick=()=>createExtra(b)})}
+async function createExtra(b){
+ if(isGuest)return;const date=b.querySelector('#exDate').value,st=b.querySelector('#exS').value,en=b.querySelector('#exE').value,title=b.querySelector('#exT').value.trim(),pl=parseInt(b.querySelector('#exP').value,10);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return toast('Kies een datum','Zonder datum geen padel.');
+ if(date<today())return toast('Die datum is al geweest','Tijdreizen is nog niet beschikbaar.');
+ if(!st||!en||en<=st)return toast('Controleer de tijden','De eindtijd moet na de starttijd liggen.');
+ if(!(pl>=1&&pl<=12))return toast('Aantal plekken: 1 tot 12');
+ const btn=b.querySelector('#exSave');btn.disabled=true;
+ const {data,error}=await db.from('sessions').insert({session_date:date,session_type:'training',is_extra:true,title:title||null,max_places:Math.min(12,pl),time_label:`${st} – ${en} uur`}).select().single();
+ if(error||!data){btn.disabled=false;console.warn('Extra sessie:',error);
+  if(error&&isMissing(error))toast('Eerst extra_sessies.sql uitvoeren','Daarna kun je extra sessies plannen.');
+  else if(error&&(error.code==='23505'||/duplicate|unique/i.test(error.message||'')))toast('Op deze datum bestaat al een sessie','Voer extra_sessies.sql uit, dan mogen er meerdere per dag.');
+  else toast('Plannen mislukt',quip('error'));return}
+ closeSheet();sessions=await loadSessions();if(!sessions.some(x=>String(x.id)===String(data.id)))sessions=sortSessions([...sessions,data]);await refreshSessionCounts();await loadSession(data.id);toast('Extra sessie gepland',quip('extra_new'))}
+async function toggleExtraCancel(){
+ const s=activeSession;if(!s?.is_extra||isGuest)return;const to=!s.cancelled;
+ if(to&&!confirm('Deze extra sessie afgelasten? Aanmeldingen blijven bewaard.'))return;
+ const {error}=await db.from('sessions').update({cancelled:to}).eq('id',s.id);
+ if(error){toast(isMissing(error)?'Eerst extra_sessies.sql uitvoeren':'Dat ging mis',quip('error'));return}
+ s.cancelled=to;invalidateCredits();toast(to?'Extra sessie afgelast':'Extra sessie hersteld',to?quip('cancelled'):'Weer in de running.');renderSession()}
+$('#extraCancel').onclick=toggleExtraCancel;$('#extraAdd').onclick=openExtraSheet;
 $('#copyPlayers').onclick=shareSessionCard;$('#copyMatch').onclick=shareSessionCard;
 $('#trainingBtn').onclick=()=>setType('training');$('#matchBtn').onclick=()=>setType('match');$('#saveMatch').onclick=saveMatch;
 $('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=()=>generateTeams(true);$('#guestBtn').onclick=openGuestSheet;
@@ -684,12 +819,12 @@ async function unifiedLoadCredits(force=false){
  creditsPromise=unifiedFetchCredits().then(()=>{if(unifiedCreditsState==='ready')creditsFreshGeneration=gen}).finally(()=>{creditsPromise=null});
  await creditsPromise;if(!force&&creditsFreshGeneration!==creditsGeneration)return unifiedLoadCredits()}
 async function unifiedFetchCredits(){
- const totals=Object.fromEntries(ALL().map(n=>[n,{past:0,future:0}])),rows=[];
+ const totals=Object.fromEntries(ALL().map(n=>[n,{past:0,future:0,rel:0}])),rows=[];
  try{const {data:ss,error}=await db.from('sessions').select('*').gte('session_date',`${SEASON_YEAR}-01-01`).lte('session_date',`${SEASON_YEAR}-12-31`);if(error)throw error;
-  const info=new Map((ss||[]).filter(x=>!x.cancelled).map(x=>[String(x.id),x])),ids=[...info.keys()];
+  const info=new Map((ss||[]).filter(x=>!x.cancelled&&!x.is_extra).map(x=>[String(x.id),x])),ids=[...info.keys()];
   for(let i=0;i<ids.length;i+=75){let off=0;while(true){const {data,error:e}=await db.from('participants').select('id,session_id,player_name,is_guest,guest_owner,created_at').in('session_id',ids.slice(i,i+75)).order('created_at').order('id').range(off,off+999);if(e)throw e;rows.push(...(data||[]));if(!data||data.length<1000)break;off+=1000}}
   const groups=new Map();rows.forEach(p=>{const k=String(p.session_id);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
-  groups.forEach((ps,id)=>{const s=info.get(id);ps.sort(byCreated);ps.slice(0,placesFor(s)).forEach(p=>{const n=p.is_guest?p.guest_owner:p.player_name;if(totals[n])totals[n][s.session_date<today()?'past':'future']++})});
+  groups.forEach((ps,id)=>{const s=info.get(id);ps.sort(byCreated);const rel=isReleased(s,ps.length),past=s.session_date<today();ps.slice(0,placesFor(s)).forEach(p=>{const n=p.is_guest?p.guest_owner:p.player_name;if(!totals[n])return;if(rel)totals[n].rel++;else totals[n][past?'past':'future']++})});
   const adj={};if(extReady){const r=await db.from('padel_credit_adjustments').select('player_name,delta');(r.data||[]).forEach(x=>{adj[x.player_name]=(adj[x.player_name]||0)+(+x.delta||0)})}
   creditAdj=adj;unifiedCredits=totals;unifiedCreditsState='ready'}
  catch(e){console.warn('Credits:',e);unifiedCredits=null;unifiedCreditsState='error'}}
@@ -794,7 +929,7 @@ function bindProfileBio(name,sec){
   try{stat.textContent=await saveProfileBio(name,inp.value.trim().slice(0,profileBioLimit));ok=true;show()}catch(er){console.warn(er);stat.textContent='Opslaan mislukt. Probeer opnieuw.'}finally{[edit,cancel,submit,inp].forEach(x=>x.disabled=false);if(ok)toggle(false)}}}
 /* ---------- Players-pagina ---------- */
 const unifiedInfo={players:['Vaste spelers','Dit zijn de vaste teamleden. Gasten tellen niet als extra teamlid, maar worden gekoppeld aan de speler die hen meeneemt.'],matches:['Geregistreerde matches','Dit totaal telt gespeelde wedstrijden waarvoor een uitslag is vastgelegd. Zonder ingevoerde uitslag telt een sessie niet als match. Een wedstrijd zonder score is gewoon een dure manier om te zweten.'],games:['Games gespeeld','Het totaal aan gespeelde games op basis van vastgelegde uitslagen. Veel games betekent niet automatisch veel talent. Wel veel kansen om de bal uit te slaan.'],leader:['Meeste matchzeges','De speler met de meeste gewonnen matches. Bij een gelijke stand beslist het aantal gewonnen games. De koploper mag zich officieel de beste noemen. Tot volgende donderdag, uiteraard.']};
-const creditInfo=()=>['Zo werken de credits',`Iedere vaste speler begint in ${SEASON_YEAR} met ${settings.credits} credits. Eén credit is € ${String(settings.euro).replace('.',',')} waard. Per sessie tellen alleen de eerste plekken mee (standaard ${settings.places}). Een gast gebruikt een credit van degene die de gast meeneemt. Gespeelde én geplande aanmeldingen tellen mee, afgelaste sessies niet. Reserves kosten niets. Bij afmelden krijg je je credit terug. Je saldo mag negatief worden: aan het eind van het jaar maken we de balans op en vechten we het uiteraard sportief uit.`];
+const creditInfo=()=>['Zo werken de credits',`Iedere vaste speler begint in ${SEASON_YEAR} met ${settings.credits} credits. Eén credit is € ${String(settings.euro).replace('.',',')} waard. Per sessie tellen alleen de eerste plekken mee (standaard ${settings.places}). Een gast gebruikt een credit van degene die de gast meeneemt. Gespeelde én geplande aanmeldingen tellen mee, afgelaste sessies niet. Reserves kosten niets. Wordt een sessie niet vol (minder spelers dan plekken), dan gaan er na afloop geen credits af. Is er toch gespeeld, dan bevestigt de groep dat bij die sessie en worden de credits alsnog afgeschreven. Extra sessies tellen nooit mee. Bij afmelden krijg je je credit terug. Je saldo mag negatief worden: aan het eind van het jaar maken we de balans op en vechten we het uiteraard sportief uit.`];
 function showInfo(key){const i=key==='credits'?creditInfo():unifiedInfo[key];if(!i)return;openSheet(i[0],`<p class="info-text">${esc(i[1])}</p><button type="button" class="btn primary wide" onclick="closeSheet()">Begrepen</button>`)}
 function unifiedBar(label,value,max,desc){const pct=max>0?Math.max(0,Math.min(100,Math.round(value/max*100))):0;return `<div class="stat"><div class="stat-l"><span>${label}</span><b>${value}${desc||''}</b></div><div class="track" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>`}
 function unifiedRender(){
@@ -815,7 +950,7 @@ function unifiedOpen(name){
  <section class="bio"><div class="bio-head"><span>Over mij</span>${isGuest?'':`<button type="button" class="bio-edit" aria-label="Over mij bewerken">${ICON.pencil}</button>`}</div><p class="bio-text"></p><form hidden><textarea class="fld" maxlength="280" aria-label="Over mij" placeholder="Schrijf kort iets over jezelf…"></textarea><div class="bio-actions"><output></output><button type="button" class="btn small bio-cancel">Annuleren</button><button type="submit" class="btn small primary">Opslaan</button></div></form><span class="bio-status" role="status"></span></section>
  <h3 class="sec">Prestaties</h3><div class="sum3"><div><b>${x.played}</b><small>Matches</small></div><div><b>${x.wins}</b><small>Gewonnen</small></div><div><b>${ready?left:'–'}</b><small>Credits over</small></div></div>
  <div class="panel stats">${unifiedBar('Match winpercentage',pct,100,'%')}${unifiedBar('Sets gewonnen',sP,100,'%')}${unifiedBar('Games gewonnen',gP,100,'%')}${ready?unifiedBar('Credits beschikbaar',left,start,` / ${start}`):'<p class="mut">Credits niet beschikbaar</p>'}</div>
- <div class="credit-note"><strong>Credits ${SEASON_YEAR}</strong><span>${ready?`${start} start${adj?` ${adj>0?'+':'−'} ${Math.abs(adj)} correctie`:''} · ${v.past} gebruikt · ${v.future} gepland · ${left} resterend`:'Credits niet beschikbaar'}</span></div>
+ <div class="credit-note"><strong>Credits ${SEASON_YEAR}</strong><span>${ready?`${start} start${adj?` ${adj>0?'+':'−'} ${Math.abs(adj)} correctie`:''} · ${v.past} gebruikt · ${v.future} gepland · ${left} resterend${v.rel?` · ${v.rel} ${v.rel===1?'sessie':'sessies'} niet vol (telt niet)`:''}`:'Credits niet beschikbaar'}</span></div>
  <h3 class="sec">Meer statistieken</h3><div class="panel stats">${unifiedBar('Sessies bijgewoond',x.sessions,maxOf('sessions'))}${unifiedBar('Gewonnen matches',x.wins,Math.max(1,x.played),` / ${x.played}`)}${unifiedBar('Gewonnen sets',x.sets,Math.max(1,sT),` / ${sT}`)}${unifiedBar('Gewonnen games',x.games,Math.max(1,gT),` / ${gT}`)}${unifiedBar('Gasten meegenomen',x.guests,maxOf('guests'))}</div>
  <h3 class="sec">Achievements</h3><div class="panel"><div class="awards">${awards.length?awards.map(a=>`<span title="${esc(a[2])}">${a[0]} ${esc(a[1])}</span>`).join(''):'<span class="mut">Nog geen badges. Zelfs legendes moeten ergens beginnen.</span>'}</div></div>
  <h3 class="sec">Laatste matches</h3><div class="panel recent">${recent.length?recent.map(m=>{const side=m.teams[0].includes(name)?0:1,won=m.sets[side]>m.sets[1-side],tied=m.sets[side]===m.sets[1-side];return `<div class="rec"><span>${esc(m.date)}</span><b class="${won?'w':tied?'':'l'}">${won?'Winst':tied?'Gelijk':'Verlies'}</b><span>${esc(m.scores.join(' · '))}</span></div>`}).join(''):'<p class="mut">Nog geen complete matchuitslagen.</p>'}</div>
@@ -841,20 +976,20 @@ async function loadHistory(){
  await loadAllNotes();
  const pBy=new Map(),mBy=new Map(),sBy=new Map();
  ps.forEach(p=>{if(!pBy.has(p.session_id))pBy.set(p.session_id,[]);pBy.get(p.session_id).push(p)});ms.forEach(m=>mBy.set(m.session_id,m));allSets.forEach(x=>{if(!sBy.has(x.match_id))sBy.set(x.match_id,[]);sBy.get(x.match_id).push(x)});
- historyRecords=ss.map((s,i)=>{const names=(pBy.get(s.id)||[]).sort(byCreated).map(p=>p.player_name),m=mBy.get(s.id),scores=m?(sBy.get(m.id)||[]).filter(x=>isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number).map(x=>`${x.team1_score}-${x.team2_score}`):[];
+ let rn=0;historyRecords=ss.map((s,i)=>{const names=(pBy.get(s.id)||[]).sort(byCreated).map(p=>p.player_name),m=mBy.get(s.id),scores=m?(sBy.get(m.id)||[]).filter(x=>isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number).map(x=>`${x.team1_score}-${x.team2_score}`):[];
   const type=s.session_type==='match'?'match':'training',date=longDate(s.session_date),teams=m?[m.team1_player1,m.team1_player2,m.team2_player1,m.team2_player2]:[];
-  return {id:s.id,n:i+1,iso:s.session_date,type,date,names,scores,places:placesFor(s),cancelled:!!s.cancelled,missing:type==='match'&&!scores.length&&!s.cancelled,search:[date,s.session_date,type,...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')}});
+  return {id:s.id,rel:isReleased(s,names.length),conf:isConfirmedShort(s,names.length),n:s.is_extra?0:++rn,extra:!!s.is_extra,title:s.title||'',iso:s.session_date,type,date,names,scores,places:placesFor(s),cancelled:!!s.cancelled,missing:type==='match'&&!scores.length&&!s.cancelled,search:[date,s.session_date,type,s.title||'',s.is_extra?'extra':'',...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')}});
  renderHistory()}
 function renderHistory(){
  $$('.archive-tab').forEach(b=>{const on=b.dataset.archive===archiveMode;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
  if(archiveMode==='audit'&&!isAdmin)archiveMode='future';
  const audit=archiveMode==='audit';$('#historyList').hidden=audit;$('#historyFilters').hidden=audit;$('#auditPanel').hidden=!audit;if(audit)return;
  const filter=$('#historyFilter').value,q=$('#historySearch').value.trim().toLocaleLowerCase('nl'),t=today();
- const rows=historyRecords.filter(r=>(archiveMode==='past'?r.iso<t:(r.iso>=t&&(r.names.length>0||r.cancelled)))&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
- $('#historyList').innerHTML=rows.length?rows.map(r=>{const d=new Date(r.iso+'T12:00:00'),dn=noteCache.get(noteKey(r.id,'day'))||'',rep=noteCache.get(noteKey(r.id,'match'))||'';
-  return `<article class="hitem ${r.cancelled?'off':''}"><div class="htile ${r.type==='match'?'match':''}"><b>${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</b><strong>${String(d.getDate()).padStart(2,'0')}</strong><span>Sessie ${r.n}</span></div><div class="hbody"><div class="hkind ${r.type==='match'?'match':''}">${r.type==='match'?'Match':'Training'}${r.cancelled?' · <em>afgelast</em>':''}</div><div class="hdate">${esc(r.date)}</div><div class="hpl">${esc(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>r.places?` · +${r.names.length-r.places} ${r.names.length-r.places===1?'reserve':'reserves'}`:''}</div>${r.scores.length?`<div class="hscore">Stand: ${esc(r.scores.join(' · '))}</div>`:''}${r.missing&&r.iso<t?'<div class="hwarn">Stand nog niet ingevuld</div>':''}${dn?`<div class="hnote"><strong><em>Opmerking:</em></strong> <em>${esc(dn)}</em></div>`:''}
-  <div class="hact">${isAdmin&&r.iso<t&&!r.cancelled?`<button type="button" class="btn small primary" data-fix="${esc(r.id)}">${r.missing?'Stand invullen':'Aanpassen'}</button>`:''}${isAdmin||dn?`<button type="button" class="btn small" data-note="${esc(r.id)}:day">${ICON.pencil}${dn?'Opmerking':'Opmerking plaatsen'}</button>`:''}${r.type==='match'&&(rep||isAdmin)?`<button type="button" class="btn small" data-note="${esc(r.id)}:match">${rep?'Verslag':'Verslag schrijven'}</button>`:''}</div></div></article>`}).join(''):'<div class="empty">Geen sessies gevonden.</div>'}
-$('#historyList').addEventListener('click',e=>{const f=e.target.closest('[data-fix]');if(f)openAdminSession(f.dataset.fix);const n=e.target.closest('[data-note]');if(n){const [id,k]=n.dataset.note.split(':');openNoteSheet(id,k,true)}});
+ const rows=historyRecords.filter(r=>(archiveMode==='past'?r.iso<t:(r.iso>=t&&(r.names.length>0||r.cancelled||r.extra)))&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
+ $('#historyList').innerHTML=rows.length?rows.map(r=>{const d=new Date(r.iso+'T12:00:00'),dn=noteCache.get(noteKey(r.id,'day'))||'',rep=noteCache.get(noteKey(r.id,'match'))||'',playedBtn=(r.rel||r.conf)&&!isGuest?`<button type="button" class="btn small ${r.rel?'primary':'tint'}" data-played="${esc(r.id)}">${r.rel?'Toch gespeeld?':'Ongedaan maken'}</button>`:'';
+  return `<article class="hitem ${r.cancelled?'off':''}"><div class="htile ${r.type==='match'?'match':''} ${r.extra?'extra':''}"><b>${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</b><strong>${String(d.getDate()).padStart(2,'0')}</strong><span>${r.extra?'Extra':'Sessie '+r.n}</span></div><div class="hbody"><div class="hkind ${r.type==='match'?'match':''}">${r.type==='match'?'Match':'Training'}${r.extra?' · <span class="xtag">Extra</span>':''}${r.cancelled?' · <em>afgelast</em>':''}</div><div class="hdate">${esc(r.date)}${r.title?' · '+esc(r.title):''}</div><div class="hpl">${esc(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>r.places?` · +${r.names.length-r.places} ${r.names.length-r.places===1?'reserve':'reserves'}`:''}</div>${r.scores.length?`<div class="hscore">Stand: ${esc(r.scores.join(' · '))}</div>`:''}${r.missing&&r.iso<t?'<div class="hwarn">Stand nog niet ingevuld</div>':''}${r.rel?'<div class="hwarn">Niet volgeraakt · telt niet voor credits</div>':''}${r.conf?'<div class="hok">Toch gespeeld · credits afgeschreven</div>':''}${dn?`<div class="hnote"><strong><em>Opmerking:</em></strong> <em>${esc(dn)}</em></div>`:''}
+  <div class="hact">${playedBtn}${isAdmin&&r.iso<t&&!r.cancelled?`<button type="button" class="btn small primary" data-fix="${esc(r.id)}">${r.missing?'Stand invullen':'Aanpassen'}</button>`:''}${isAdmin||dn?`<button type="button" class="btn small" data-note="${esc(r.id)}:day">${ICON.pencil}${dn?'Opmerking':'Opmerking plaatsen'}</button>`:''}${r.type==='match'&&(rep||isAdmin)?`<button type="button" class="btn small" data-note="${esc(r.id)}:match">${rep?'Verslag':'Verslag schrijven'}</button>`:''}</div></div></article>`}).join(''):'<div class="empty">Geen sessies gevonden.</div>'}
+$('#historyList').addEventListener('click',e=>{const pl=e.target.closest('[data-played]');if(pl){openPlayedSheet(pl.dataset.played);return}const f=e.target.closest('[data-fix]');if(f)openAdminSession(f.dataset.fix);const n=e.target.closest('[data-note]');if(n){const [id,k]=n.dataset.note.split(':');openNoteSheet(id,k,true)}});
 $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!isAdmin)return;archiveMode=b.dataset.archive;renderHistory();if(archiveMode==='audit')loadAudit(true)});
 $('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHistory;
 async function openAdminSession(id){
@@ -915,16 +1050,26 @@ function renderAdmin(){
 const isMissing=e=>e&&(['PGRST204','42703','PGRST205','42P01'].includes(e.code)||/column|relation|schema cache/i.test(e.message||''));
 /* Sessies */
 function adminSessies(){
- adminShell('Sessies',`${extReady?'':sqlNote()}<p class="mut">Tik op een sessie om het type, de plekken, de tijd of afgelasten aan te passen.</p><div class="agroup">${sessions.map((s,i)=>{const n=sessionCounts[s.id]||0;return `<button type="button" class="arow" data-sid="${s.id}"><span class="at"><b>${new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}</b><small>Sessie ${i+1} · ${n} aangemeld · ${placesFor(s)} plekken${s.time_label?' · '+esc(s.time_label):''}</small></span><span class="pill ${s.cancelled?'off':s.session_type==='match'?'match':'tr'}">${s.cancelled?'Afgelast':s.session_type==='match'?'Match':'Training'}</span>${ICON.chev}</button>`}).join('')}</div>`);
+ adminShell('Sessies',`${extReady?'':sqlNote()}<p class="mut">Tik op een sessie om het type, de plekken, de tijd of afgelasten aan te passen.</p><div class="agroup">${sessions.map((s,i)=>{const n=sessionCounts[s.id]||0;return `<button type="button" class="arow" data-sid="${s.id}"><span class="at"><b>${new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}</b><small>${s.is_extra?'Extra sessie'+(s.title?' · '+esc(s.title):''):'Sessie '+sessionNo(s)} · ${n} aangemeld · ${placesFor(s)} plekken${s.time_label?' · '+esc(s.time_label):''}</small></span>${s.is_extra?'<span class="pill ex">Extra</span>':''}<span class="pill ${s.cancelled?'off':s.session_type==='match'?'match':'tr'}">${s.cancelled?'Afgelast':s.session_type==='match'?'Match':'Training'}</span>${ICON.chev}</button>`}).join('')}</div>`);
  $('#adminBody').onclick=e=>{const b=e.target.closest('[data-sid]');if(b)editSessionSheet(sessions.find(s=>s.id==b.dataset.sid))}}
 function editSessionSheet(s){
- openSheet(new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}),`<label class="lbl">Type</label><div class="seg mode-switch"><button type="button" data-t="training" class="${s.session_type!=='match'?'active':''}">Training</button><button type="button" data-t="match" class="${s.session_type==='match'?'active':''}">Match</button></div><label class="lbl" for="sPl">Aantal speelplekken</label><input class="fld" id="sPl" type="number" inputmode="numeric" min="1" max="12" placeholder="Standaard (${settings.places})" value="${s.max_places||''}"><label class="lbl" for="sTm">Tijd</label><input class="fld" id="sTm" maxlength="30" placeholder="Standaard (${esc(settings.time_label)})" value="${esc(s.time_label||'')}"><label class="swrow"><span><b>Sessie afgelasten</b><small>Niemand kan zich meer aanmelden. Credits worden niet gebruikt.</small></span><input type="checkbox" id="sCx" ${s.cancelled?'checked':''}><i class="sw"></i></label><button type="button" class="btn primary wide" id="sSave">Opslaan</button>`,b=>{
+ openSheet(new Date(s.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}),`${s.is_extra?`<label class="lbl" for="sNm">Naam (extra sessie)</label><input class="fld" id="sNm" maxlength="30" value="${esc(s.title||'')}"><label class="lbl" for="sDt">Datum</label><input class="fld" id="sDt" type="date" value="${esc(s.session_date)}">`:''}<label class="lbl">Type</label><div class="seg mode-switch"><button type="button" data-t="training" class="${s.session_type!=='match'?'active':''}">Training</button><button type="button" data-t="match" class="${s.session_type==='match'?'active':''}">Match</button></div><label class="lbl" for="sPl">Aantal speelplekken</label><input class="fld" id="sPl" type="number" inputmode="numeric" min="1" max="12" placeholder="Standaard (${settings.places})" value="${s.max_places||''}"><label class="lbl" for="sTm">Tijd</label><input class="fld" id="sTm" maxlength="30" placeholder="Standaard (${esc(settings.time_label)})" value="${esc(s.time_label||'')}"><label class="swrow"><span><b>Sessie afgelasten</b><small>Niemand kan zich meer aanmelden. Credits worden niet gebruikt.</small></span><input type="checkbox" id="sCx" ${s.cancelled?'checked':''}><i class="sw"></i></label><button type="button" class="btn primary wide" id="sSave">Opslaan</button>${s.is_extra?'<button type="button" class="btn danger wide" id="sDel">Extra sessie verwijderen</button>':''}`,b=>{
   let type=s.session_type==='match'?'match':'training';b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{type=x.dataset.t;b.querySelectorAll('[data-t]').forEach(y=>y.classList.toggle('active',y===x))});
   b.querySelector('#sSave').onclick=async()=>{const pl=parseInt(b.querySelector('#sPl').value,10),full={session_type:type,max_places:pl>0?Math.min(12,pl):null,time_label:b.querySelector('#sTm').value.trim()||null,cancelled:b.querySelector('#sCx').checked};
+   if(s.is_extra){full.title=b.querySelector('#sNm').value.trim()||null;const dt=b.querySelector('#sDt').value;if(/^\d{4}-\d{2}-\d{2}$/.test(dt))full.session_date=dt}
+   const dateMoved=s.is_extra&&full.session_date&&full.session_date!==s.session_date;
    let {error}=await db.from('sessions').update(full).eq('id',s.id);let partial=false;
    if(error&&isMissing(error)){partial=true;({error}=await db.from('sessions').update({session_type:type}).eq('id',s.id));Object.assign(s,{session_type:type})}else if(!error)Object.assign(s,full);
    if(error){toast('Opslaan mislukt',quip('error'));return}closeSheet();invalidateCredits();toast(partial?'Alleen het type is opgeslagen':'Sessie bijgewerkt',partial?'Voor plekken, tijd en afgelasten is beheer.sql nodig.':(s.cancelled?quip('cancelled'):'Staat erin.'));
-   renderTabs();if(activeSession?.id===s.id)renderSession();renderAdmin()}})}
+   if(dateMoved){sessions=await loadSessions();activeSession=sessions.find(x=>x.id===activeSession?.id)||activeSession;invalidateCredits()}
+   renderTabs();if(activeSession?.id===s.id)renderSession();renderAdmin()};
+  b.querySelector('#sDel')?.addEventListener('click',async()=>{
+   const cnt=await db.from('participants').select('id',{count:'exact',head:true}).eq('session_id',s.id);if(cnt.error)return toast('Controle mislukt','Probeer het opnieuw, of kies afgelasten.');if((cnt.count||0)>0)return toast('Er staan nog spelers op','Afgelasten kan wel. Dan blijft alles bewaard.');
+   if(!confirm('Deze extra sessie definitief verwijderen?'))return;
+   const {error}=await db.from('sessions').delete().eq('id',s.id);if(error){toast('Verwijderen mislukt','Afgelasten kan altijd.');return}
+   closeSheet();sessions=sessions.filter(x=>x.id!==s.id);delete sessionCounts[s.id];
+   if(activeSession?.id===s.id){const pick=sessions.find(x=>x.session_date>=today())||sessions[0];if(pick)await loadSession(pick.id)}
+   renderTabs();renderAdmin();toast('Extra sessie verwijderd','Weg ermee.')})})}
 /* Spelers */
 async function refreshAfterPlayers(){await loadExt();invalidateCredits();if(activeSession)renderSession();if($('#view-players').classList.contains('active'))void loadUnifiedPlayers();renderAdmin()}
 function adminSpelers(){
@@ -945,7 +1090,7 @@ async function adminCredits(){
  if(!extReady){adminShell('Credits',sqlNote());return}
  adminShell('Credits','<div class="empty">Laden…</div>');await unifiedLoadCredits(true);
  const {data:adj}=await db.from('padel_credit_adjustments').select('*').order('id',{ascending:false}).limit(30);
- adminShell('Credits',`<p class="mut">Saldo = start + correcties − gebruikt − gepland. Tik op een speler voor een correctie.</p><div class="agroup">${ALL().sort(nlSort).map(n=>{const v=unifiedCredits?.[n]||{past:0,future:0},a=creditAdj[n]||0;return `<button type="button" class="arow" data-p="${esc(n)}"><span class="at"><b>${esc(n)}</b><small>Start ${startFor(n)}${a?` · correctie ${a>0?'+':''}${a}`:''} · ${v.past} gespeeld · ${v.future} gepland</small></span><b class="bal ${creditLeft(n)<0?'neg':''}">${creditLeft(n)}</b>${ICON.chev}</button>`}).join('')}</div><h3 class="sec">Laatste correcties</h3><div class="agroup">${(adj||[]).length?adj.map(x=>`<div class="arow static"><span class="at"><b>${esc(x.player_name)} ${x.delta>0?'+':''}${x.delta}</b><small>${esc(x.reason||'Geen reden opgegeven')} · ${new Date(x.created_at).toLocaleDateString('nl-NL')}</small></span><button type="button" class="btn small danger" data-del="${x.id}">${ICON.trash}</button></div>`).join(''):'<div class="empty">Nog geen correcties.</div>'}</div>`);
+ adminShell('Credits',`<p class="mut">Saldo = start + correcties − gebruikt − gepland. Tik op een speler voor een correctie.</p><div class="agroup">${ALL().sort(nlSort).map(n=>{const v=unifiedCredits?.[n]||{past:0,future:0},a=creditAdj[n]||0;return `<button type="button" class="arow" data-p="${esc(n)}"><span class="at"><b>${esc(n)}</b><small>Start ${startFor(n)}${a?` · correctie ${a>0?'+':''}${a}`:''} · ${v.past} gespeeld · ${v.future} gepland${v.rel?` · ${v.rel} niet vol`:''}</small></span><b class="bal ${creditLeft(n)<0?'neg':''}">${creditLeft(n)}</b>${ICON.chev}</button>`}).join('')}</div><h3 class="sec">Laatste correcties</h3><div class="agroup">${(adj||[]).length?adj.map(x=>`<div class="arow static"><span class="at"><b>${esc(x.player_name)} ${x.delta>0?'+':''}${x.delta}</b><small>${esc(x.reason||'Geen reden opgegeven')} · ${new Date(x.created_at).toLocaleDateString('nl-NL')}</small></span><button type="button" class="btn small danger" data-del="${x.id}">${ICON.trash}</button></div>`).join(''):'<div class="empty">Nog geen correcties.</div>'}</div>`);
  $('#adminBody').onclick=async e=>{const d=e.target.closest('[data-del]');if(d){const {error}=await db.from('padel_credit_adjustments').delete().eq('id',d.dataset.del);if(error)return toast('Verwijderen mislukt');invalidateCredits();toast('Correctie verwijderd');adminCredits();return}
   const b=e.target.closest('[data-p]');if(!b)return;const name=b.dataset.p;
   openSheet(`Correctie voor ${name}`,`<label class="lbl" for="cdD">Aantal credits (+ erbij, − eraf)</label><input class="fld" id="cdD" type="number" inputmode="numeric" placeholder="bijv. 2 of -1"><label class="lbl" for="cdR">Reden</label><input class="fld" id="cdR" maxlength="60" placeholder="bijv. Gast betaald, taart gebracht"><button type="button" class="btn primary wide" id="cdS">Correctie opslaan</button>`,s=>{s.querySelector('#cdS').onclick=async()=>{const d=parseInt(s.querySelector('#cdD').value,10);if(!Number.isFinite(d)||d===0)return toast('Vul een aantal in','Niet nul. Wiskunde blijft wiskunde.');
@@ -955,7 +1100,7 @@ async function adminAanmeldingen(){
  if(!sessions.length){adminShell('Aanmeldingen','<div class="empty">Geen sessies.</div>');return}
  if(adminSessId==null)adminSessId=activeSession?.id??sessions[0].id;
  const {data}=await db.from('participants').select('*').eq('session_id',adminSessId).order('created_at');const ps=(data||[]).sort(byCreated),s=sessions.find(x=>x.id==adminSessId),pl=placesFor(s),have=new Set(ps.filter(p=>!p.is_guest).map(p=>p.player_name));
- adminShell('Aanmeldingen',`<label class="lbl" for="aSess">Sessie</label><select class="fld" id="aSess">${sessions.map((x,i)=>`<option value="${x.id}" ${x.id==adminSessId?'selected':''}>${new Date(x.session_date+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} · sessie ${i+1}${x.cancelled?' (afgelast)':''}</option>`).join('')}</select>
+ adminShell('Aanmeldingen',`<label class="lbl" for="aSess">Sessie</label><select class="fld" id="aSess">${sessions.map((x,i)=>`<option value="${x.id}" ${x.id==adminSessId?'selected':''}>${new Date(x.session_date+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} · ${x.is_extra?'extra':'sessie '+sessionNo(x)}${x.cancelled?' (afgelast)':''}</option>`).join('')}</select>
  <div class="agroup">${ps.length?ps.map((p,i)=>`<div class="arow static"><span class="pn sm">${i+1}</span><span class="at"><b>${esc(p.player_name)}</b><small>${p.is_guest?'Gast · via '+esc(p.guest_owner||'?'):'Speler'} · ${i>=pl?'Reserve '+(i-pl+1):'Op de baan'}</small></span><button type="button" class="btn small danger" data-rm="${esc(p.id)}" aria-label="Verwijder ${esc(p.player_name)}">${ICON.trash}</button></div>`).join(''):'<div class="empty">Nog niemand aangemeld.</div>'}</div>
  <label class="lbl" for="aAdd">Speler aanmelden</label><div class="btnrow"><select class="fld grow" id="aAdd">${ACT().filter(n=>!have.has(n)).sort(nlSort).map(n=>`<option>${esc(n)}</option>`).join('')||'<option value="">Iedereen staat erop</option>'}</select><button type="button" class="btn primary" id="aAddB">${ICON.plus}Aanmelden</button></div>
  <label class="lbl">Gast toevoegen</label><div class="btnrow"><input class="fld grow" id="aGN" maxlength="30" placeholder="Naam gast"><select class="fld" id="aGO"><option value="">Via…</option>${ACT().sort(nlSort).map(n=>`<option>${esc(n)}</option>`).join('')}</select></div><button type="button" class="btn wide" id="aGB">${ICON.plus}Gast toevoegen</button>`);
@@ -1010,7 +1155,7 @@ function scheduleRealtimeReload(counts){
  if(counts)realtimeCounts=true;if(!realtimeTimer)realtimeSince=Date.now();clearTimeout(realtimeTimer);
  realtimeTimer=setTimeout(async()=>{realtimeTimer=null;const need=realtimeCounts;realtimeCounts=false;if(need)await refreshSessionCounts();
   if(activeSession&&lastSessionLoadStart<realtimeSince){if(need)invalidateCredits();await loadSession(activeSession.id)}else if(need&&activeSession)renderTabs()},300)}
-function subscribe(){db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},()=>scheduleRealtimeReload(true)).on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},()=>{if(isAdmin){void refreshAuditToday();if(archiveMode==='audit'&&$('#view-history').classList.contains('active'))loadAudit(true)}}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},async()=>{const {data}=await db.from('sessions').select('*').in('session_date',nextThursdays().map(isoDate)).order('session_date');if(data?.length){sessions=data;if(activeSession)activeSession=sessions.find(s=>s.id===activeSession.id)||activeSession}invalidateCredits();scheduleRealtimeReload(false)}).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>scheduleRealtimeReload(false)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>scheduleRealtimeReload(false)).subscribe()}
+function subscribe(){db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},()=>scheduleRealtimeReload(true)).on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},()=>{if(isAdmin){void refreshAuditToday();if(archiveMode==='audit'&&$('#view-history').classList.contains('active'))loadAudit(true)}}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},async()=>{const data=await loadSessions().catch(()=>null);if(data?.length){sessions=data;if(activeSession)activeSession=sessions.find(s=>s.id===activeSession.id)||activeSession}invalidateCredits();scheduleRealtimeReload(false)}).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>scheduleRealtimeReload(false)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>scheduleRealtimeReload(false)).subscribe()}
 async function startApp(){
  try{await ensureSessions();await refreshSessionCounts();
   const want=new URLSearchParams(location.search).get('session_date'),pick=sessions.find(x=>x.session_date===want)||sessions.find(x=>x.session_date>=today())||sessions[0];
@@ -1023,7 +1168,7 @@ async function setAuth(session){
  if(!currentUser){isAdmin=false;isGuest=false;document.body.classList.remove('is-admin','guest-mode');clearInterval(auditTodayTimer);void refreshAuditToday();$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');adminView=null;return}
  isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;
  document.body.classList.toggle('is-admin',isAdmin);document.body.classList.toggle('guest-mode',isGuest);startAuditToday();
- $('#guestBanner').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);$('#adminTab').classList.toggle('hidden',!isAdmin);$('#guestBtn').hidden=isGuest;
+ $('#guestBanner').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);$('#adminTab').classList.toggle('hidden',!isAdmin);$('#guestBtn').hidden=isGuest;$('#extraAdd').hidden=isGuest;
  if(!isAdmin&&archiveMode==='audit')archiveMode='future';
  $('#footerRole').textContent=isGuest?'Gast · alleen lezen':isAdmin?'Admin':'Groepsaccount';
  $('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await loadExt();await startApp()}
