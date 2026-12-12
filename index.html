@@ -279,6 +279,214 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 .ptr-pill.spin svg{display:none}.ptr-pill.spin .ptr-ring{display:inline-block}.ptr-pill.spin{color:var(--ink)}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 .bgprev{flex:none;width:54px;height:54px;border-radius:12px;background-size:cover;background-position:center;background-color:var(--row2);box-shadow:0 0 0 .5px var(--line)}
+
+/* ================= iPad / desktop: menu links, slimme indeling ================= */
+#sidebar{display:none}
+.sb-theme{display:contents}.sb-theme>span{display:none}
+.dnav{display:none}
+.pd-a,.pd-b,.pd-c{display:contents}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}}
+
+@media (min-width:800px) and (min-height:500px){
+ :root{--sb:92px;--pad:28px}
+ .app{max-width:none;margin:0;padding:0 0 40px var(--sb)}
+ main{max-width:1240px;margin:0 auto;padding:30px var(--pad) 0}
+ .guest-banner{width:calc(100% - 2*var(--pad));max-width:1184px;margin:24px auto -8px}
+
+ /* --- Menu links --- */
+ #sidebar{display:flex;position:fixed;left:0;top:0;bottom:0;width:var(--sb);z-index:120;flex-direction:column;align-items:stretch;padding:calc(env(safe-area-inset-top,0px) + 18px) 8px calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--bar);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-right:.5px solid var(--line);overflow-y:auto;overflow-x:hidden}
+ #sidebar .top{position:static;display:block;padding:0 0 16px;margin:0}
+ #sidebar .logo{font-size:13px;line-height:1.08;text-align:center;letter-spacing:-.02em;white-space:normal}
+ #sidebar .logo span{display:block}
+ #sidebar .sublogo{display:none}
+ #sidebar .tabbar{position:static;transform:none;left:auto;bottom:auto;width:100%;max-width:none;flex-direction:column;gap:4px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+ #sidebar .tabbar button{flex:none;width:100%;padding:10px 2px 8px}
+ #sidebar .account-footer{margin-top:auto;flex-direction:column;align-items:center;gap:2px;padding:10px 0 0;border-top:.5px solid var(--line);text-align:center}
+ #sidebar .account-footer .sep,#sidebar #footerRole{display:none}
+ #sidebar .account-footer button{padding:6px 2px;font-size:11px}
+ #sidebar .os-panel{display:flex;flex-direction:column;align-items:center}
+ .sb-theme{display:flex;justify-content:center;padding:4px 0 8px}
+ #sidebar .theme-switch{transform:scale(.86)}
+
+ /* --- Agenda --- */
+ .dates{margin:0 0 6px;align-items:center}
+ .dtab.add{margin:10px 0 10px 0}
+ .dtabs{padding:10px 20px 10px 14px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);scroll-behavior:smooth}
+ .dnav{display:flex;flex:none;gap:6px;padding-left:4px}
+ .dnav button{width:36px;height:36px;border:0;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);color:var(--ink);display:grid;place-items:center}
+ .dnav button svg{width:18px;height:18px}
+ .dnav .prev svg{transform:none}
+ .plist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+ .court,.chips{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}
+ .card{padding:18px 20px}.scard{padding:18px 20px 16px}.pcard{padding:18px 20px 16px}
+
+ /* --- Spelers --- */
+ .phero{padding:22px 24px}
+ .pl-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+ .pl-card{padding:14px}
+ .banner{padding:22px 20px}
+
+ /* --- Archief --- */
+ .archive-tabs{max-width:480px}
+ #historyFilters{grid-template-columns:220px minmax(0,1fr);max-width:720px}
+ #auditPanel .filters{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end}
+ #historyList{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px;align-items:start}
+ #historyList>:not(.hitem){grid-column:1/-1}
+ #auditList{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px;align-items:start}
+ #auditList>:not(.aentry){grid-column:1/-1}
+ .hitem,.aentry{margin-bottom:0}
+
+ /* --- Beheer: menu links, inhoud rechts --- */
+ .a-split{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+ .a-nav{position:sticky;top:24px;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+ .anav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;cursor:pointer;color:var(--ink)}
+ .anav-item .aic{width:32px;height:32px}
+ .anav-item .at b{font-size:14.5px}.anav-item .at small{display:none}
+ .anav-item.on{background:var(--acc-soft);color:var(--acc)}.anav-item.on .at b{color:var(--acc)}
+ .a-pane{min-width:0;max-width:860px}
+ .a-pane .a-head{margin-top:0}
+
+ /* --- Pop-ups als venster, toast en trek-balk naast het menu --- */
+ .sheet-ov{align-items:center;padding:24px 24px 24px var(--sb)}
+ .sheet{border-radius:22px;max-width:540px;max-height:min(88dvh,860px);padding:16px 22px 22px;animation:pop .2s ease-out}
+ .sheet-grab{display:none}
+ .toast{bottom:26px;left:calc(50% + var(--sb)/2)}
+ #ptr{left:var(--sb)}
+ .login-screen{padding-left:24px;padding-right:24px}
+ :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+}
+
+@media (hover:hover) and (min-width:800px) and (min-height:500px){
+ #sidebar .tabbar button:not(.active):hover{background:var(--row)}
+ .prow:hover,.arow:hover,.anav-item:not(.on):hover{background:var(--row2)}
+ .pl-card,.hitem,.dtab{transition:transform .15s,box-shadow .15s}
+ .pl-card:hover,.dtab:not(.active):hover{transform:translateY(-2px)}
+ .dnav button:hover{background:var(--row)}
+ .btn:hover{filter:brightness(.97)}
+ .btn.primary:hover,.btn.wa:hover{filter:brightness(1.06)}
+ .pl-card,.dtab,.arow,.anav-item,.dnav button,.tabbar button,.kpi{cursor:pointer}
+}
+
+@media (min-width:1000px) and (min-height:500px){
+ :root{--sb:248px;--pad:32px}
+ #sidebar{padding:calc(env(safe-area-inset-top,0px) + 28px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+ #sidebar .top{padding:0 10px 26px}
+ #sidebar .logo{font-size:31px;line-height:.98;text-align:left;letter-spacing:-.045em}
+ #sidebar .sublogo{display:block;margin-top:10px;font-size:12px;line-height:1.35}
+ #sidebar .tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:15px;border-radius:12px}
+ #sidebar .tabbar button svg{width:22px;height:22px}
+ #sidebar .audit-today-badge{position:static;margin:0 0 0 auto;border:0;box-sizing:border-box}
+ #sidebar .account-footer{align-items:stretch;gap:0;padding:12px 0 0;text-align:left;justify-content:flex-start}
+ #sidebar #footerRole{display:block;padding:2px 10px 8px;font-size:12px}
+ #sidebar .account-footer button{padding:8px 10px;font-size:13px;text-align:left}
+ #sidebar .os-panel{align-items:stretch}
+ .sb-theme{justify-content:space-between;align-items:center;padding:2px 10px 10px}
+ .sb-theme>span{display:inline;font-size:13px;font-weight:600;color:var(--mut)}
+ #sidebar .theme-switch{transform:none}
+
+
+ /* Spelers */
+ .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .kpi{padding:14px 16px}
+ #playersDetail:not([hidden]){display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);column-gap:24px;align-items:start;grid-template-rows:auto auto auto 1fr;grid-template-areas:"back back" "chips chips" "a b" "c b"}
+ #playersDetail>.back{grid-area:back;justify-self:start}
+ #playersDetail>.chips{grid-area:chips}
+ .pd-a{display:block;grid-area:a}.pd-b{display:block;grid-area:b}.pd-c{display:block;grid-area:c}
+ .pd-b>.sec:first-child,.pd-c>.sec:first-child{margin-top:4px}
+ .a-split{grid-template-columns:260px minmax(0,1fr)}
+}
+@media (min-width:1500px) and (min-height:500px){
+ #historyList{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+}
+
+/* ================= iPad / desktop: verfijning (iPhone blijft ongewijzigd) ================= */
+.pav,.atic,.atcnt{display:none}
+
+@media (min-width:800px) and (min-height:500px){
+ /* Profielfoto naast de naam, nummer als bolletje op de foto */
+ .plist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+ .plist .prow{border-radius:16px}
+ .plist .pbtn{grid-template-columns:50px minmax(0,1fr) auto;gap:12px;min-height:62px;padding:0 12px 0 8px;font-size:17px}
+ .prow.guest .pbtn{padding-right:4px}
+ .plist .pav{display:grid;grid-column:1;grid-row:1;align-self:center;justify-self:start;width:46px;height:46px;border-radius:50%;overflow:hidden;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:16px;letter-spacing:-.02em}
+ .plist .pav img{width:100%;height:100%;object-fit:cover;display:block}
+ .plist .pav.g{background:var(--row2);color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--line2)}
+ .plist .prow.in .pav{box-shadow:0 0 0 2.5px var(--thu)}
+ .plist .prow.res .pav{box-shadow:0 0 0 2.5px var(--amber)}
+ .plist .pn{grid-column:1;grid-row:1;align-self:center;justify-self:start;z-index:2;width:20px;height:20px;font-size:11px;font-weight:850;transform:translate(-4px,-17px);box-shadow:0 0 0 2px var(--row)}
+ .plist .prow.in .pn{background:var(--thu);color:var(--on-thu)}
+ .plist .prow.res .pn{background:var(--amber);color:#fff}
+ .plist .pn.ring{display:none}
+ .plist .pname{grid-column:2;grid-row:1}
+ .plist .pb,.plist .pbtn>.pb{grid-column:3;grid-row:1}
+ .pname small.cr{font-size:12.5px;margin-left:8px}
+ .gx{width:38px;height:44px;margin-right:0}
+ .plist .pb.res .ic{display:none}
+ .plist .prow.guest .pbtn{grid-template-columns:46px minmax(0,1fr) auto;gap:10px;padding:0 4px 0 8px}
+ .plist .prow.guest .pname small{overflow:hidden;text-overflow:ellipsis}
+
+ /* Gewone sessiekaart staat volle breedte: info links, Training/Match rechts */
+ #sessionCard .mode-switch{min-height:52px}
+}
+
+@media (min-width:800px) and (min-height:500px) and (max-width:1279px){
+ #sessionCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);column-gap:28px;align-items:center}
+ #sessionCard>*{grid-column:1}
+ #sessionCard>.mode-switch{grid-column:2;grid-row:1/span 6;margin:0;align-self:center}
+ #sessionCard .session-summary{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:16px}
+ #sessionCard .session-type-badge{position:static;flex:none}
+}
+
+@media (min-width:1280px) and (min-height:500px){
+ /* Links en rechts even hoog; wedstrijdkaart eronder over de volle breedte */
+ #week.view.active{display:grid;grid-template-columns:minmax(340px,.8fr) minmax(0,1.2fr);column-gap:24px;align-items:start;grid-template-areas:"dates dates" "attn attn" "lock lock" "sess list" "match match" "stat stat"}
+ #week .dates{grid-area:dates}#week #attn{grid-area:attn}#week #lockNote{grid-area:lock}#week #sessionCard{grid-area:sess}#week .pcard{grid-area:list}#week #matchBox{grid-area:match}#week #status{grid-area:stat}
+ #week #sessionCard,#week .pcard{align-self:stretch;margin-bottom:12px;display:flex;flex-direction:column}
+ #sessionCard .session-summary{margin-bottom:16px}
+ #sessionCard .date-title{font-size:38px;line-height:1.05}
+ #sessionCard .time{font-size:15px;margin-top:6px}
+ #sessionCard .mode-switch{margin-top:auto;min-height:58px}
+ #sessionCard .mode-switch button{font-size:16px}
+ #week .pcard .note-actions{margin-top:auto;padding-top:14px}
+ #week .pcard .quip{margin-top:12px}
+}
+
+
+.sess-occ{display:none}
+@media (min-width:1280px) and (min-height:500px){
+ #sessionCard .sess-occ{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;flex:1 1 auto;min-height:120px;margin:4px 0 16px;padding:18px 16px;border-radius:16px;background:var(--row)}
+ .so-top{display:flex;align-items:baseline;gap:8px;line-height:1}
+ .so-top b{font-size:60px;font-weight:850;letter-spacing:-.05em;color:var(--ink)}
+ .so-of{font-size:26px;font-weight:700;color:var(--mut)}
+ .sess-occ.full .so-top b{color:var(--thu)}.sess-occ.over .so-top b{color:var(--amber)}
+ .so-lab{margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+ .so-bar{display:flex;gap:6px;width:100%;max-width:260px;margin:16px 0 12px}
+ .so-bar i{flex:1;height:8px;border-radius:99px;background:var(--row2)}
+ .so-bar i.on{background:var(--thu)}.sess-occ.over .so-bar i.on{background:var(--amber)}
+ .so-sub{font-size:14px;font-weight:650;color:var(--ink)}
+}
+/* ---- Archief: kop met tabs, filterbalk ---- */
+@media (min-width:800px) and (min-height:500px){
+ #view-history.active{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
+ #view-history>.pg{margin:0 2px 18px;grid-column:1;grid-row:1}
+ #view-history>.archive-tabs{grid-column:2;grid-row:1;margin:0 0 18px}
+ #view-history>#historyFilters,#view-history>#historyList,#view-history>#auditPanel{grid-column:1/-1}
+ .archive-tabs{display:inline-flex;gap:4px;padding:5px;max-width:none;background:var(--panel);border-radius:18px;box-shadow:0 0 0 .5px var(--line2),0 2px 8px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+ .archive-tabs .archive-tab{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px 0 16px;border-radius:13px;font-size:15px;font-weight:700;color:var(--mut);white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+ .archive-tabs .atic{display:block;flex:none;width:19px;height:19px}
+ .archive-tabs .atcnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:11px;font-style:normal;font-size:12px;font-weight:800;line-height:1;background:var(--row2);color:var(--ink)}
+ .archive-tabs .atcnt:empty{display:none}
+ .archive-tabs .archive-tab.active{background:var(--fill);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--fill) 40%,transparent)}
+ .archive-tabs .archive-tab.active .atcnt{background:rgba(255,255,255,.26);color:#fff}
+ .archive-tabs .archive-tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ #view-history .filters{background:var(--panel);padding:8px;border-radius:18px;box-shadow:0 0 0 .5px var(--line2),0 2px 8px rgba(0,0,0,.06);margin:0 0 16px;gap:8px;max-width:none}
+ #view-history #historyFilters{grid-template-columns:240px minmax(0,1fr)}
+ #view-history .filters .fld{background:var(--row);border-color:transparent;min-height:44px}
+ #view-history .filters .fld:focus{border-color:var(--acc);background:var(--panelS)}
+}
+@media (hover:hover) and (min-width:800px) and (min-height:500px){
+ .archive-tabs .archive-tab:not(.active):hover{background:var(--row);color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -311,6 +519,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
     <div id="fullBanner" class="full-banner" hidden><span class="ft"></span><button type="button" id="fullAct" class="xlink" hidden></button></div>
     <div id="noteLine" class="note-line" hidden></div>
     <div id="cancelBanner" class="cancel-banner" hidden>Deze sessie is afgelast. De baan huilt zacht.</div>
+    <div id="sessOcc" class="sess-occ" aria-live="polite"></div>
     <div class="seg mode-switch"><button id="trainingBtn" class="active" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7 7h.01M11 6h.01M9 11h.01M13 10h.01"/></svg><span>Training</span></button><button id="matchBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg><span>Match</span></button></div>
    </div>
    <div id="lockNote" class="locked-note" hidden>Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.</div>
@@ -667,9 +876,9 @@ function renderList(){
  const s=activeSession;if(!s)return;const places=placesFor(s),ord=[...participants].sort(byCreated),edit=canEdit();
  const inSet=new Set(ord.filter(p=>!p.is_guest).map(p=>p.player_name));
  const head=ord.map((p,i)=>{const res=i>=places,badge=res?`<span class="pb res">${ICON.person}Reserve ${i-places+1}</span>`:`<span class="pb in">${ICON.check}Aan</span>`;
-  if(p.is_guest)return `<li class="prow guest ${res?'res':'in'}"><div class="pbtn static"><span class="pn">${i+1}</span><span class="pname">${esc(p.player_name)}<small>Gast${p.guest_owner?' · via '+esc(p.guest_owner):''}</small></span>${badge}</div>${edit?`<button type="button" class="gx" data-gid="${esc(p.id)}" aria-label="Gast ${esc(p.player_name)} verwijderen">${ICON.x}</button>`:''}</li>`;
-  return `<li class="prow ${res?'res':'in'}"><button type="button" class="pbtn" data-name="${esc(p.player_name)}"><span class="pn">${i+1}</span><span class="pname">${esc(p.player_name)}${creditText(p.player_name)}</span>${badge}</button></li>`}).join('');
- const rest=ACT().filter(n=>!inSet.has(n)).sort(nlSort).map(n=>`<li class="prow out"><button type="button" class="pbtn" data-name="${esc(n)}"><span class="pn ring" aria-hidden="true"></span><span class="pname">${esc(n)}${creditText(n)}</span><span class="pb off">${ICON.minus}Af</span></button></li>`).join('');
+  if(p.is_guest)return `<li class="prow guest ${res?'res':'in'}"><div class="pbtn static"><span class="pn">${i+1}</span><span class="pav g" aria-hidden="true">${esc(pcInitials(p.player_name))}</span><span class="pname">${esc(p.player_name)}<small>Gast${p.guest_owner?' · via '+esc(p.guest_owner):''}</small></span>${badge}</div>${edit?`<button type="button" class="gx" data-gid="${esc(p.id)}" aria-label="Gast ${esc(p.player_name)} verwijderen">${ICON.x}</button>`:''}</li>`;
+  return `<li class="prow ${res?'res':'in'}"><button type="button" class="pbtn" data-name="${esc(p.player_name)}"><span class="pn">${i+1}</span><span class="pav" aria-hidden="true">${pcPhoto(p.player_name)}</span><span class="pname">${esc(p.player_name)}${creditText(p.player_name)}</span>${badge}</button></li>`}).join('');
+ const rest=ACT().filter(n=>!inSet.has(n)).sort(nlSort).map(n=>`<li class="prow out"><button type="button" class="pbtn" data-name="${esc(n)}"><span class="pn ring" aria-hidden="true"></span><span class="pav" aria-hidden="true">${pcPhoto(n)}</span><span class="pname">${esc(n)}${creditText(n)}</span><span class="pb off">${ICON.minus}Af</span></button></li>`).join('');
  const l=$('#plist');l.innerHTML=head+rest;l.classList.remove('loading');l.classList.toggle('is-disabled',!edit);l.classList.toggle('readonly',isGuest)}
 function renderSession(){
  const s=activeSession,places=placesFor(s),n=participants.length,isMatch=s.session_type==='match',reserves=Math.max(0,n-places),open=Math.max(0,places-n);
@@ -678,6 +887,9 @@ function renderSession(){
  $('#dateTitle').textContent=longDate(s.session_date);$('#sessionTime').textContent=s.time_label||settings.time_label;{const c=courtFor(s),t=$('#timeLine');let el=t.querySelector('.court-chip');if(!el){el=document.createElement('span');el.className='court-chip';t.append(el)}el.hidden=!c;el.textContent=c?'Baan '+c:''}
  $('#occ').innerHTML=isSingles(s)&&n>places?`<b class="over">${n}/${places}</b> op de baan · <em>+${reserves} ${reserves===1?'reserve':'reserves'}</em>`:`<b class="${n>=places?'ok':''}">${Math.min(n,places)}/${places}</b> op de baan${reserves?` · <em>+${reserves} ${reserves===1?'reserve':'reserves'}</em>`:open?` · nog ${open} ${open===1?'plek':'plekken'}`:''}`;
  $('#pips').innerHTML=Array.from({length:places},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
+ {const e=$('#sessOcc');if(e){const full=n>=places,sub=reserves?`+${reserves} ${reserves===1?'reserve':'reserves'} in de wacht`:open?`Nog ${open} ${open===1?'plek':'plekken'} vrij`:'Volgeboekt';
+  e.className='sess-occ'+(full?' full':'')+(reserves?' over':'');
+  e.innerHTML=`<div class="so-top"><b>${Math.min(n,places)}</b><span class="so-of">/ ${places}</span></div><div class="so-lab">op de baan</div><div class="so-bar">${Array.from({length:places},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div class="so-sub">${sub}</div>`}}
  $('#quip').textContent=s.cancelled?quip('cancelled'):occQuip(s.id,n);
  $('#trainingBtn').classList.toggle('active',!isMatch);$('#matchBtn').classList.toggle('active',isMatch);
  $('#matchBtn').setAttribute('aria-pressed',String(isMatch));$('#trainingBtn').setAttribute('aria-pressed',String(!isMatch));
@@ -1078,16 +1290,16 @@ function unifiedOpen(name){
  const recent=all.matches.filter(m=>m.teams.flat().includes(name)).slice().reverse().slice(0,6),awards=lbBadges(name,all.stats),maxOf=k=>Math.max(1,...Object.values(all.stats).map(a=>a[k]));
  $('#playersHome').hidden=true;const root=$('#playersDetail');root.hidden=false;
  root.innerHTML=`<button type="button" class="back" id="plBack">${ICON.back}Alle spelers</button><div class="chips" id="chips">${ALL().sort(nlSort).map(n=>`<button type="button" class="chip ${n===name?'on':''}" data-player="${esc(n)}"><span class="av s">${pcPhoto(n)}</span><span>${esc(n.split(' ')[0])}</span></button>`).join('')}</div>
- <div class="banner"><div class="av l">${pcPhoto(name)}${isGuest?'':`<button type="button" class="gear" id="photoGear" aria-label="Profielfoto wijzigen">${ICON.pencil}</button>`}</div><div class="bi"><small>${esc(brandUpper())} · SPELERSPROFIEL</small><h3>${esc(name)}</h3><span class="tag">${pcOvr(pcCards[name]||pcSample(name))} OVR · ${pct}% winrate</span></div></div>
- <section class="bio"><div class="bio-head"><span>Over mij</span>${isGuest?'':`<button type="button" class="bio-edit" aria-label="Over mij bewerken">${ICON.pencil}</button>`}</div><p class="bio-text"></p><form hidden><textarea class="fld" maxlength="280" aria-label="Over mij" placeholder="Schrijf kort iets over jezelf…"></textarea><div class="bio-actions"><output></output><button type="button" class="btn small bio-cancel">Annuleren</button><button type="submit" class="btn small primary">Opslaan</button></div></form><span class="bio-status" role="status"></span></section>
+ <div class="pd-a"><div class="banner"><div class="av l">${pcPhoto(name)}${isGuest?'':`<button type="button" class="gear" id="photoGear" aria-label="Profielfoto wijzigen">${ICON.pencil}</button>`}</div><div class="bi"><small>${esc(brandUpper())} · SPELERSPROFIEL</small><h3>${esc(name)}</h3><span class="tag">${pcOvr(pcCards[name]||pcSample(name))} OVR · ${pct}% winrate</span></div></div>
+ <section class="bio"><div class="bio-head"><span>Over mij</span>${isGuest?'':`<button type="button" class="bio-edit" aria-label="Over mij bewerken">${ICON.pencil}</button>`}</div><p class="bio-text"></p><form hidden><textarea class="fld" maxlength="280" aria-label="Over mij" placeholder="Schrijf kort iets over jezelf…"></textarea><div class="bio-actions"><output></output><button type="button" class="btn small bio-cancel">Annuleren</button><button type="submit" class="btn small primary">Opslaan</button></div></form><span class="bio-status" role="status"></span></section></div><div class="pd-b">
  <h3 class="sec">Prestaties</h3><div class="sum3"><div><b>${x.played}</b><small>Matches</small></div><div><b>${x.wins}</b><small>Gewonnen</small></div><div><b>${ready?left:'–'}</b><small>Credits over</small></div></div>
  <div class="panel stats">${unifiedBar('Match winpercentage',pct,100,'%')}${unifiedBar('Sets gewonnen',sP,100,'%')}${unifiedBar('Games gewonnen',gP,100,'%')}${ready?unifiedBar('Credits beschikbaar',left,start,` / ${start}`):'<p class="mut">Credits niet beschikbaar</p>'}</div>
  <div class="credit-note"><strong>Credits ${SEASON_YEAR}</strong><span>${ready?`${start} start${adj?` ${adj>0?'+':'−'} ${Math.abs(adj)} correctie`:''} · ${v.past} gebruikt · ${v.future} gepland · ${left} resterend${v.rel?` · ${v.rel} ${v.rel===1?'sessie':'sessies'} niet vol (telt niet)`:''}`:'Credits niet beschikbaar'}</span></div>
  <h3 class="sec">Meer statistieken</h3><div class="panel stats">${unifiedBar('Sessies bijgewoond',x.sessions,maxOf('sessions'))}${unifiedBar('Gewonnen matches',x.wins,Math.max(1,x.played),` / ${x.played}`)}${unifiedBar('Gewonnen sets',x.sets,Math.max(1,sT),` / ${sT}`)}${unifiedBar('Gewonnen games',x.games,Math.max(1,gT),` / ${gT}`)}${unifiedBar('Gasten meegenomen',x.guests,maxOf('guests'))}</div>
  <h3 class="sec">Achievements</h3><div class="panel"><div class="awards">${awards.length?awards.map(a=>`<span title="${esc(a[2])}">${a[0]} ${esc(a[1])}</span>`).join(''):'<span class="mut">Nog geen badges. Zelfs legendes moeten ergens beginnen.</span>'}</div></div>
  <h3 class="sec">Laatste matches</h3><div class="panel recent">${recent.length?recent.map(m=>{const side=m.teams[0].includes(name)?0:1,won=m.sets[side]>m.sets[1-side],tied=m.sets[side]===m.sets[1-side];return `<div class="rec"><span>${esc(m.date)}</span><b class="${won?'w':tied?'':'l'}">${won?'Winst':tied?'Gelijk':'Verlies'}</b><span>${esc(m.scores.join(' · '))}</span></div>`}).join(''):'<p class="mut">Nog geen complete matchuitslagen.</p>'}</div>
- <h3 class="sec">Player card</h3><div class="pc-wrap"><div id="pcCard" class="pc-card"></div><button type="button" id="pcShare" class="btn wa wide">${ICON.share}Deel kaart via WhatsApp</button><p class="mut small c">Op je telefoon deel je de kaart als afbeelding. Op desktop wordt hij gedownload.</p>
- ${isGuest?'':`<div class="panel pc-editor"><h4>Bewerk player card</h4><p class="mut small">Alle zes statistieken lopen van 1 tot 99. OVR wordt automatisch berekend.</p><button type="button" class="btn wide" id="photoBtn">${ICON.pencil}Foto uploaden of vervangen</button><div id="pcFields" class="pc-fields"></div><button id="pcSave" class="btn primary wide" type="button">Wijzigingen opslaan</button><div id="pcStatus" class="mut small" role="status"></div></div>`}</div>`;
+ </div><div class="pd-c"><h3 class="sec">Player card</h3><div class="pc-wrap"><div id="pcCard" class="pc-card"></div><button type="button" id="pcShare" class="btn wa wide">${ICON.share}Deel kaart via WhatsApp</button><p class="mut small c">Op je telefoon deel je de kaart als afbeelding. Op desktop wordt hij gedownload.</p>
+ ${isGuest?'':`<div class="panel pc-editor"><h4>Bewerk player card</h4><p class="mut small">Alle zes statistieken lopen van 1 tot 99. OVR wordt automatisch berekend.</p><button type="button" class="btn wide" id="photoBtn">${ICON.pencil}Foto uploaden of vervangen</button><div id="pcFields" class="pc-fields"></div><button id="pcSave" class="btn primary wide" type="button">Wijzigingen opslaan</button><div id="pcStatus" class="mut small" role="status"></div></div>`}</div></div>`;
  $('#plBack').onclick=unifiedShowList;$$('#chips .chip').forEach(b=>b.onclick=()=>unifiedOpen(b.dataset.player));
  bindProfileBio(name,root.querySelector('.bio'));$('#photoGear')?.addEventListener('click',()=>$('#pcPhotoInput').click());$('#photoBtn')?.addEventListener('click',()=>$('#pcPhotoInput').click());
  if(isGuest){pcRenderCard(pcCurrent())}else{pcRender();$('#pcSave').onclick=pcSave}$('#pcShare').onclick=pcShareCard;
@@ -1112,7 +1324,17 @@ async function loadHistory(){
   const type=s.session_type==='match'?'match':'training',date=longDate(s.session_date),teams=m?[m.team1_player1,m.team1_player2,m.team2_player1,m.team2_player2]:[];
   return {endMs:sessionEndMs(s),court:courtFor(s),single:isSingles(s),id:s.id,rel:isReleased(s,names.length),conf:isConfirmedShort(s,names.length),n:s.is_extra?0:++rn,extra:!!s.is_extra,title:s.title||'',iso:s.session_date,type,date,names,scores,places:placesFor(s),cancelled:!!s.cancelled,missing:type==='match'&&!scores.length&&!s.cancelled,search:[date,s.session_date,type,s.title||'',s.is_extra?'extra':'',...names,...teams,...scores].join(' ').toLocaleLowerCase('nl')}});
  renderHistory()}
+function updateArchiveCounts(){
+ const now=Date.now(),f=historyRecords.filter(r=>now<r.endMs&&(r.names.length>0||r.cancelled||r.extra)).length,p=historyRecords.filter(r=>now>=r.endMs).length;
+ const set=(m,v)=>{const e=document.querySelector('.archive-tab[data-archive="'+m+'"] .atcnt');if(e)e.textContent=historyRecords.length?String(v):''};
+ set('future',f);set('past',p)}
+(function(){
+ const ic={future:'<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/>',past:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 7.5V12l3 2"/>',audit:'<path d="M9 5h10M9 12h10M9 19h10M4.5 5h.01M4.5 12h.01M4.5 19h.01"/>'};
+ document.querySelectorAll('.archive-tab').forEach(b=>{const k=b.dataset.archive;if(!ic[k]||b.querySelector('.atic'))return;
+  b.insertAdjacentHTML('afterbegin','<svg class="atic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[k]+'</svg>');
+  if(k!=='audit')b.insertAdjacentHTML('beforeend','<em class="atcnt" aria-hidden="true"></em>')})})();
 function renderHistory(){
+ updateArchiveCounts();
  $$('.archive-tab').forEach(b=>{const on=b.dataset.archive===archiveMode;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
  if(archiveMode==='audit'&&!isAdmin)archiveMode='future';
  const audit=archiveMode==='audit';$('#historyList').hidden=audit;$('#historyFilters').hidden=audit;$('#auditPanel').hidden=!audit;if(audit)return;
@@ -1175,13 +1397,21 @@ async function loadAudit(reset=false){
  catch(e){console.error('Registratielog:',e);$('#auditList').innerHTML='<div class="empty">Activiteitenlog niet beschikbaar. Controleer of activity_log bestaat en je account leesrechten heeft.</div>'}finally{auditBusy=false}}
 ['auditSearch','auditFilter','auditCategory','auditFrom','auditTo'].forEach(id=>$('#'+id).addEventListener('input',()=>{auditPage=0;renderAudit()}));$('#auditAssignName').onclick=assignAuditName;
 /* ---------- Beheer (alleen admin) ---------- */
+const WIDE_Q='(min-width:800px) and (min-height:500px)',wideMQ=matchMedia(WIDE_Q);
 let adminView=null,adminSessId=null;
 const A_HOME=[['sessies','Sessies','Type, plekken, tijd en afgelasten','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z'],['spelers','Spelers','Toevoegen, hernoemen, activeren','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20c.8-4 4-6 8-6s7.2 2 8 6'],['credits','Credits','Saldo en handmatige correcties','M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z'],['aanmeldingen','Aanmeldingen','Namens iemand aan- of afmelden','M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],['teksten','Sarcastische teksten','Regels per situatie beheren','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z'],['meldingen','Meldingen','Pushstatus, toestellen en wachtrij','M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20a2 2 0 0 0 4 0'],['uiterlijk','Uiterlijk & seizoen','Naam, seizoensjaar en achtergrondfoto’s','M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 17 3 12 3ZM7.5 11.5h.01M10.5 7.5h.01M15 7.5h.01'],['instellingen','Instellingen','Plekken, tijd en credit-waarde','M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6']];
 const sqlNote=()=>`<div class="notice"><b>Database-uitbreiding ontbreekt</b><span>Voer het bestand <code>beheer.sql</code> één keer uit in Supabase (SQL Editor) en open de app daarna opnieuw.</span></div>`;
 const ext=()=>{if(!extReady){toast('Eerst beheer.sql uitvoeren','Zie de melding bovenaan in Beheer.');return false}return true};
-function adminShell(title,html){$('#adminBody').innerHTML=`<div class="a-head"><button type="button" class="back" id="aBack">${ICON.back}Beheer</button><h2>${esc(title)}</h2></div>${html}`;$('#aBack').onclick=()=>{adminView=null;renderAdmin()}}
+function adminNav(){return `<nav class="a-nav" aria-label="Beheeronderdelen">${A_HOME.map(([k,t,sub,ic])=>`<div class="anav-item${k===adminView?' on':''}" role="button" tabindex="0" data-anav="${k}"${k===adminView?' aria-current="page"':''}><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${sub}</small></span></div>`).join('')}</nav>`}
+function bindAdminNav(){const nav=$('#adminBody .a-nav');if(!nav)return;
+ const go=e=>{const b=e.target.closest('[data-anav]');if(!b)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}e.stopPropagation();adminView=b.dataset.anav;renderAdmin()};
+ nav.addEventListener('click',go);nav.addEventListener('keydown',go)}
+function adminShell(title,html){
+ if(wideMQ.matches){$('#adminBody').innerHTML=`<div class="a-split">${adminNav()}<div class="a-pane"><div class="a-head"><h2>${esc(title)}</h2></div>${html}</div></div>`;bindAdminNav();return}
+ $('#adminBody').innerHTML=`<div class="a-head"><button type="button" class="back" id="aBack">${ICON.back}Beheer</button><h2>${esc(title)}</h2></div>${html}`;$('#aBack').onclick=()=>{adminView=null;renderAdmin()}}
 function renderAdmin(){
  const root=$('#adminBody');if(!isAdmin){root.innerHTML='';return}
+ if(!adminView&&wideMQ.matches)adminView='sessies';
  if(!adminView){root.innerHTML=`<div class="a-head"><h2>Beheer</h2><p class="mut">Hier bepaal je de inhoud en invulling van de app.</p></div>${extReady?'':sqlNote()}<div class="agroup">${A_HOME.map(([k,t,s,ic])=>`<button type="button" class="arow" data-view="${k}"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${s}</small></span>${ICON.chev}</button>`).join('')}</div>`;
   root.onclick=e=>{const b=e.target.closest('[data-view]');if(b){adminView=b.dataset.view;renderAdmin()}};return}
  root.onclick=null;({sessies:adminSessies,spelers:adminSpelers,credits:adminCredits,aanmeldingen:adminAanmeldingen,teksten:adminTeksten,meldingen:adminMeldingen,uiterlijk:adminUiterlijk,instellingen:adminInstellingen})[adminView]()}
@@ -1359,6 +1589,26 @@ $('#logoutBtn').onclick=signOut;
  const {data:{session}}=await db.auth.getSession();await setAuth(session);if(session&&session.user?.app_metadata?.role!=='guest')void registerLoginIp(session);
  db.auth.onAuthStateChange(async(ev,s)=>{await setAuth(s);if(ev==='SIGNED_IN'&&s&&s.user?.app_metadata?.role!=='guest')void registerLoginIp(s)})})();
 
+
+/* ---------- iPad/desktop: menu links, agenda-pijlen ---------- */
+(function(){
+ const app=$('#mainApp'),kids=[...app.children],header=kids.find(e=>e.matches('header.top')),nav=kids.find(e=>e.matches('nav.tabbar')),footer=kids.find(e=>e.matches('footer.account-footer')),main=kids.find(e=>e.matches('main')),sw=$('#themeSwitch');
+ if(!header||!nav||!footer||!main||!sw)return;
+ const side=document.createElement('aside');side.id='sidebar';side.setAttribute('aria-label','Menu');app.appendChild(side);
+ const tw=document.createElement('div');tw.className='sb-theme';const lab=document.createElement('span');lab.textContent='Donkere modus';sw.replaceWith(tw);tw.append(lab,sw);
+ function place(){
+  if(wideMQ.matches){side.append(header,nav,footer);footer.prepend(tw)}
+  else{app.insertBefore(header,app.firstChild);main.after(footer);footer.after(nav);header.append(tw)}
+  app.classList.toggle('wide',wideMQ.matches);
+  if($('#view-admin')?.classList.contains('active')&&isAdmin)renderAdmin()}
+ place();wideMQ.addEventListener?wideMQ.addEventListener('change',place):wideMQ.addListener(place);
+ /* agenda: pijlen en muiswiel voor wie niet kan swipen */
+ const dates=$('.dates'),strip=$('#sessionTabs');
+ if(dates&&strip){const dn=document.createElement('div');dn.className='dnav';
+  dn.innerHTML=`<button type="button" class="prev" aria-label="Eerdere sessies">${ICON.back}</button><button type="button" class="next" aria-label="Latere sessies">${ICON.chev}</button>`;dates.append(dn);
+  dn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;strip.scrollBy({left:(b.classList.contains('prev')?-1:1)*Math.max(240,strip.clientWidth*.8),behavior:'smooth'})});
+  strip.addEventListener('wheel',e=>{if(!wideMQ.matches||e.deltaX||!e.deltaY||strip.scrollWidth<=strip.clientWidth)return;e.preventDefault();strip.style.scrollBehavior='auto';strip.scrollLeft+=e.deltaY;strip.style.scrollBehavior=''},{passive:false})}
+})();
 /* ---------- Trek-om-te-verversen ---------- */
 let refreshBusy=false;
 async function refreshAll(){
