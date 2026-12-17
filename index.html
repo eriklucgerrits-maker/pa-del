@@ -2,9 +2,10 @@
 <html lang="nl">
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<script>(function(){try{var t=localStorage.getItem("padel_theme");if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+<meta name="app-version" content="2026.12.17-3">
+<script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
 <meta name="description" content="Padel Thursday - iedere donderdag 20:00-21:30. Schrijf je in, bekijk matches en spelers.">
@@ -12,7 +13,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="app-icon.png"><link rel="apple-touch-icon" href="app-icon.png"><link rel="manifest" href="./manifest.json">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>(function(){var r={};try{var h=location.hash||'',q=location.search||'',m;
+ if(/(^|[#&])type=recovery(&|$)/.test(h)&&/access_token=/.test(h))r={active:true,mode:'hash'};
+ else if(/[?&]type=recovery(&|$)/.test(q)&&(m=/[?&]token_hash=([^&]+)/.exec(q)))r={active:true,mode:'token',token_hash:decodeURIComponent(m[1])};
+ else if(/(^|[#&])error(_code)?=/.test(h)&&/(otp_expired|access_denied)/.test(h))r={error:'expired'};
+ window.__padelRecovery=r}catch(e){window.__padelRecovery={}}})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.119.2"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
 :root{--bg:#F2F3F7;--panel:rgba(255,255,255,.90);--panelS:#fff;--row:#F4F5F9;--row2:#E8EAF0;--ink:#14181F;--mut:#6B7280;--line:rgba(20,24,31,.10);--line2:rgba(20,24,31,.22);--blue:#0A6BE8;--fill:#0A6BE8;--acc:#0A6BE8;--acc-soft:rgba(10,107,232,.12);--thu:#2F7D12;--thu-soft:rgba(47,125,18,.13);--on-thu:#fff;--green:var(--thu);--green-soft:var(--thu-soft);--amber:#B26500;--amber-soft:rgba(255,159,10,.18);--red:#D83C47;--ttl2:var(--thu);--bar:rgba(255,255,255,.82);--shadow:0 0 0 .5px rgba(20,24,31,.07),0 1px 2px rgba(20,24,31,.05);--hl:rgba(255,255,255,.16);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
@@ -42,7 +49,7 @@ body{background:transparent!important}
 .audit-today-badge{border-color:var(--panelS)!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);-webkit-text-size-adjust:100%}html,body{overscroll-behavior-y:contain}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:calc(16px*var(--tf,1));line-height:1.4;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 button:active:not(:disabled){opacity:.7}button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc-soft);outline-offset:1px}
@@ -51,87 +58,87 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .app{max-width:560px;margin:0 auto;min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 main{padding:0 16px}.view{display:none}.view.active{display:block}
 h1,h2,h3,h4{margin:0}
-.mut{color:var(--mut)}.small{font-size:12.5px}.c{text-align:center}.err{color:var(--red)}.status{font-size:12px;color:var(--mut);text-align:center;margin:10px 0}
+.mut{color:var(--mut)}.small{font-size:calc(13px*var(--tf,1))}.c{text-align:center}.err{color:var(--red)}.status{font-size:calc(13px*var(--tf,1));color:var(--mut);text-align:center;margin:10px 0}
 /* header */
 :root{--topgap:20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + var(--topgap)) 16px 2px}
 .logo{font-size:clamp(23px,7vw,28px);font-weight:850;letter-spacing:-.045em;line-height:1.05;white-space:nowrap}.logo span{color:var(--ttl2)}
-.sublogo{font-size:12px;color:var(--mut);margin-top:2px}
+.sublogo{font-size:calc(13px*var(--tf,1));color:var(--mut);margin-top:2px}
 .theme-switch{position:relative;flex:none;width:54px;height:32px;padding:0;border:0;border-radius:16px;background:var(--row2);box-shadow:inset 0 0 0 .5px var(--line)}
 .ts-knob{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.3,.9,.3,1.1)}
 .theme-switch svg{position:absolute;width:16px;height:16px;transition:opacity .18s,transform .22s}.ts-sun{color:#F5A000}.ts-moon{color:#4B54C8;opacity:0;transform:rotate(-40deg) scale(.6)}
 html[data-theme=dark] .ts-knob{transform:translateX(22px);background:#E9ECFF}html[data-theme=dark] .ts-sun{opacity:0;transform:rotate(40deg) scale(.6)}html[data-theme=dark] .ts-moon{opacity:1;transform:none}
-.guest-banner{margin:4px 16px 8px;padding:11px 14px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:13px}
+.guest-banner{margin:4px 16px 8px;padding:11px 14px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:calc(13px*var(--tf,1))}
 /* cards, buttons, fields */
 .card{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
-.btn{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--row2);color:var(--ink);font-weight:650;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--row2);color:var(--ink);font-weight:650;font-size:calc(15px*var(--tf,1));display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.primary{background:var(--fill);color:#fff;box-shadow:inset 0 .5px 0 var(--hl)}.btn.tint{background:var(--acc-soft);color:var(--acc)}.btn.wa{background:var(--thu);color:var(--on-thu)}.btn.danger{background:rgba(216,60,71,.13);color:var(--red)}
-.btn.small{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}.btn.wide{width:100%;margin-top:12px}.grow{flex:1}
+.btn.small{min-height:34px;padding:0 12px;font-size:calc(13px*var(--tf,1));border-radius:10px}.btn.wide{width:100%;margin-top:12px}.grow{flex:1}
 .btnrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btnrow .btn{flex:1 1 auto}
-.fld{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--row);color:var(--ink);font-size:16px;-webkit-appearance:none;appearance:none}
+.fld{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--row);color:var(--ink);font-size:calc(16px*var(--tf,1));-webkit-appearance:none;appearance:none}
 select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E95A3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px;padding-right:34px}
 .fld:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--acc-soft)}textarea.fld{resize:vertical}
-.lbl,.lbl2{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}.lbl2{margin:0}.lbl2 .fld{margin-top:4px;text-transform:none}
+.lbl,.lbl2{display:block;font-size:calc(13px*var(--tf,1));font-weight:700;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}.lbl2{margin:0}.lbl2 .fld{margin-top:4px;text-transform:none}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px;background:var(--row2);border-radius:12px}
-.seg button{border:0;background:transparent;min-height:38px;border-radius:9px;color:var(--mut);font-weight:650;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+.seg button{border:0;background:transparent;min-height:38px;border-radius:9px;color:var(--mut);font-weight:650;font-size:calc(15px*var(--tf,1));display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
 .seg button.active{background:var(--fill);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.pill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:var(--green-soft);color:var(--green)}.pill.match{background:rgba(216,60,71,.13);color:var(--red)}.pill.off{background:var(--row2);color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:calc(100% - 28px);max-width:520px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(30,32,38,.92);color:#fff;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:400;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 36px rgba(0,0,0,.3)}
-.toast.show{opacity:1;transform:translate(-50%,0)}.toast b{font-size:14.5px}.toast span{opacity:.82}
+.pill{display:inline-flex;align-items:center;font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:var(--green-soft);color:var(--green)}.pill.match{background:rgba(216,60,71,.13);color:var(--red)}.pill.off{background:var(--row2);color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:calc(100% - 28px);max-width:520px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(30,32,38,.92);color:#fff;font-size:calc(13.5px*var(--tf,1));opacity:0;pointer-events:none;transition:.25s;z-index:400;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast b{font-size:calc(14.5px*var(--tf,1))}.toast span{opacity:.82}
 /* tabbar */
 .tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:100;display:flex;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bar);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-top:.5px solid var(--line)}
-.tabbar button{position:relative;flex:1;min-width:0;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border-radius:12px;font-size:10.5px;font-weight:650}
+.tabbar button{position:relative;flex:1;min-width:0;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border-radius:12px;font-size:calc(12px*var(--tf,1));font-weight:650}
 .tabbar button svg{width:25px;height:25px}.tabbar button.active{color:var(--acc);background:var(--acc-soft)}
-.audit-today-badge{position:absolute;top:1px;left:calc(50% + 6px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#D83C47;color:#fff!important;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--panel);box-sizing:content-box;line-height:1}
-.account-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:6px 16px 8px;font-size:12px;color:var(--mut)}
-.account-footer button{border:0;background:none;color:var(--acc);font-size:12px;font-weight:650;padding:6px 2px}.account-footer .footer-logout{color:var(--mut);font-weight:500;text-decoration:underline;text-underline-offset:3px}.os-panel small{display:none}
+.audit-today-badge{position:absolute;top:1px;left:calc(50% + 6px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#D83C47;color:#fff!important;font-size:calc(12px*var(--tf,1));font-weight:800;display:grid;place-items:center;border:2px solid var(--panel);box-sizing:content-box;line-height:1}
+.account-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:6px 16px 8px;font-size:calc(13px*var(--tf,1));color:var(--mut)}
+.account-footer button{border:0;background:none;color:var(--acc);font-size:calc(13px*var(--tf,1));font-weight:650;padding:6px 2px}.account-footer .footer-logout{color:var(--mut);font-weight:500;text-decoration:underline;text-underline-offset:3px}.os-panel small{display:none}
 /* sheet */
 .sheet-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{width:100%;max-width:560px;max-height:90dvh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .26s cubic-bezier(.2,.9,.3,1)}
-.sheet-grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 8px}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.sheet-head h3{font-size:19px;letter-spacing:-.025em}
+.sheet-grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 8px}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.sheet-head h3{font-size:calc(19px*var(--tf,1));letter-spacing:-.025em}
 .sheet-x{width:34px;height:34px;border:0;border-radius:50%;background:var(--row2);color:var(--mut);display:grid;place-items:center}.info-text{line-height:1.6;color:var(--mut)}
-.fhint{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-top:6px}
-.kvs{display:grid;gap:6px;margin:10px 0}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--row);border-radius:10px;font-size:13px}.kv b{text-align:right;overflow-wrap:anywhere;font-weight:650}
+.fhint{display:flex;justify-content:space-between;gap:8px;font-size:calc(13px*var(--tf,1));color:var(--mut);margin-top:6px}
+.kvs{display:grid;gap:6px;margin:10px 0}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--row);border-radius:10px;font-size:calc(13px*var(--tf,1))}.kv b{text-align:right;overflow-wrap:anywhere;font-weight:650}
 @keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0}}
-.notice{display:flex;flex-direction:column;gap:3px;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-size:13.5px}.notice code,.mut code{background:var(--row2);padding:1px 5px;border-radius:5px;font-size:.92em;color:var(--ink)}
+.notice{display:flex;flex-direction:column;gap:3px;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-size:calc(13.5px*var(--tf,1))}.notice code,.mut code{background:var(--row2);padding:1px 5px;border-radius:5px;font-size:.92em;color:var(--ink)}
 /* week: dates */
 .dates{margin:0 -16px}.dtabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 10px;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}.dtabs::-webkit-scrollbar{display:none}
 .dtab{position:relative;flex:0 0 73px;height:75px;border:0;border-radius:15px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-snap-align:start}
-.dtab i{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--mut)}.dtab b{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.05}.dtab em{font-style:normal;font-size:11px;font-weight:600;color:var(--mut)}
+.dtab i{font-style:normal;font-size:calc(12px*var(--tf,1));font-weight:700;letter-spacing:.06em;color:var(--mut)}.dtab b{font-size:calc(24px*var(--tf,1));font-weight:800;letter-spacing:-.04em;line-height:1.05}.dtab em{font-style:normal;font-size:calc(12px*var(--tf,1));font-weight:600;color:var(--mut)}
 .dtab.active{background:var(--fill);box-shadow:0 5px 14px color-mix(in srgb,var(--fill) 38%,transparent)}.dtab.active i,.dtab.active b,.dtab.active em{color:#fff}
 .dtab.match:not(.active) i,.dtab.match:not(.active) b,.dtab.match:not(.active) em{color:var(--red)}.dtab.cancelled{opacity:.55}.dtab.cancelled b{text-decoration:line-through}
-.dbadge{position:absolute;top:-9px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:12px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;border:2px solid var(--bg);box-sizing:content-box;line-height:1}
+.dbadge{position:absolute;top:-9px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:12px;display:grid;place-items:center;font-size:calc(12px*var(--tf,1));font-weight:800;color:#fff;border:2px solid var(--bg);box-sizing:content-box;line-height:1}
 .dbadge.zero{background:#8A93A3}.dbadge.low{background:#D83C47}.dbadge.ready{background:var(--thu);color:var(--on-thu)}.dbadge.over{background:#E8820C}
 /* week: session card */
 .scard{padding:14px 14px 12px}.session-summary{position:relative;margin-bottom:10px}.session-info{min-width:0}
-.session-dow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--acc);margin-bottom:2px}
-.date-title{font-size:clamp(25px,7.2vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.1}.time{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;margin-top:2px}
-.session-type-badge{position:absolute;right:0;top:0;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--green-soft);color:var(--green)}.session-type-badge.is-match{background:rgba(216,60,71,.13);color:var(--red)}.session-type-badge.is-off{background:var(--row2);color:var(--mut)}
-.note-line{font-size:13.5px;color:var(--ink);margin:0 0 12px;padding:9px 12px;border-radius:12px;background:var(--row);overflow-wrap:anywhere}
-.cancel-banner{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--row2);color:var(--mut);font-size:13.5px;font-weight:600}
-.locked-note{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:13px;font-weight:600}
+.session-dow{display:block;font-size:calc(13px*var(--tf,1));font-weight:700;letter-spacing:.08em;color:var(--acc);margin-bottom:2px}
+.date-title{font-size:calc(clamp(25px,7.2vw,30px)*var(--tf,1));font-weight:800;letter-spacing:-.04em;line-height:1.1}.time{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:calc(14px*var(--tf,1));margin-top:2px}
+.session-type-badge{position:absolute;right:0;top:0;font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--green-soft);color:var(--green)}.session-type-badge.is-match{background:rgba(216,60,71,.13);color:var(--red)}.session-type-badge.is-off{background:var(--row2);color:var(--mut)}
+.note-line{font-size:calc(13.5px*var(--tf,1));color:var(--ink);margin:0 0 12px;padding:9px 12px;border-radius:12px;background:var(--row);overflow-wrap:anywhere}
+.cancel-banner{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--row2);color:var(--mut);font-size:calc(13.5px*var(--tf,1));font-weight:600}
+.locked-note{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:calc(13px*var(--tf,1));font-weight:600}
 /* week: players */
-.pcard{padding:14px 12px 12px}.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.ph h2{font-size:20px;font-weight:800;letter-spacing:-.03em}
-.occline{margin:1px 0 0;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.occline b{color:var(--ink)}.occline b.ok{color:var(--green)}.occline em{font-style:normal;color:var(--amber);font-weight:650}
+.pcard{padding:14px 12px 12px}.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.ph h2{font-size:calc(20px*var(--tf,1));font-weight:800;letter-spacing:-.03em}
+.occline{margin:1px 0 0;font-size:calc(13px*var(--tf,1));color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.occline b{color:var(--ink)}.occline b.ok{color:var(--green)}.occline em{font-style:normal;color:var(--amber);font-weight:650}
 .pips{display:none}
 .gbtn{white-space:nowrap;flex:none;background:transparent!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc);font-weight:700}
 .plist{list-style:none;margin:0;padding:0;display:grid;gap:5px;transition:opacity .15s}.plist.loading{opacity:.45}.plist.is-disabled .pbtn{pointer-events:none;opacity:.72}.plist.readonly .pbtn{pointer-events:none}
 .prow{position:relative;display:flex;align-items:center;min-height:42px;background:var(--row);border-radius:12px}
-.pbtn{flex:1;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:42px;padding:0 12px 0 10px;background:none;border:0;border-radius:12px;color:inherit;text-align:left;font-size:16px;font-weight:650}
+.pbtn{flex:1;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:42px;padding:0 12px 0 10px;background:none;border:0;border-radius:12px;color:inherit;text-align:left;font-size:calc(16px*var(--tf,1));font-weight:650}
 .pbtn.static{cursor:default}.prow.guest .pbtn{padding-right:4px}
-.pn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--row2);color:var(--mut)}.pn.sm{width:24px;height:24px;font-size:12px;flex:none}
+.pn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:calc(13px*var(--tf,1));font-weight:800;background:var(--row2);color:var(--mut)}.pn.sm{width:24px;height:24px;font-size:calc(13px*var(--tf,1));flex:none}
 .prow.in .pn{background:var(--green-soft);color:var(--green)}.prow.res .pn{background:var(--amber-soft);color:var(--amber)}.pn.ring{background:none;box-shadow:inset 0 0 0 2px var(--line2)}
-.pname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pname small{display:block;font-size:11.5px;font-weight:500;color:var(--mut);line-height:1.2}.pname small.cr{display:inline;margin-left:8px;font-size:12px}.cr.neg{color:var(--red)}
+.pname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pname small{display:block;font-size:calc(12px*var(--tf,1));font-weight:500;color:var(--mut);line-height:1.2}.pname small.cr{display:inline;margin-left:8px;font-size:calc(13px*var(--tf,1))}.cr.neg{color:var(--red)}
 .prow.out .pname{font-weight:600;color:var(--ink)}
-.pb{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}.pb .ic{width:14px;height:14px}
+.pb{display:inline-flex;align-items:center;gap:5px;font-size:calc(13px*var(--tf,1));font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}.pb .ic{width:14px;height:14px}
 .pb.in{background:var(--green-soft);color:var(--green)}.pb.res{background:var(--amber-soft);color:var(--amber)}.pb.off{color:var(--mut)}
 .gx{flex:none;width:40px;height:40px;margin-right:2px;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:50%}
-.quip{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:13.5px;font-weight:600;line-height:1.35}
+.quip{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:calc(13.5px*var(--tf,1));font-weight:600;line-height:1.35}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.actions .btn{min-width:0}.actions .btn.has{box-shadow:inset 0 0 0 1.5px var(--acc)}
 /* match */
 .match-box{display:none}.match-box.show{display:block}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.team-col{background:var(--row);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start}.team-col h4{font-size:14px;color:var(--acc)}.team-col .fld{min-height:42px;padding:8px 8px;font-size:15px}.tsl{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
-.tset{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:6px;font-size:12.5px;font-weight:700}.tset .fld{text-align:center;font-weight:800}
+.team-col{background:var(--row);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start}.team-col h4{font-size:calc(14px*var(--tf,1));color:var(--acc)}.team-col .fld{min-height:42px;padding:8px 8px;font-size:calc(15px*var(--tf,1))}.tsl{font-size:calc(12px*var(--tf,1));font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+.tset{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:6px;font-size:calc(13px*var(--tf,1));font-weight:700}.tset .fld{text-align:center;font-weight:800}
 /* share-kaart (vaste kleuren voor html2canvas) */
 .share-export-card{background:linear-gradient(135deg,#0A3F99,#1569E0)!important;color:#fff!important;border-radius:20px!important;padding:14px!important;box-shadow:none!important;font-family:var(--font)}.share-export-card.is-match{background:linear-gradient(135deg,#8E1B2E,#D83C47)!important}
 .share-export-card .session-dow,.share-export-card .date-title,.share-export-card .time,.share-export-card .note-line{color:#fff!important;background:none!important}.share-export-card .note-line{padding:0;font-size:12px}.share-export-card .session-summary{margin-bottom:6px}
@@ -143,34 +150,34 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 /* login */
 .login-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(22px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse 120% 50% at 50% 0%,color-mix(in srgb,var(--fill) 12%,transparent),transparent 70%)}
 .login-card{width:min(440px,100%);background:var(--panel);border-radius:26px;padding:26px 20px 20px;box-shadow:0 0 0 .5px var(--line),0 24px 60px rgba(0,0,0,.12);text-align:center}
-.login-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.04em}.login-brand b{color:var(--ttl2)}.login-icon{width:40px;height:40px;color:var(--fill)}
-.login-card h1{font-size:26px;letter-spacing:-.04em;margin:20px 0 4px}.login-card p{margin:0 0 18px;color:var(--mut);font-size:14px}
+.login-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:calc(19px*var(--tf,1));font-weight:850;letter-spacing:-.04em}.login-brand b{color:var(--ttl2)}.login-icon{width:40px;height:40px;color:var(--fill)}
+.login-card h1{font-size:calc(26px*var(--tf,1));letter-spacing:-.04em;margin:20px 0 4px}.login-card p{margin:0 0 18px;color:var(--mut);font-size:calc(14px*var(--tf,1))}
 .login-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .login-role{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 4px 12px;border:1.5px solid transparent;border-radius:16px;background:var(--row);color:var(--ink)}.login-role[aria-pressed=true]{border-color:var(--fill);background:var(--acc-soft)}
-.role-art{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:var(--panel);color:var(--fill);box-shadow:0 0 0 .5px var(--line)}.role-art svg{width:38px;height:38px}.login-role strong{font-size:15px}.login-role small{font-size:10.5px;color:var(--mut)}
-.login-error{color:var(--red);font-size:13px;min-height:20px;margin-top:8px}.login-foot{border-top:.5px solid var(--line);padding-top:14px;margin-top:8px;color:var(--mut);font-size:11.5px}
+.role-art{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:var(--panel);color:var(--fill);box-shadow:0 0 0 .5px var(--line)}.role-art svg{width:38px;height:38px}.login-role strong{font-size:calc(15px*var(--tf,1))}.login-role small{font-size:calc(12px*var(--tf,1));color:var(--mut)}
+.login-error{color:var(--red);font-size:calc(13px*var(--tf,1));min-height:20px;margin-top:8px}.login-foot{border-top:.5px solid var(--line);padding-top:14px;margin-top:8px;color:var(--mut);font-size:calc(12px*var(--tf,1))}
 /* players */
-.pg{font-size:32px;font-weight:850;letter-spacing:-.045em;margin:8px 2px 12px}
-.phero{background:linear-gradient(150deg,#0A3F99,#1569E0);color:#fff;border-radius:20px;padding:18px 14px}.hero-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#CFE2FF;text-transform:uppercase}.phero h3{font-size:22px;letter-spacing:-.03em;margin:5px 0 14px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{position:relative;text-align:left;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:12px;min-width:0}.kpi b{display:block;font-size:28px;line-height:1.1;color:#B9F43D;font-weight:850;overflow-wrap:anywhere}.kpi small{font-size:11.5px;color:#E2EEFF;font-weight:600}.kpi em{display:block;font-style:normal;font-size:10.5px;color:#CFE2FF;margin-top:3px}
-.kpi-i{position:absolute;top:9px;right:9px;width:19px;height:19px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:11px;font-weight:800}.ktrack{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:8px}.ktrack i{display:block;height:100%;background:#B9F43D}
-.sec-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 2px 10px}.sec-row h3{font-size:20px;letter-spacing:-.03em}.sec-row span{font-size:11px;color:var(--mut)}
+.pg{font-size:calc(32px*var(--tf,1));font-weight:850;letter-spacing:-.045em;margin:8px 2px 12px}
+.phero{background:linear-gradient(150deg,#0A3F99,#1569E0);color:#fff;border-radius:20px;padding:18px 14px}.hero-eyebrow{font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.14em;color:#CFE2FF;text-transform:uppercase}.phero h3{font-size:calc(22px*var(--tf,1));letter-spacing:-.03em;margin:5px 0 14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{position:relative;text-align:left;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:12px;min-width:0}.kpi b{display:block;font-size:calc(28px*var(--tf,1));line-height:1.1;color:#B9F43D;font-weight:850;overflow-wrap:anywhere}.kpi small{font-size:calc(12px*var(--tf,1));color:#E2EEFF;font-weight:600}.kpi em{display:block;font-style:normal;font-size:calc(12px*var(--tf,1));color:#CFE2FF;margin-top:3px}
+.kpi-i{position:absolute;top:9px;right:9px;width:19px;height:19px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:calc(12px*var(--tf,1));font-weight:800}.ktrack{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:8px}.ktrack i{display:block;height:100%;background:#B9F43D}
+.sec-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 2px 10px}.sec-row h3{font-size:calc(20px*var(--tf,1));letter-spacing:-.03em}.sec-row span{font-size:calc(12px*var(--tf,1));color:var(--mut)}
 .pl-list{display:grid;gap:8px}.pl-card{width:100%;text-align:left;border:0;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:12px;color:var(--ink)}
-.pl-top{display:flex;align-items:center;gap:10px}.av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:14px}.av img{width:100%;height:100%;object-fit:cover}.av.s{width:44px;height:44px}.av.l{position:relative;width:88px;height:88px;font-size:32px;overflow:visible;border:3px solid var(--thu);background:#EAF3FF;color:#165CA8}.av.l>img{border-radius:50%}
-.pl-name{flex:1;min-width:0}.pl-name strong{display:block;font-size:16px}.pl-name em{font-style:normal;font-weight:500;color:var(--mut);font-size:12px}.pl-name small{display:block;font-size:11.5px;color:var(--mut)}.pl-ovr{text-align:right}.pl-ovr b{display:block;font-size:22px;color:var(--green);line-height:1}.pl-ovr small{font-size:9.5px;color:var(--mut);font-weight:700}.chev{color:var(--acc);display:flex}
-.pl-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}.pl-metrics span{background:var(--row);border-radius:9px;text-align:center;padding:7px 2px}.pl-metrics b{display:block;font-size:16px}.pl-metrics small{font-size:10px;color:var(--mut);font-weight:600}
-.pl-credit{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11px;color:var(--mut);font-weight:600}.pl-credit strong{color:var(--green);font-size:13px}.neg{color:var(--red)!important}
+.pl-top{display:flex;align-items:center;gap:10px}.av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:calc(14px*var(--tf,1))}.av img{width:100%;height:100%;object-fit:cover}.av.s{width:44px;height:44px}.av.l{position:relative;width:88px;height:88px;font-size:calc(32px*var(--tf,1));overflow:visible;border:3px solid var(--thu);background:#EAF3FF;color:#165CA8}.av.l>img{border-radius:50%}
+.pl-name{flex:1;min-width:0}.pl-name strong{display:block;font-size:calc(16px*var(--tf,1))}.pl-name em{font-style:normal;font-weight:500;color:var(--mut);font-size:calc(13px*var(--tf,1))}.pl-name small{display:block;font-size:calc(12px*var(--tf,1));color:var(--mut)}.pl-ovr{text-align:right}.pl-ovr b{display:block;font-size:calc(22px*var(--tf,1));color:var(--green);line-height:1}.pl-ovr small{font-size:calc(12px*var(--tf,1));color:var(--mut);font-weight:700}.chev{color:var(--acc);display:flex}
+.pl-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}.pl-metrics span{background:var(--row);border-radius:9px;text-align:center;padding:7px 2px}.pl-metrics b{display:block;font-size:calc(16px*var(--tf,1))}.pl-metrics small{font-size:calc(12px*var(--tf,1));color:var(--mut);font-weight:600}
+.pl-credit{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:calc(12px*var(--tf,1));color:var(--mut);font-weight:600}.pl-credit strong{color:var(--green);font-size:calc(13px*var(--tf,1))}.neg{color:var(--red)!important}
 .track{height:8px;border-radius:99px;background:var(--row2);overflow:hidden}.track.thin{height:5px;margin-top:5px}.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1569E0,#49A6EC)}.thin i,.stat:nth-child(4) .track i{background:var(--thu)}
-.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--acc);font-weight:650;font-size:16px;padding:8px 0 8px}.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px;border:0;border-radius:15px;background:var(--panel);box-shadow:var(--shadow);color:var(--mut);font-size:11.5px;font-weight:700}.chip.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
-.banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0A3F99,#1569E0);color:#fff;border-radius:20px;padding:20px 16px;margin-bottom:12px}.bi{min-width:0}.bi small{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#C7DEFF}.bi h3{font-size:24px;margin:6px 0 8px;overflow-wrap:anywhere}.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.2);color:#B9F43D;font-size:11.5px;font-weight:800}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--acc);font-weight:650;font-size:calc(16px*var(--tf,1));padding:8px 0 8px}.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px;border:0;border-radius:15px;background:var(--panel);box-shadow:var(--shadow);color:var(--mut);font-size:calc(12px*var(--tf,1));font-weight:700}.chip.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
+.banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0A3F99,#1569E0);color:#fff;border-radius:20px;padding:20px 16px;margin-bottom:12px}.bi{min-width:0}.bi small{font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.1em;color:#C7DEFF}.bi h3{font-size:calc(24px*var(--tf,1));margin:6px 0 8px;overflow-wrap:anywhere}.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.2);color:#B9F43D;font-size:calc(12px*var(--tf,1));font-weight:800}
 .gear{position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;border:2px solid #DCEAFF;background:#fff;color:#0755AA;display:grid;place-items:center}
-.bio{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:6px}.bio-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800}.bio-edit{width:34px;height:34px;border:0;background:none;color:var(--acc);display:grid;place-items:center;border-radius:8px}.bio-text{margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.bio-text.is-empty{color:var(--mut);font-size:13px}.bio-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}.bio-actions output{margin-right:auto;font-size:11px;color:var(--mut)}.bio-status{display:block;color:var(--mut);font-size:11.5px}.bio-status:empty{display:none}
-.sec{font-size:18px;letter-spacing:-.03em;margin:22px 2px 10px}.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.sum3>div{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);text-align:center;padding:14px 4px}.sum3 b{display:block;font-size:25px;color:var(--acc)}.sum3 small{font-size:11px;color:var(--mut)}
-.panel{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:14px}.stats{padding:16px 14px 4px}.stat{margin-bottom:16px}.stat-l{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:13px;color:var(--mut);font-weight:600}.stat-l b{color:var(--ink)}
-.credit-note{margin:12px 0;padding:12px 14px;border-radius:13px;background:var(--green-soft);display:grid;gap:3px}.credit-note strong{font-size:12.5px;color:var(--green)}.credit-note span{font-size:12px;color:var(--ink)}
-.awards{display:flex;flex-wrap:wrap;gap:7px;font-size:13px}.awards span{background:var(--amber-soft);color:var(--amber);padding:7px 10px;border-radius:99px;font-weight:700}.awards span.mut{background:none;color:var(--mut);font-weight:500;padding:0}
-.recent{padding:4px 14px}.rec{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:13px}.rec:last-child{border:0}.rec b.w{color:var(--green)}.rec b.l{color:var(--red)}
+.bio{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:6px}.bio-head{display:flex;justify-content:space-between;align-items:center;font-size:calc(13px*var(--tf,1));font-weight:800}.bio-edit{width:34px;height:34px;border:0;background:none;color:var(--acc);display:grid;place-items:center;border-radius:8px}.bio-text{margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(14px*var(--tf,1))}.bio-text.is-empty{color:var(--mut);font-size:calc(13px*var(--tf,1))}.bio-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}.bio-actions output{margin-right:auto;font-size:calc(12px*var(--tf,1));color:var(--mut)}.bio-status{display:block;color:var(--mut);font-size:calc(12px*var(--tf,1))}.bio-status:empty{display:none}
+.sec{font-size:calc(18px*var(--tf,1));letter-spacing:-.03em;margin:22px 2px 10px}.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.sum3>div{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);text-align:center;padding:14px 4px}.sum3 b{display:block;font-size:calc(25px*var(--tf,1));color:var(--acc)}.sum3 small{font-size:calc(12px*var(--tf,1));color:var(--mut)}
+.panel{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:14px}.stats{padding:16px 14px 4px}.stat{margin-bottom:16px}.stat-l{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:calc(13px*var(--tf,1));color:var(--mut);font-weight:600}.stat-l b{color:var(--ink)}
+.credit-note{margin:12px 0;padding:12px 14px;border-radius:13px;background:var(--green-soft);display:grid;gap:3px}.credit-note strong{font-size:calc(13px*var(--tf,1));color:var(--green)}.credit-note span{font-size:calc(13px*var(--tf,1));color:var(--ink)}
+.awards{display:flex;flex-wrap:wrap;gap:7px;font-size:calc(13px*var(--tf,1))}.awards span{background:var(--amber-soft);color:var(--amber);padding:7px 10px;border-radius:99px;font-weight:700}.awards span.mut{background:none;color:var(--mut);font-weight:500;padding:0}
+.recent{padding:4px 14px}.rec{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:calc(13px*var(--tf,1))}.rec:last-child{border:0}.rec b.w{color:var(--green)}.rec b.l{color:var(--red)}
 .pc-wrap{display:grid;gap:10px;justify-items:center}.pc-wrap>*{width:100%;max-width:380px}.pc-card{position:relative;min-height:480px;border-radius:28px 28px 36px 36px;padding:25px 24px 22px;color:#fff;overflow:hidden;background:linear-gradient(150deg,#071b42,#104f9e 47%,#081c40);border:2px solid #B9F43D;box-shadow:0 18px 38px #073b8740,inset 0 0 0 5px #ffffff12}
 .pc-top{position:relative;display:flex;justify-content:space-between;z-index:1}.pc-ovr{font-size:64px;line-height:.9;font-weight:900;letter-spacing:-4px;color:#B9F43D}.pc-ovr-label{font-size:12px;font-weight:900;letter-spacing:1.4px;margin-top:6px}.pc-position{font-size:12px;font-weight:800;margin-top:6px}.pc-badge{display:grid;justify-items:center;gap:5px}.pc-flag{font-size:30px;line-height:1.1}.pc-team-icon{display:grid;place-items:center;width:58px;height:58px;border:2px solid #B9F43D;border-radius:50%;font-size:23px;font-weight:900;color:#B9F43D;background:#ffffff12}.pc-team-small{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#c9e6ff}
 .pc-avatar{position:relative;z-index:1;height:140px;display:grid;place-items:center;margin:-10px auto 0}.pc-avatar span{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:linear-gradient(135deg,#ffffff36,#ffffff09);border:2px solid #ffffff55;font-size:47px;font-weight:900;overflow:hidden}.pc-avatar img{width:100%;height:100%;object-fit:cover}
@@ -178,37 +185,37 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .pc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 19px;position:relative;z-index:1}.pc-stat{display:flex;align-items:center;gap:8px}.pc-stat b{font-size:25px;line-height:1;color:#B9F43D;min-width:35px}.pc-stat span{font-size:14px;font-weight:900;letter-spacing:1px}.pc-footer{text-align:center;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-top:20px;color:#d4e6ff}
 .pc-editor h4{font-size:16px}.pc-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pc-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--mut)}.pc-field.full{grid-column:1/-1}
 /* archief */
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filters .fld{min-height:42px;font-size:14px}.filters .btn,.filters .lbl2{min-width:0}.archive-tabs{margin-top:2px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filters .fld{min-height:42px;font-size:calc(14px*var(--tf,1))}.filters .btn,.filters .lbl2{min-width:0}.archive-tabs{margin-top:2px}
 .hitem{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-bottom:8px}.hitem.off{opacity:.6}
-.htile{text-align:center;border-radius:12px;background:var(--row);overflow:hidden;align-self:start}.htile b{display:block;padding-top:7px;font-size:10.5px;color:var(--acc);letter-spacing:.06em}.htile strong{display:block;font-size:25px;line-height:1.1;letter-spacing:-.03em}.htile span{display:block;margin-top:5px;padding:3px 0;background:var(--fill);color:#fff;font-size:9.5px;font-weight:700}.htile.match span{background:#D83C47}
-.hbody{min-width:0}.hkind{font-size:12px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.hkind.match{color:var(--red)}.hkind em{font-style:normal;color:var(--mut)}.hdate{font-size:15px;font-weight:700;margin-top:1px}.hpl{font-size:13.5px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}.hscore{font-size:13.5px;font-weight:700;margin-top:6px}.hwarn{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:9px;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:700}.hnote{margin-top:8px;font-size:13px;overflow-wrap:anywhere}.hact{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.hact:empty{display:none}
-.empty{text-align:center;color:var(--mut);padding:26px 12px;font-size:14px}
+.htile{text-align:center;border-radius:12px;background:var(--row);overflow:hidden;align-self:start}.htile b{display:block;padding-top:7px;font-size:calc(12px*var(--tf,1));color:var(--acc);letter-spacing:.06em}.htile strong{display:block;font-size:calc(25px*var(--tf,1));line-height:1.1;letter-spacing:-.03em}.htile span{display:block;margin-top:5px;padding:3px 0;background:var(--fill);color:#fff;font-size:calc(12px*var(--tf,1));font-weight:700}.htile.match span{background:#D83C47}
+.hbody{min-width:0}.hkind{font-size:calc(13px*var(--tf,1));font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.hkind.match{color:var(--red)}.hkind em{font-style:normal;color:var(--mut)}.hdate{font-size:calc(15px*var(--tf,1));font-weight:700;margin-top:1px}.hpl{font-size:calc(13.5px*var(--tf,1));color:var(--mut);margin-top:4px;overflow-wrap:anywhere}.hscore{font-size:calc(13.5px*var(--tf,1));font-weight:700;margin-top:6px}.hwarn{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:9px;background:var(--amber-soft);color:var(--amber);font-size:calc(13px*var(--tf,1));font-weight:700}.hnote{margin-top:8px;font-size:calc(13px*var(--tf,1));overflow-wrap:anywhere}.hact{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.hact:empty{display:none}
+.empty{text-align:center;color:var(--mut);padding:26px 12px;font-size:calc(14px*var(--tf,1))}
 .aentry{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);padding:12px;margin-bottom:8px}.adot{width:10px;height:10px;border-radius:50%;background:var(--green);margin-top:6px}.aentry.out .adot{background:var(--red)}
-.atitle{font-size:13px}.aact{font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase}.aentry.out .aact{color:var(--red)}.ameta{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:2px}.asum{font-size:13px;margin-top:4px}.achanges{display:grid;gap:6px;margin-top:8px}.achange{padding:8px 10px;border-radius:10px;background:var(--row);font-size:12px}.av2{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:12.5px}.av2 s{opacity:.6}.av2 b{color:var(--green)}.av2 i{font-style:normal;opacity:.6}
-.adel{border:0;background:none;color:var(--red);font-size:12px;padding:8px 0 0}.audit-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:12px;color:var(--mut)}
-.linked{margin-top:14px;border-top:.5px solid var(--line);padding-top:10px;font-size:12.5px}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.atitle{font-size:calc(13px*var(--tf,1))}.aact{font-size:calc(12px*var(--tf,1));font-weight:800;color:var(--green);text-transform:uppercase}.aentry.out .aact{color:var(--red)}.ameta{font-size:calc(12px*var(--tf,1));color:var(--mut);line-height:1.5;margin-top:2px}.asum{font-size:calc(13px*var(--tf,1));margin-top:4px}.achanges{display:grid;gap:6px;margin-top:8px}.achange{padding:8px 10px;border-radius:10px;background:var(--row);font-size:calc(13px*var(--tf,1))}.av2{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:calc(13px*var(--tf,1))}.av2 s{opacity:.6}.av2 b{color:var(--green)}.av2 i{font-style:normal;opacity:.6}
+.adel{border:0;background:none;color:var(--red);font-size:calc(13px*var(--tf,1));padding:8px 0 0}.audit-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:calc(13px*var(--tf,1));color:var(--mut)}
+.linked{margin-top:14px;border-top:.5px solid var(--line);padding-top:10px;font-size:calc(13px*var(--tf,1))}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
 /* beheer */
-.a-head{margin:6px 0 12px}.a-head h2{font-size:30px;font-weight:850;letter-spacing:-.045em}.a-head p{margin:4px 0 0;font-size:14px}
+.a-head{margin:6px 0 12px}.a-head h2{font-size:calc(30px*var(--tf,1));font-weight:850;letter-spacing:-.045em}.a-head p{margin:4px 0 0;font-size:calc(14px*var(--tf,1))}
 .agroup{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px}
 .arow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:0;border-bottom:.5px solid var(--line);background:transparent;color:var(--ink);text-align:left}.arow:last-child{border-bottom:0}.arow.static{cursor:default}.arow.dim{opacity:.5}
-.aic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}.aic svg{width:20px;height:20px}.at{flex:1;min-width:0;display:flex;flex-direction:column}.at b{font-size:15.5px;overflow-wrap:anywhere}.at small{font-size:12px;color:var(--mut);line-height:1.35}.arow>.ic{color:var(--mut);opacity:.6}.bal{font-size:18px;color:var(--green)}
-.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--row)}.swrow span{display:flex;flex-direction:column}.swrow small{font-size:12px;color:var(--mut)}.swrow input{position:absolute;opacity:0;pointer-events:none}
+.aic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}.aic svg{width:20px;height:20px}.at{flex:1;min-width:0;display:flex;flex-direction:column}.at b{font-size:calc(15.5px*var(--tf,1));overflow-wrap:anywhere}.at small{font-size:calc(13px*var(--tf,1));color:var(--mut);line-height:1.35}.arow>.ic{color:var(--mut);opacity:.6}.bal{font-size:calc(18px*var(--tf,1));color:var(--green)}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--row)}.swrow span{display:flex;flex-direction:column}.swrow small{font-size:calc(13px*var(--tf,1));color:var(--mut)}.swrow input{position:absolute;opacity:0;pointer-events:none}
 .sw{flex:none;position:relative;width:51px;height:31px;border-radius:16px;background:var(--row2);transition:.2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:.2s}.swrow input:checked+.sw{background:var(--thu)}html[data-theme=dark] .swrow input:checked+.sw:after{background:#1d3a05}.swrow input:checked+.sw:after{transform:translateX(20px)}
 @media(min-width:700px){body{background:var(--bg)}.dtabs{padding-left:calc(16px)}}
-@media(max-width:360px){.pbtn{font-size:15px}.pb{padding:5px 8px}.actions .btn{font-size:14px;padding:0 10px}.logo{font-size:22px}.login-roles{gap:6px}}
+@media(max-width:360px){.pbtn{font-size:calc(15px*var(--tf,1))}.pb{padding:5px 8px}.actions .btn{font-size:calc(14px*var(--tf,1));padding:0 10px}.logo{font-size:22px}.login-roles{gap:6px}}
 @media(max-height:760px) and (max-width:480px){.prow,.pbtn{min-height:41px}.plist{gap:5px}:root{--topgap:16px}}
 
 /* ---- Extra sessies ---- */
 :root{--ex:#6B4FE0;--ex-soft:rgba(107,79,224,.13)}
 html[data-theme=dark]{--ex:#A593FF;--ex-soft:rgba(165,147,255,.18)}
 .dtab.add{gap:1px;border:1.5px dashed color-mix(in srgb,var(--ex) 70%,transparent);background:transparent;box-shadow:none;color:var(--ex)}
-.dtab.add .ic{width:24px;height:24px}.dtab.add b{font-size:14px;letter-spacing:-.01em;color:var(--ex)}.dtab.add em{color:var(--ex);opacity:.85}
+.dtab.add .ic{width:24px;height:24px}.dtab.add b{font-size:calc(14px*var(--tf,1));letter-spacing:-.01em;color:var(--ex)}.dtab.add em{color:var(--ex);opacity:.85}
 .dtab.extra:not(.active){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ex) 55%,transparent)}
 .dtab.extra:not(.active) i,.dtab.extra:not(.active) b,.dtab.extra:not(.active) em{color:var(--ex)}
 .dtab.extra.active{background:var(--ex);box-shadow:0 5px 14px color-mix(in srgb,var(--ex) 38%,transparent)}
 .extra-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--ex-soft);color:var(--ex)}
-.extra-banner .xt{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.extra-banner .xt small{font-size:12px;font-weight:500;opacity:.92}
-.xlink{flex:none;border:0;background:none;color:var(--ex);font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:36px}
+.extra-banner .xt{display:flex;flex-direction:column;min-width:0;font-size:calc(14px*var(--tf,1));line-height:1.25;overflow-wrap:anywhere}.extra-banner .xt small{font-size:calc(13px*var(--tf,1));font-weight:500;opacity:.92}
+.xlink{flex:none;border:0;background:none;color:var(--ex);font-weight:700;font-size:calc(13px*var(--tf,1));text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:36px}
 .pill.ex{background:var(--ex-soft);color:var(--ex)}.xtag{color:var(--ex);font-weight:800}.htile.extra span{background:var(--ex)}.htile.extra b{color:var(--ex)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}
 input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:left;-webkit-appearance:none;appearance:none;min-height:46px}
@@ -221,49 +228,49 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
 .dtab.nofull:not(.active) .ds{color:var(--amber)}
 .dtabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 8px,#000 20px);mask-image:linear-gradient(90deg,transparent 0,transparent 8px,#000 20px)}
 .full-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:12px}
-.full-banner .ft{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.full-banner .ft small{font-size:12px;font-weight:500;opacity:.92}
+.full-banner .ft{display:flex;flex-direction:column;min-width:0;font-size:calc(14px*var(--tf,1));line-height:1.25;overflow-wrap:anywhere}.full-banner .ft small{font-size:calc(13px*var(--tf,1));font-weight:500;opacity:.92}
 .full-banner.info{background:var(--row);color:var(--mut)}.full-banner.info .ft b{color:var(--ink);font-weight:650}
 .full-banner.warn{background:var(--amber-soft);color:var(--amber)}.full-banner.ok{background:var(--green-soft);color:var(--green)}
 .full-banner .xlink{color:inherit}
 .attn{display:grid;gap:6px;margin:0 0 10px}
 .arow2{display:flex;align-items:center;gap:2px;background:var(--amber-soft);color:var(--amber);border-radius:14px;padding-right:4px}
-.arow2 .atxt{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;padding:10px 12px;border:0;background:none;color:inherit;font-size:14px;line-height:1.25}.arow2 .atxt small{font-size:12px;font-weight:500;opacity:.95}
+.arow2 .atxt{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;padding:10px 12px;border:0;background:none;color:inherit;font-size:calc(14px*var(--tf,1));line-height:1.25}.arow2 .atxt small{font-size:calc(13px*var(--tf,1));font-weight:500;opacity:.95}
 .arow2 .adis{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;opacity:.8}
-.hok{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700}
-.whochips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.whochips span{padding:7px 11px;border-radius:99px;background:var(--row);font-size:14px;font-weight:650}.whochips small{font-weight:500;color:var(--mut)}
+.hok{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:calc(13px*var(--tf,1));font-weight:700}
+.whochips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.whochips span{padding:7px 11px;border-radius:99px;background:var(--row);font-size:calc(14px*var(--tf,1));font-weight:650}.whochips small{font-weight:500;color:var(--mut)}
 .share-export-card .full-banner{display:none}
 
 /* ---- Baan, spelvorm, tijdkiezers ---- */
-.court-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:800;letter-spacing:.01em;margin-left:2px}
+.court-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:calc(13px*var(--tf,1));font-weight:800;letter-spacing:.01em;margin-left:2px}
 .court-chip[hidden]{display:none}
 .share-export-card .court-chip{background:rgba(255,255,255,.22)!important;color:#fff!important}
 .time{flex-wrap:wrap}
 .court{position:relative;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .court::-webkit-scrollbar{display:none}
-.cp{flex:0 0 46px;height:46px;border:0;border-radius:12px;background:var(--row);color:var(--ink);font-size:17px;font-weight:750;display:grid;place-items:center;scroll-snap-align:center;box-shadow:inset 0 0 0 .5px var(--line)}
-.cp.none{flex:0 0 auto;padding:0 14px;font-size:14px;font-weight:650;color:var(--mut)}
+.cp{flex:0 0 46px;height:46px;border:0;border-radius:12px;background:var(--row);color:var(--ink);font-size:calc(17px*var(--tf,1));font-weight:750;display:grid;place-items:center;scroll-snap-align:center;box-shadow:inset 0 0 0 .5px var(--line)}
+.cp.none{flex:0 0 auto;padding:0 14px;font-size:calc(14px*var(--tf,1));font-weight:650;color:var(--mut)}
 .cp.on{background:var(--fill);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--fill) 35%,transparent)}
 .opt{text-transform:none;letter-spacing:0;font-weight:500}
-.seg button small{font-size:11px;font-weight:500;opacity:.85;margin-left:2px}
+.seg button small{font-size:calc(12px*var(--tf,1));font-weight:500;opacity:.85;margin-left:2px}
 .two select.fld{min-height:46px}
 
 /* ---- Sessie afgelasten: eigen blok, los van credits ---- */
 .sess-acts{margin:20px 0 6px}
-.sa-h{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 6px 7px}
+.sa-h{font-size:calc(13px*var(--tf,1));font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 6px 7px}
 .sa-card{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .sa-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:none;text-align:left;color:var(--red)}
 .sa-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(216,60,71,.13);color:var(--red)}.sa-ic .ic{width:20px;height:20px}
-.sa-t{display:flex;flex-direction:column;min-width:0}.sa-t b{font-size:16px;font-weight:650;color:var(--red)}.sa-t small{font-size:12.5px;font-weight:500;color:var(--mut);line-height:1.3}
+.sa-t{display:flex;flex-direction:column;min-width:0}.sa-t b{font-size:calc(16px*var(--tf,1));font-weight:650;color:var(--red)}.sa-t small{font-size:calc(13px*var(--tf,1));font-weight:500;color:var(--mut);line-height:1.3}
 .sess-acts.is-off .sa-row{color:var(--green)}.sess-acts.is-off .sa-ic{background:var(--green-soft);color:var(--green)}.sess-acts.is-off .sa-t b{color:var(--green)}
 .btn.danger-solid{background:var(--red);color:#fff}
 html[data-theme=dark] .btn.danger-solid{background:#E0434F}
-.cx-list{margin:8px 0 6px;padding:0 0 0 20px;color:var(--mut);font-size:14.5px;line-height:1.55}.cx-list li{margin:2px 0}
+.cx-list{margin:8px 0 6px;padding:0 0 0 20px;color:var(--mut);font-size:calc(14.5px*var(--tf,1));line-height:1.55}.cx-list li{margin:2px 0}
 
 /* ---- Extra-rij: paars veld (4/5) + rode afgelast-knop (1/5) ---- */
 .extra-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 10px;align-items:stretch}
 .extra-row.has-act{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
 .extra-row .extra-banner{margin:0}
-.extra-act{border:0;border-radius:12px;background:rgba(216,60,71,.14);color:var(--red);font-size:clamp(9px,2.8vw,11.5px);font-weight:750;letter-spacing:-.03em;line-height:1.15;padding:6px 0;text-align:center;display:flex;align-items:center;justify-content:center;overflow-wrap:normal;word-break:normal;hyphens:none}
+.extra-act{border:0;border-radius:12px;background:rgba(216,60,71,.14);color:var(--red);font-size:calc(clamp(9px,2.8vw,11.5px)*var(--tf,1));font-weight:750;letter-spacing:-.03em;line-height:1.15;padding:6px 0;text-align:center;display:flex;align-items:center;justify-content:center;overflow-wrap:normal;word-break:normal;hyphens:none}
 .extra-act[hidden]{display:none}
 .extra-act.is-off{background:var(--green-soft);color:var(--green)}
 .occline b.over{color:var(--amber)}
@@ -273,7 +280,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 /* ---- Merk, trek-om-te-verversen, achtergrondbeheer ---- */
 .logo #brandA{color:var(--ink)}
 #ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:150;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-44px)}
-.ptr-pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0 0 .5px var(--line),0 6px 18px rgba(0,0,0,.14);font-size:12.5px;font-weight:650;color:var(--mut)}
+.ptr-pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0 0 .5px var(--line),0 6px 18px rgba(0,0,0,.14);font-size:calc(13px*var(--tf,1));font-weight:650;color:var(--mut)}
 .ptr-pill svg{width:16px;height:16px;transition:transform .2s}.ptr-pill.ready{color:var(--acc)}.ptr-pill.ready svg{transform:rotate(180deg)}
 .ptr-ring{display:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--acc);animation:ptrspin .7s linear infinite}
 .ptr-pill.spin svg{display:none}.ptr-pill.spin .ptr-ring{display:inline-block}.ptr-pill.spin{color:var(--ink)}
@@ -303,7 +310,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #sidebar .tabbar button{flex:none;width:100%;padding:10px 2px 8px}
  #sidebar .account-footer{margin-top:auto;flex-direction:column;align-items:center;gap:2px;padding:10px 0 0;border-top:.5px solid var(--line);text-align:center}
  #sidebar .account-footer .sep,#sidebar #footerRole{display:none}
- #sidebar .account-footer button{padding:6px 2px;font-size:11px}
+ #sidebar .account-footer button{padding:6px 2px;font-size:calc(12px*var(--tf,1))}
  #sidebar .os-panel{display:flex;flex-direction:column;align-items:center}
  .sb-theme{display:flex;justify-content:center;padding:4px 0 8px}
  #sidebar .theme-switch{transform:scale(.86)}
@@ -341,7 +348,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  .a-nav{position:sticky;top:24px;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
  .anav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;cursor:pointer;color:var(--ink)}
  .anav-item .aic{width:32px;height:32px}
- .anav-item .at b{font-size:14.5px}.anav-item .at small{display:none}
+ .anav-item .at b{font-size:calc(14.5px*var(--tf,1))}.anav-item .at small{display:none}
  .anav-item.on{background:var(--acc-soft);color:var(--acc)}.anav-item.on .at b{color:var(--acc)}
  .a-pane{min-width:0;max-width:860px}
  .a-pane .a-head{margin-top:0}
@@ -372,16 +379,16 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #sidebar{padding:calc(env(safe-area-inset-top,0px) + 28px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
  #sidebar .top{padding:0 10px 26px}
  #sidebar .logo{font-size:31px;line-height:.98;text-align:left;letter-spacing:-.045em}
- #sidebar .sublogo{display:block;margin-top:10px;font-size:12px;line-height:1.35}
- #sidebar .tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:15px;border-radius:12px}
+ #sidebar .sublogo{display:block;margin-top:10px;font-size:calc(13px*var(--tf,1));line-height:1.35}
+ #sidebar .tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:calc(15px*var(--tf,1));border-radius:12px}
  #sidebar .tabbar button svg{width:22px;height:22px}
  #sidebar .audit-today-badge{position:static;margin:0 0 0 auto;border:0;box-sizing:border-box}
  #sidebar .account-footer{align-items:stretch;gap:0;padding:12px 0 0;text-align:left;justify-content:flex-start}
- #sidebar #footerRole{display:block;padding:2px 10px 8px;font-size:12px}
- #sidebar .account-footer button{padding:8px 10px;font-size:13px;text-align:left}
+ #sidebar #footerRole{display:block;padding:2px 10px 8px;font-size:calc(13px*var(--tf,1))}
+ #sidebar .account-footer button{padding:8px 10px;font-size:calc(13px*var(--tf,1));text-align:left}
  #sidebar .os-panel{align-items:stretch}
  .sb-theme{justify-content:space-between;align-items:center;padding:2px 10px 10px}
- .sb-theme>span{display:inline;font-size:13px;font-weight:600;color:var(--mut)}
+ .sb-theme>span{display:inline;font-size:calc(13px*var(--tf,1));font-weight:600;color:var(--mut)}
  #sidebar .theme-switch{transform:none}
 
 
@@ -406,20 +413,20 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  /* Profielfoto naast de naam, nummer als bolletje op de foto */
  .plist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
  .plist .prow{border-radius:16px}
- .plist .pbtn{grid-template-columns:50px minmax(0,1fr) auto;gap:12px;min-height:62px;padding:0 12px 0 8px;font-size:17px}
+ .plist .pbtn{grid-template-columns:50px minmax(0,1fr) auto;gap:12px;min-height:62px;padding:0 12px 0 8px;font-size:calc(17px*var(--tf,1))}
  .prow.guest .pbtn{padding-right:4px}
- .plist .pav{display:grid;grid-column:1;grid-row:1;align-self:center;justify-self:start;width:46px;height:46px;border-radius:50%;overflow:hidden;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:16px;letter-spacing:-.02em}
+ .plist .pav{display:grid;grid-column:1;grid-row:1;align-self:center;justify-self:start;width:46px;height:46px;border-radius:50%;overflow:hidden;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:calc(16px*var(--tf,1));letter-spacing:-.02em}
  .plist .pav img{width:100%;height:100%;object-fit:cover;display:block}
  .plist .pav.g{background:var(--row2);color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--line2)}
  .plist .prow.in .pav{box-shadow:0 0 0 2.5px var(--thu)}
  .plist .prow.res .pav{box-shadow:0 0 0 2.5px var(--amber)}
- .plist .pn{grid-column:1;grid-row:1;align-self:center;justify-self:start;z-index:2;width:20px;height:20px;font-size:11px;font-weight:850;transform:translate(-4px,-17px);box-shadow:0 0 0 2px var(--row)}
+ .plist .pn{grid-column:1;grid-row:1;align-self:center;justify-self:start;z-index:2;width:20px;height:20px;font-size:calc(12px*var(--tf,1));font-weight:850;transform:translate(-4px,-17px);box-shadow:0 0 0 2px var(--row)}
  .plist .prow.in .pn{background:var(--thu);color:var(--on-thu)}
  .plist .prow.res .pn{background:var(--amber);color:#fff}
  .plist .pn.ring{display:none}
  .plist .pname{grid-column:2;grid-row:1}
  .plist .pb,.plist .pbtn>.pb{grid-column:3;grid-row:1}
- .pname small.cr{font-size:12.5px;margin-left:8px}
+ .pname small.cr{font-size:calc(13px*var(--tf,1));margin-left:8px}
  .gx{width:38px;height:44px;margin-right:0}
  .plist .pb.res .ic{display:none}
  .plist .prow.guest .pbtn{grid-template-columns:46px minmax(0,1fr) auto;gap:10px;padding:0 4px 0 8px}
@@ -443,10 +450,10 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #week .dates{grid-area:dates}#week #attn{grid-area:attn}#week #lockNote{grid-area:lock}#week #sessionCard{grid-area:sess}#week .pcard{grid-area:list}#week #matchBox{grid-area:match}#week #status{grid-area:stat}
  #week #sessionCard,#week .pcard{align-self:stretch;margin-bottom:12px;display:flex;flex-direction:column}
  #sessionCard .session-summary{margin-bottom:16px}
- #sessionCard .date-title{font-size:38px;line-height:1.05}
- #sessionCard .time{font-size:15px;margin-top:6px}
+ #sessionCard .date-title{font-size:calc(38px*var(--tf,1));line-height:1.05}
+ #sessionCard .time{font-size:calc(15px*var(--tf,1));margin-top:6px}
  #sessionCard .mode-switch{margin-top:auto;min-height:58px}
- #sessionCard .mode-switch button{font-size:16px}
+ #sessionCard .mode-switch button{font-size:calc(16px*var(--tf,1))}
  #week .pcard .note-actions{margin-top:auto;padding-top:14px}
  #week .pcard .quip{margin-top:12px}
 }
@@ -456,14 +463,14 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 @media (min-width:1280px) and (min-height:500px){
  #sessionCard .sess-occ{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;flex:1 1 auto;min-height:120px;margin:4px 0 16px;padding:18px 16px;border-radius:16px;background:var(--row)}
  .so-top{display:flex;align-items:baseline;gap:8px;line-height:1}
- .so-top b{font-size:60px;font-weight:850;letter-spacing:-.05em;color:var(--ink)}
- .so-of{font-size:26px;font-weight:700;color:var(--mut)}
+ .so-top b{font-size:calc(60px*var(--tf,1));font-weight:850;letter-spacing:-.05em;color:var(--ink)}
+ .so-of{font-size:calc(26px*var(--tf,1));font-weight:700;color:var(--mut)}
  .sess-occ.full .so-top b{color:var(--thu)}.sess-occ.over .so-top b{color:var(--amber)}
- .so-lab{margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+ .so-lab{margin-top:6px;font-size:calc(13px*var(--tf,1));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
  .so-bar{display:flex;gap:6px;width:100%;max-width:260px;margin:16px 0 12px}
  .so-bar i{flex:1;height:8px;border-radius:99px;background:var(--row2)}
  .so-bar i.on{background:var(--thu)}.sess-occ.over .so-bar i.on{background:var(--amber)}
- .so-sub{font-size:14px;font-weight:650;color:var(--ink)}
+ .so-sub{font-size:calc(14px*var(--tf,1));font-weight:650;color:var(--ink)}
 }
 /* ---- Archief: kop met tabs, filterbalk ---- */
 @media (min-width:800px) and (min-height:500px){
@@ -472,9 +479,9 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #view-history>.archive-tabs{grid-column:2;grid-row:1;margin:0 0 18px}
  #view-history>#historyFilters,#view-history>#historyList,#view-history>#auditPanel{grid-column:1/-1}
  .archive-tabs{display:inline-flex;gap:4px;padding:5px;max-width:none;background:var(--panel);border-radius:18px;box-shadow:0 0 0 .5px var(--line2),0 2px 8px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
- .archive-tabs .archive-tab{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px 0 16px;border-radius:13px;font-size:15px;font-weight:700;color:var(--mut);white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+ .archive-tabs .archive-tab{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px 0 16px;border-radius:13px;font-size:calc(15px*var(--tf,1));font-weight:700;color:var(--mut);white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
  .archive-tabs .atic{display:block;flex:none;width:19px;height:19px}
- .archive-tabs .atcnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:11px;font-style:normal;font-size:12px;font-weight:800;line-height:1;background:var(--row2);color:var(--ink)}
+ .archive-tabs .atcnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:11px;font-style:normal;font-size:calc(13px*var(--tf,1));font-weight:800;line-height:1;background:var(--row2);color:var(--ink)}
  .archive-tabs .atcnt:empty{display:none}
  .archive-tabs .archive-tab.active{background:var(--fill);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--fill) 40%,transparent)}
  .archive-tabs .archive-tab.active .atcnt{background:rgba(255,255,255,.26);color:#fff}
@@ -487,6 +494,67 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 @media (hover:hover) and (min-width:800px) and (min-height:500px){
  .archive-tabs .archive-tab:not(.active):hover{background:var(--row);color:var(--ink)}
 }
+
+/* ================= Ronde 4: tikvlakken, tekstgrootte, update-balk ================= */
+:root{--mut:#5A6270}html[data-theme=dark]{--mut:#A0A7B4}
+html,body{max-width:100%;overflow-x:hidden}
+.btn.small,.xlink{min-height:44px}
+.sheet-x,.gx,.arow2 .adis,.bio-edit,.dnav button{width:44px;height:44px}
+.seg button{min-height:44px}
+.theme-switch::after{content:"";position:absolute;inset:-7px -5px}
+.prow,.pbtn{min-height:48px}
+.tabbar button{min-height:54px}
+.account-footer button:not(.theme-switch){min-height:44px;padding:8px 6px}
+.login-role small{overflow-wrap:anywhere}
+.app-ver{font-size:calc(12px*var(--tf,1));color:var(--mut)}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
+.upd-bar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--fill);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:calc(14.5px*var(--tf,1));font-weight:650}
+.upd-bar[hidden]{display:none}.upd-bar .btn{background:#fff;color:var(--fill);flex:none}
+.dtab,.dtab.add{height:auto;min-height:75px;padding:6px 4px}
+.dtab{flex:0 0 auto;min-width:73px}.dtab.add{flex:0 0 auto;min-width:68px}
+.dtab em,.dtab i{white-space:nowrap}
+.dbadge,.audit-today-badge{height:auto;min-height:20px;line-height:1.1;padding:1px 5px}
+.full-banner{flex-wrap:wrap}.full-banner .ft{flex:1 1 140px}
+.ts-seg button{min-height:52px;font-size:calc(16px*var(--tf,1))}
+@media (min-width:800px) and (min-height:500px){.upd-bar{left:calc(50% + var(--sb)/2)}}
+html[data-ts=l]{--tf:1.15}html[data-ts=xl]{--tf:1.3}
+
+/* ================= Ronde 5: inloggen met sms-code, eigen account ================= */
+.login-roles.four{grid-template-columns:1fr 1fr}
+#smsFlow{text-align:center}#smsFlow[hidden]{display:none}
+.sms-hi{font-size:calc(21px*var(--tf,1));font-weight:800;letter-spacing:-.02em;margin:2px 0 10px}
+.sms-names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sms-name{min-height:62px;padding:10px;border-radius:16px;background:var(--row);border:1.5px solid transparent;color:var(--ink);font-size:calc(19px*var(--tf,1));font-weight:800;overflow-wrap:anywhere}
+.sms-name:hover,.sms-name:focus-visible{border-color:var(--fill)}
+input.sms-code{width:100%;text-align:center;font-size:calc(40px*var(--tf,1))!important;letter-spacing:.3em;font-weight:850;min-height:76px;padding:12px 8px 12px calc(8px + .3em);font-variant-numeric:tabular-nums;margin:6px 0 12px}
+.sms-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.sms-links button{background:none;border:0;color:var(--acc);font-weight:700;min-height:44px;padding:8px 12px;text-decoration:underline;font-size:calc(15px*var(--tf,1))}
+.sms-links button:disabled{color:var(--mut);text-decoration:none}
+.me-act{margin:0 0 10px;min-height:56px;font-size:calc(18px*var(--tf,1))}.me-act[hidden]{display:none}
+.prow.mine .pname::after{content:" \00B7  jij";font-weight:650;color:var(--mut)}
+.prow.mine .pbtn{box-shadow:inset 0 0 0 2px var(--fill)}
+.prow.locked .pbtn{cursor:default}
+.sms-chip{display:inline-flex;align-items:center;gap:8px;font-weight:800}.sms-chip i{width:12px;height:12px;border-radius:50%;background:var(--green)}.sms-chip.bad{color:var(--red)}.sms-chip.bad i{background:var(--red)}.sms-chip.warn{color:var(--amber)}.sms-chip.warn i{background:var(--amber)}
+
+/* ================= Ronde 6: naam + wachtwoord, persoonlijke code, herstel ================= */
+.login-roles.four{grid-template-columns:1fr 1fr}
+#pwFlow,#recoverFlow{text-align:center}#pwFlow[hidden],#recoverFlow[hidden]{display:none}
+#pwFlow .lbl,#recoverFlow .lbl{display:block;text-align:left;margin:10px 2px 4px}
+#pwFlow .fld,#recoverFlow .fld{min-height:52px;margin-bottom:6px}
+#pwFlow .btn.wide,#recoverFlow .btn.wide{margin-top:8px;min-height:52px}
+.pw-wrap{position:relative;margin-bottom:6px}.pw-wrap .fld{padding-right:88px;margin:0}
+.pw-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-height:44px;min-width:70px;border:0;background:none;color:var(--acc);font-weight:750;font-size:calc(15px*var(--tf,1));text-decoration:underline}
+.pw-note{margin-top:14px}
+.pw-hint{font-size:calc(13.5px*var(--tf,1));color:var(--mut);text-align:left;margin:2px 2px 8px;line-height:1.4}
+.pw-ok{padding:12px 14px;border-radius:14px;background:var(--green-soft);color:var(--green);font-weight:650;text-align:left;margin:10px 0;line-height:1.4}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.pinbox{font-size:calc(46px*var(--tf,1));font-weight:850;letter-spacing:.16em;text-align:center;padding:16px 8px 16px calc(8px + .16em);border-radius:16px;background:var(--row);margin:12px 0;font-variant-numeric:tabular-nums}
+.login-card.in-flow .login-roles,.login-card.in-flow>h1,.login-card.in-flow>h1+p{display:none}
+.login-card.in-flow{padding-top:22px}
+#pwFlow .sms-hi,#recoverFlow .sms-hi{font-size:calc(23px*var(--tf,1));font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:8px 0 10px;line-height:1.2}
+#pwFlow .mut,#recoverFlow .mut{font-size:calc(15.5px*var(--tf,1));line-height:1.45}
+.arow.acc{flex-wrap:wrap;align-items:flex-start;row-gap:10px}.arow.acc .at{flex:1 1 100%;min-width:0}.arow.acc .at small{display:block;overflow-wrap:anywhere;line-height:1.45}.arow.acc .btn{flex:0 0 auto}
+#acAll{margin:4px 0 12px}
 </style>
 </head>
 <body>
@@ -496,11 +564,40 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
   <div class="login-brand"><svg class="login-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="9" stroke="currentColor" stroke-width="2.6"/><path d="M14 8v24M20 6v28M26 8v24M8 15h24M7 22h26M10 29h20" stroke="currentColor" stroke-width="1.4"/><circle cx="32" cy="31" r="5" fill="#B9F43D" stroke="white" stroke-width="1.5"/></svg><span><span id="lbA">PADEL</span> <b id="lbB">THURSDAY</b></span></div>
   <h1>Welkom terug!</h1><p>Kies je account om verder te gaan.</p>
   <div class="login-roles" aria-label="Kies account">
+   <button type="button" class="login-role" data-login-role="speler" aria-pressed="false" hidden><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="22" r="11" stroke="currentColor" stroke-width="3"/><path d="M12 56c2-12 10-18 20-18s18 6 20 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><strong>Ik ben…</strong><small>Met je eigen wachtwoord</small></button>
    <button type="button" class="login-role" data-login-role="erik" aria-pressed="false"><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="m32 5 22 9v16c0 15-9 24-22 29C19 54 10 45 10 30V14L32 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m22 31 7 7 14-16" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Admin</strong><small>Beheer</small></button>
    <button type="button" class="login-role" data-login-role="padel" aria-pressed="true"><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="18" y="6" width="30" height="39" rx="15" transform="rotate(22 33 25)" stroke="currentColor" stroke-width="3"/><path d="M22 17l20 8M19 25l25 8M20 34l19 7M30 9l-9 31M39 11l-9 32M29 43l-9 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="49" r="9" fill="#A7F432" stroke="currentColor" stroke-width="2"/></svg></span><strong>Padel</strong><small>Groepsaccount</small></button>
    <button type="button" class="login-role" data-login-role="gast" aria-pressed="false"><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M7 32s9-16 25-16 25 16 25 16-9 16-25 16S7 32 7 32Z" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><strong>Gast</strong><small>Alleen kijken</small></button>
   </div>
   <form id="loginForm"><input id="loginUsername" type="hidden" autocomplete="username"><label class="sr" for="loginPassword">Wachtwoord voor <span id="selectedRoleName">je account</span></label><input id="loginPassword" class="fld" type="password" autocomplete="current-password" placeholder="Wachtwoord" required><button id="loginBtn" type="submit" class="btn primary wide" disabled>Kies eerst een account</button></form>
+  <div id="pwFlow" hidden>
+   <div id="pwStepName"><p class="sms-hi">Wie ben je?</p><div id="pwNames" class="sms-names"></div><p class="mut small pw-note">Voor het eerst hier? Vraag Erik om je persoonlijke code.</p></div>
+   <div id="pwStepPass" hidden><p class="sms-hi" id="pwHello">Hoi!</p>
+    <form id="pwForm"><input id="pwUser" class="sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true"><label class="sr" for="pwPass">Wachtwoord</label>
+     <div class="pw-wrap"><input id="pwPass" class="fld" type="password" name="password" autocomplete="current-password" placeholder="Je wachtwoord" required><button type="button" class="pw-eye" data-eye="pwPass" aria-label="Wachtwoord tonen">Toon</button></div>
+     <button id="pwGo" type="submit" class="btn primary wide">Inloggen</button></form>
+    <div class="sms-links"><button type="button" id="pwForgot">Wachtwoord vergeten?</button><button type="button" id="pwHaveCode">Ik heb een nieuwe code van Erik</button><button type="button" data-pw-back>Ik ben iemand anders</button></div></div>
+   <div id="pwStepCode" hidden><p class="sms-hi" id="pwCodeHi">Hoi!</p><p class="mut">Vul de persoonlijke code in die je van Erik hebt gekregen.</p>
+    <label class="sr" for="pwCode">Code van 4 cijfers</label><input id="pwCode" class="fld sms-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="&bull;&bull;&bull;&bull;">
+    <button id="pwCodeGo" type="button" class="btn primary wide" disabled>Verder</button>
+    <div class="sms-links"><button type="button" id="pwHavePw">Ik heb al een wachtwoord</button><button type="button" data-pw-back>Ik ben iemand anders</button></div></div>
+   <div id="pwStepSetup" hidden><p class="sms-hi" id="pwSetupHi">Welkom!</p><p class="mut" id="pwSetupTxt"></p>
+    <form id="pwSetupForm" novalidate><input id="pwUser2" class="sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
+     <label class="lbl" for="suMail">Je e-mailadres</label><input id="suMail" class="fld" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl">
+     <label class="lbl" for="suMail2">Je e-mailadres nog een keer</label><input id="suMail2" class="fld" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl">
+     <p class="pw-hint">Dit adres gebruiken we alleen om je een nieuw wachtwoord te kunnen sturen als je het vergeet.</p>
+     <label class="lbl" for="suPass">Kies een wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="suPass" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="suPass" aria-label="Wachtwoord tonen">Toon</button></div>
+     <label class="lbl" for="suPass2">Je wachtwoord nog een keer</label><input id="suPass2" class="fld" type="password" autocomplete="new-password">
+     <button id="suGo" type="submit" class="btn primary wide">Account maken</button></form></div>
+   <div id="pwStepForgot" hidden><p class="sms-hi" id="pwForgotHi">Wachtwoord vergeten?</p><p class="mut" id="pwForgotTxt">We sturen een mail naar het e-mailadres dat je bij het aanmaken van je account hebt ingevuld. Daarin staat een link om een nieuw wachtwoord te kiezen.</p>
+    <div id="pwForgotOk" class="pw-ok" hidden></div>
+    <button id="pwMail" type="button" class="btn primary wide">Stuur mij een mail</button>
+    <div class="sms-links"><button type="button" id="pwForgotBack">Terug</button></div></div>
+  </div>
+  <div id="recoverFlow" hidden><p class="sms-hi">Kies een nieuw wachtwoord</p><p class="mut" id="rcTxt">Dit wachtwoord gebruik je voortaan om in te loggen.</p>
+   <form id="rcForm" novalidate><label class="lbl" for="rcPass">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="rcPass" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="rcPass" aria-label="Wachtwoord tonen">Toon</button></div>
+    <label class="lbl" for="rcPass2">Nog een keer</label><input id="rcPass2" class="fld" type="password" autocomplete="new-password">
+    <button id="rcGo" type="submit" class="btn primary wide">Opslaan en inloggen</button></form></div>
   <div id="loginError" class="login-error" role="alert"></div>
   <div class="login-foot" id="loginTag">Serieuze sport. Twijfelachtige techniek.</div>
  </div>
@@ -525,6 +622,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
    <div id="lockNote" class="locked-note" hidden>Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.</div>
    <div class="card pcard">
     <div class="ph"><div><h2>Wie doet mee?</h2><p class="occline"><span id="occ"></span><span id="pips" class="pips"></span></p></div><button id="guestBtn" class="btn small gbtn" type="button">+ Gast</button></div>
+    <button type="button" id="meAct" class="btn wide me-act" hidden></button>
     <ul id="plist" class="plist loading" aria-label="Spelers"></ul>
     <div id="quip" class="quip" aria-live="polite"></div>
     <div class="actions note-actions"><button id="noteBtn" class="btn tint" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/></svg><span>Opmerking</span></button><button id="copyPlayers" class="btn wa" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>WhatsApp</span></button></div>
@@ -555,7 +653,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
   </section>
   <section id="view-admin" class="view"><div id="adminBody"></div></section>
  </main>
- <footer class="account-footer"><span id="footerRole">Groepsaccount</span><span class="sep" aria-hidden="true">·</span><span id="osPanel" class="os-panel hidden"><button type="button" id="osButton" disabled>Meldingen</button><small id="osStatus" role="status"></small></span><button id="logoutBtn" class="footer-logout" type="button">Uitloggen</button><button id="osDiagnoseOpen" type="button" hidden>Controle meldingen</button></footer>
+ <footer class="account-footer"><span id="footerRole">Groepsaccount</span><span class="sep" aria-hidden="true">·</span><span id="osPanel" class="os-panel hidden"><button type="button" id="osButton" disabled>Meldingen</button><small id="osStatus" role="status"></small></span><button id="pwBtn" type="button" hidden>Wachtwoord wijzigen</button><button id="textBtn" type="button">Tekstgrootte</button><button id="privacyBtn" type="button">Privacy</button><button id="logoutBtn" class="footer-logout" type="button">Uitloggen</button><span id="appVer" class="app-ver"></span><button id="osDiagnoseOpen" type="button" hidden>Controle meldingen</button></footer>
  <nav class="tabbar" aria-label="Hoofdnavigatie">
   <button type="button" class="active" data-view="week" aria-label="Week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg><span>Week</span></button>
   <button type="button" data-view="view-players" aria-label="Spelers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.8 3.2-5.6 6.2-5.6s5.5 1.8 6.2 5.6M16 4.8a3.2 3.2 0 0 1 0 6.2M18 14.8c1.8.6 3 2.2 3.4 5"/></svg><span>Spelers</span></button>
@@ -563,6 +661,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
   <button type="button" id="adminTab" class="hidden" data-view="view-admin" aria-label="Beheer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></svg><span>Beheer</span></button>
  </nav>
 </div>
+<div id="updBar" class="upd-bar" role="status" hidden><span>Nieuwe versie beschikbaar</span><button type="button" id="updGo" class="btn small">Nu bijwerken</button></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="ptr" aria-hidden="true"><div class="ptr-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><i class="ptr-ring"></i><span id="ptrTxt">Trek om te verversen</span></div></div>
 <input id="pcPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -622,7 +721,7 @@ const ICON={
  chev:svg('<path d="m9 6 6 6-6 6"/>'),back:svg('<path d="m15 6-6 6 6 6"/>'),bell:svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20a2 2 0 0 0 4 0"/>'),
  trash:svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')
 };
-function toast(a,b){const t=$('#toast');t.innerHTML=b?`<b>${esc(a)}</b><span>${esc(b)}</span>`:`<span>${esc(a)}</span>`;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3800)}
+function toast(a,b){const t=$('#toast');t.innerHTML=b?`<b>${esc(a)}</b><span>${esc(b)}</span>`:`<span>${esc(a)}</span>`;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),5500)}
 function openSheet(title,html,mount){closeSheet();const o=document.createElement('div');o.id='sheetOv';o.className='sheet-ov';o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-grab"></div><div class="sheet-head"><h3>${esc(title)}</h3><button type="button" class="sheet-x" aria-label="Sluiten">${ICON.x}</button></div><div class="sheet-body">${html}</div></div>`;document.body.append(o);o.addEventListener('click',e=>{if(e.target===o)closeSheet()});o.querySelector('.sheet-x').onclick=closeSheet;if(mount)mount(o.querySelector('.sheet-body'),o);return o}
 function closeSheet(){$('#sheetOv')?.remove()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
@@ -703,9 +802,11 @@ async function loadSeasonBgs(){
   if(changed){curSeason='';setSeason(lastSeasonIso||today())}}
  catch(e){console.warn('Achtergronden laden:',e)}}
 /* ---------- Inloggen ---------- */
-const loginRoles={padel:'Padel',erik:'Admin',gast:'Gast'};
-function chooseLoginRole(role){if(!Object.hasOwn(loginRoles,role))return;$('#loginUsername').value=role;$$('.login-role').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loginRole===role)));$('#selectedRoleName').textContent=loginRoles[role];$('#loginPassword').placeholder='Wachtwoord voor '+loginRoles[role];$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen als '+loginRoles[role];$('#loginError').textContent='';$('#loginPassword').value=''}
-$$('.login-role').forEach(b=>b.addEventListener('click',()=>{chooseLoginRole(b.dataset.loginRole);$('#loginPassword').focus()}));
+let lp={names:[],pick:'',reg:false,token:'',busy:false,pending:''};
+const recovery=Object.assign({active:false,mode:'',token_hash:'',error:''},window.__padelRecovery||{});
+const loginRoles={padel:'Padel',erik:'Admin',gast:'Gast',speler:'Speler'};
+function chooseLoginRole(role){if(!Object.hasOwn(loginRoles,role))return;$('#loginUsername').value=role;$$('.login-role').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loginRole===role)));$('#selectedRoleName').textContent=loginRoles[role];$('#loginPassword').placeholder='Wachtwoord voor '+loginRoles[role];$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen als '+loginRoles[role];$('#loginError').textContent='';$('#loginPassword').value='';pwShow(role==='speler')}
+$$('.login-role').forEach(b=>b.addEventListener('click',()=>{chooseLoginRole(b.dataset.loginRole);if(b.dataset.loginRole!=='speler')$('#loginPassword').focus()}));
 chooseLoginRole('padel');
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();signIn()});
 async function signIn(){const username=$('#loginUsername').value.trim().toLowerCase(),password=$('#loginPassword').value;$('#loginError').textContent='';if(!username||!password){$('#loginError').textContent='Vul gebruikersnaam en wachtwoord in.';return}
@@ -714,7 +815,7 @@ async function signIn(){const username=$('#loginUsername').value.trim().toLowerC
  const reset=()=>{$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen als '+(loginRoles[username]||'account')};
  if(le||!email){reset();$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.';return}
  const {error}=await db.auth.signInWithPassword({email,password});reset();if(error)$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.'}
-async function signOut(){await db.auth.signOut()}
+async function signOut(){try{await db.auth.signOut({scope:'local'})}catch(e){console.warn(e)}try{sessionStorage.clear()}catch{}location.replace(location.pathname)}
 let ipRequestBusy=false;
 async function registerLoginIp(session){
  if(!session?.access_token||ipRequestBusy)return;ipRequestBusy=true;
@@ -853,8 +954,9 @@ async function loadSession(id){
  if(activeSession.id!==s.id)return;matchData=m;setData=sets;
  renderSession();void updateSessionNotes()}
 const badgeClass=(n,s)=>{const p=placesFor(s);return n===0?'zero':n<p?'low':n===p?'ready':'over'};
+async function fetchAllIn(table,cols,col,ids,order){const out=[];order=order||'id';for(let i=0;i<ids.length;i+=60){let off=0;while(true){const {data,error}=await db.from(table).select(cols).in(col,ids.slice(i,i+60)).order(order).range(off,off+999);if(error)return {data:out,error};out.push(...(data||[]));if(!data||data.length<1000)break;off+=1000}}return {data:out,error:null}}
 async function refreshSessionCounts(){sessionCounts={};sessions.forEach(s=>sessionCounts[s.id]=0);
- if(sessions.length){const {data,error}=await db.from('participants').select('session_id').in('session_id',sessions.map(s=>s.id)).range(0,4999);if(!error)(data||[]).forEach(p=>sessionCounts[p.session_id]=(sessionCounts[p.session_id]||0)+1)}renderTabs()}
+ if(sessions.length){const {data,error}=await fetchAllIn('participants','session_id','session_id',sessions.map(s=>s.id));if(!error)(data||[]).forEach(p=>sessionCounts[p.session_id]=(sessionCounts[p.session_id]||0)+1)}renderTabs()}
 function renderTabs(){
  const strip=$('#sessionTabs'),list=tabSessions();
  let items=[...strip.querySelectorAll('.dtab[data-id]')];
@@ -879,7 +981,7 @@ function renderList(){
   if(p.is_guest)return `<li class="prow guest ${res?'res':'in'}"><div class="pbtn static"><span class="pn">${i+1}</span><span class="pav g" aria-hidden="true">${esc(pcInitials(p.player_name))}</span><span class="pname">${esc(p.player_name)}<small>Gast${p.guest_owner?' · via '+esc(p.guest_owner):''}</small></span>${badge}</div>${edit?`<button type="button" class="gx" data-gid="${esc(p.id)}" aria-label="Gast ${esc(p.player_name)} verwijderen">${ICON.x}</button>`:''}</li>`;
   return `<li class="prow ${res?'res':'in'}"><button type="button" class="pbtn" data-name="${esc(p.player_name)}"><span class="pn">${i+1}</span><span class="pav" aria-hidden="true">${pcPhoto(p.player_name)}</span><span class="pname">${esc(p.player_name)}${creditText(p.player_name)}</span>${badge}</button></li>`}).join('');
  const rest=ACT().filter(n=>!inSet.has(n)).sort(nlSort).map(n=>`<li class="prow out"><button type="button" class="pbtn" data-name="${esc(n)}"><span class="pn ring" aria-hidden="true"></span><span class="pav" aria-hidden="true">${pcPhoto(n)}</span><span class="pname">${esc(n)}${creditText(n)}</span><span class="pb off">${ICON.minus}Af</span></button></li>`).join('');
- const l=$('#plist');l.innerHTML=head+rest;l.classList.remove('loading');l.classList.toggle('is-disabled',!edit);l.classList.toggle('readonly',isGuest)}
+ const l=$('#plist');l.innerHTML=head+rest;l.classList.remove('loading');l.classList.toggle('is-disabled',!edit);l.classList.toggle('readonly',isGuest);personalizeList(l,edit)}
 function renderSession(){
  const s=activeSession,places=placesFor(s),n=participants.length,isMatch=s.session_type==='match',reserves=Math.max(0,n-places),open=Math.max(0,places-n);
  sessionCounts[s.id]=n;$('#week').classList.toggle('match',isMatch);$('#week').classList.toggle('is-cancelled',!!s.cancelled);
@@ -902,6 +1004,7 @@ $('#plist').addEventListener('click',e=>{const x=e.target.closest('.gx');if(x){r
 const busy=new Set();
 async function afterChange(sid){invalidateCredits();await refreshSessionCounts();if(activeSession?.id===sid)await loadSession(sid)}
 async function togglePlayer(name){
+ if(currentPlayer&&name!==currentPlayer){toast('Alleen je eigen naam','Je kunt alleen jezelf aan- en afmelden.');return}
  if(!requireEdit()||busy.has(name))return;busy.add(name);
  const s=activeSession,sid=s.id,places=placesFor(s),snap=[...participants],ord=[...participants].sort(byCreated),row=participants.find(p=>p.player_name===name&&!p.is_guest);
  try{
@@ -922,11 +1025,11 @@ async function togglePlayer(name){
    if(pos>places)toast(`${name} · reserve ${pos-places}${cred}`,quip('signup_reserve',{name},name));
    else toast(`${name} · plek ${pos} van ${places}${cred}`,quip(pos===places?(s.format==='single'?'single_full':'signup_full'):'signup',{name},name));
   }
- }catch(e){console.warn(e);participants=snap;if(activeSession?.id===sid)renderSession();toast('Dat ging mis',quip('error'))}
+ }catch(e){console.warn(e);if(e&&e.code==='23505'){try{await afterChange(sid)}catch{}toast(name+' stond er al op','Een ander toestel was je net voor.')}else{participants=snap;if(activeSession?.id===sid)renderSession();toast('Dat ging mis',quip('error'))}}
  finally{busy.delete(name)}}
 function openGuestSheet(){
  if(!requireEdit())return;
- openSheet('Gast toevoegen',`<label class="lbl" for="gName">Naam van de heldhaftige gast</label><input class="fld" id="gName" maxlength="30" autocomplete="off" placeholder="Naam gast"><label class="lbl" for="gOwner">Van wie is de gast?</label><select class="fld" id="gOwner"><option value="">Kies speler</option>${ACT().sort(nlSort).map(n=>`<option>${esc(n)}</option>`).join('')}</select><p class="mut small">Een gast op een speelplek kost een credit van de speler die de gast meeneemt.</p><button type="button" class="btn primary wide" id="gSave">${ICON.plus}Gast toevoegen</button>`,b=>{b.querySelector('#gName').focus();b.querySelector('#gName').onkeydown=e=>{if(e.key==='Enter')b.querySelector('#gSave').click()};b.querySelector('#gSave').onclick=()=>addGuest(b.querySelector('#gName').value.trim(),b.querySelector('#gOwner').value)})}
+ openSheet('Gast toevoegen',`<label class="lbl" for="gName">Naam van de heldhaftige gast</label><input class="fld" id="gName" maxlength="30" autocomplete="off" placeholder="Naam gast"><label class="lbl" for="gOwner">Van wie is de gast?</label>${currentPlayer?`<select class="fld" id="gOwner" disabled><option>${esc(currentPlayer)}</option></select>`:`<select class="fld" id="gOwner"><option value="">Kies speler</option>${ACT().sort(nlSort).map(n=>`<option>${esc(n)}</option>`).join('')}</select>`}<p class="mut small">Een gast op een speelplek kost een credit van de speler die de gast meeneemt.</p><button type="button" class="btn primary wide" id="gSave">${ICON.plus}Gast toevoegen</button>`,b=>{b.querySelector('#gName').focus();b.querySelector('#gName').onkeydown=e=>{if(e.key==='Enter')b.querySelector('#gSave').click()};b.querySelector('#gSave').onclick=()=>addGuest(b.querySelector('#gName').value.trim(),b.querySelector('#gOwner').value)})}
 async function addGuest(name,owner){
  if(!requireEdit())return;if(!name)return toast('Een gast zonder naam','is wel héél mysterieus.');if(!ALL().includes(owner))return toast('Kies eerst een gastheer','Welke vaste speler neemt deze gast mee?');
  const sid=activeSession.id,snap=[...participants];closeSheet();
@@ -936,7 +1039,7 @@ async function addGuest(name,owner){
   toast(`Gast ${name} · ${pos>pl?'reserve '+(pos-pl):'plek '+pos+' van '+pl}`,quip('guest_add',{name}))}
  catch(e){console.warn(e);participants=snap;renderSession();toast('Gast toevoegen mislukt',quip('error'))}}
 async function removeGuest(id){
- if(!requireEdit())return;const g=participants.find(p=>String(p.id)===String(id));if(!g)return;const sid=activeSession.id,snap=[...participants];
+ if(!requireEdit())return;const g=participants.find(p=>String(p.id)===String(id));if(!g)return;if(currentPlayer&&g.guest_owner!==currentPlayer){toast('Niet jouw gast','Alleen de gastheer kan een gast verwijderen.');return}const sid=activeSession.id,snap=[...participants];
  participants=participants.filter(p=>p!==g);renderSession();
  try{if(!String(id).startsWith('tmp')){const {error}=await db.from('participants').delete().eq('id',id);if(error)throw error}await afterChange(sid);toast(`Gast ${g.player_name} verwijderd`,quip('guest_remove'))}
  catch(e){participants=snap;renderSession();toast('Verwijderen mislukt',quip('error'))}}
@@ -994,7 +1097,7 @@ async function fetchNote(id,kind){const {data,error}=await db.from('session_note
 function renderNoteLine(){
  const id=activeSession?.id;const t=id==null?'':(noteCache.get(noteKey(id,'day'))||'').trim();const el=$('#noteLine');
  el.hidden=!t;el.innerHTML=t?`<strong><em>Opmerking:</em></strong> <em>${esc(t)}</em>`:'';
- $('#noteBtn span').textContent=t?'Opmerking':'Opmerking';$('#noteBtn').classList.toggle('has',!!t);
+ $('#noteBtn').classList.toggle('has',!!t);
  if(matchData!==undefined&&$('#matchBox').classList.contains('show'))$('#matchReportBtn span').textContent=(noteCache.get(noteKey(id,'match'))||'')?'Wedstrijdverslag lezen of aanpassen':'Wedstrijdverslag schrijven'}
 async function updateSessionNotes(){const id=activeSession?.id;if(id==null)return;renderNoteLine();await Promise.all(['day','match'].map(k=>fetchNote(id,k)));if(activeSession?.id!==id)return;renderNoteLine()}
 function openNoteSheet(id,kind,archive=false){
@@ -1026,7 +1129,7 @@ async function sessionSharePhoto(url){if(!url)return '';const c=new AbortControl
 async function makeSessionShareFile(snap){
  if(typeof window.html2canvas!=='function')throw new Error('Afbeeldingsmodule niet geladen');
  const {card,rows,date,type,details,note,occ}=snap,photos=await Promise.all(rows.map(r=>sessionSharePhoto(r.photo)));
- const canvas=await window.html2canvas(card,{scale:2,backgroundColor:null,logging:false,onclone:async(doc,clone)=>{
+ const canvas=await window.html2canvas(card,{scale:2,backgroundColor:null,logging:false,onclone:async(doc,clone)=>{doc.documentElement.removeAttribute('data-ts');
   clone=clone||doc.querySelector('#sessionCard');clone.classList.add('share-export-card');clone.classList.toggle('is-match',type==='match');
   clone.querySelectorAll('.mode-switch,.note-actions,#cancelBanner,#fullBanner,.xlink,.extra-act').forEach(e=>e.remove());
   const nl=clone.querySelector('#noteLine');if(nl){nl.hidden=!note;nl.innerHTML=note?'<strong><em>Opmerking:</em></strong> <em>'+esc(note)+'</em>':''}
@@ -1192,12 +1295,12 @@ function lbBadges(name,stats){const x=stats[name];if(!x)return [];const all=Obje
 async function loadLeaderboard(){
  lbData=[];const {data:ss0,error:se}=await db.from('sessions').select('*').lte('session_date',today());if(se||!ss0?.length)return;
  const ss=ss0.filter(x=>!x.cancelled),ids=ss.map(x=>x.id);if(!ids.length)return;
- const {data:ps}=await db.from('participants').select('session_id,player_name,is_guest,guest_owner').in('session_id',ids).range(0,4999);
+ const {data:ps}=await fetchAllIn('participants','session_id,player_name,is_guest,guest_owner','session_id',ids);
  const dates=Object.fromEntries(ss.map(x=>[x.id,x.session_date]));
  (ps||[]).forEach(x=>{if(x.is_guest){if(ALL().includes(x.guest_owner))lbData.push({kind:'guest',date:dates[x.session_id],name:x.guest_owner})}else lbData.push({kind:'session',date:dates[x.session_id],name:x.player_name})});
  const mids=ss.filter(x=>x.session_type==='match').map(x=>x.id);
- if(mids.length){const {data:ms}=await db.from('matches').select('*').in('session_id',mids);
-  if(ms?.length){const {data:allSets}=await db.from('sets').select('*').in('match_id',ms.map(m=>m.id));
+ if(mids.length){const {data:ms}=await fetchAllIn('matches','*','session_id',mids);
+  if(ms?.length){const {data:allSets}=await fetchAllIn('sets','*','match_id',ms.map(m=>m.id));
    ms.forEach(m=>{const comp=(allSets||[]).filter(x=>x.match_id===m.id&&isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number);if(!comp.length)return;
     const teams=[[m.team1_player1,m.team1_player2],[m.team2_player1,m.team2_player2]],sets=[0,0],games=[0,0],bagels=[0,0];
     comp.forEach(x=>{const a=Number(x.team1_score),b=Number(x.team2_score);games[0]+=a;games[1]+=b;if(a>b){sets[0]++;if(b===0)bagels[0]++}else{sets[1]++;if(a===0)bagels[1]++}});
@@ -1239,7 +1342,7 @@ async function pcSave(){
 async function pcShareCard(){
  const btn=$('#pcShare');btn.disabled=true;const name=pcSelected,card=pcCurrent(),text=`${brandTitle()} | ${name} | OVR ${pcOvr(card)}\n${pcKeys.map(k=>k+' '+card[k]).join(' · ')}\n${card.position}`;
  try{if(typeof window.html2canvas!=='function')throw Error('Afbeeldingsmodule niet geladen');
-  const canvas=await window.html2canvas($('#pcCard'),{backgroundColor:'#071b42',scale:2,useCORS:true,logging:false});
+  const canvas=await window.html2canvas($('#pcCard'),{backgroundColor:'#071b42',scale:2,useCORS:true,logging:false,onclone:d=>d.documentElement.removeAttribute('data-ts')});
   const blob=await new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(Error('Afbeelding maken mislukt')),'image/png')),fn='padel-thursday-'+name.toLowerCase().replace(/[^a-z0-9-]/g,'-')+'.png',file=new File([blob],fn,{type:'image/png'});
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:brandTitle()+' - '+name,text});return}catch(e){if(e.name==='AbortError')return}}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('Kaart gedownload','Voeg de afbeelding toe in WhatsApp.')}
@@ -1250,9 +1353,9 @@ async function pcUploadPhoto(ev){
  const file=ev.target.files?.[0];ev.target.value='';if(!file)return;const name=pcSelected;
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)return toast('Kies een JPG, PNG of WebP','Maximaal 5 MB.');
  toast('Foto verwerken en uploaden…');
- try{const img=await createImageBitmap(file),cv=document.createElement('canvas'),sc=Math.min(1,700/Math.max(img.width,img.height));cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);img.close();
+ try{const img=await createImageBitmap(file),cv=document.createElement('canvas'),sc=Math.min(1,480/Math.max(img.width,img.height));cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);img.close();
   const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(Error('Foto verwerken mislukt')),'image/webp',.86)),path=name.toLowerCase()+'.webp';
-  const {error}=await db.storage.from('player-photos').upload(path,blob,{contentType:'image/webp',upsert:true,cacheControl:'60'});if(error)throw error;
+  const {error}=await db.storage.from('player-photos').upload(path,blob,{contentType:'image/webp',upsert:true,cacheControl:'86400'});if(error)throw error;
   pcPhotoUrls[name]=db.storage.from('player-photos').getPublicUrl(path).data.publicUrl+'?v='+Date.now();toast('Spelersfoto bijgewerkt','Zichtbaar voor de hele groep.');if($('#view-players').classList.contains('active'))unifiedOpen(name)}
  catch(e){console.error('Foto upload:',e);toast('Upload mislukt','Controleer de bucket player-photos en de policies.')}}
 $('#pcPhotoInput').addEventListener('change',pcUploadPhoto);
@@ -1268,7 +1371,7 @@ function bindProfileBio(name,sec){
  const edit=sec.querySelector('.bio-edit'),text=sec.querySelector('.bio-text'),form=sec.querySelector('form'),inp=form.querySelector('textarea'),stat=sec.querySelector('.bio-status'),cnt=form.querySelector('output'),cancel=form.querySelector('.bio-cancel'),submit=form.querySelector('[type=submit]');
  const show=()=>{const b=profileBioValue(name);text.textContent=b||'Nog geen stukje geschreven.';text.classList.toggle('is-empty',!b)},count=()=>{cnt.textContent=`${inp.value.length} / ${profileBioLimit}`};
  const toggle=o=>{form.hidden=!o;text.hidden=o;if(o){stat.textContent='';inp.value=profileBioValue(name);count();inp.focus()}};
- show();edit.onclick=()=>{if(!isGuest)toggle(form.hidden)};cancel.onclick=()=>toggle(false);inp.oninput=count;
+ show();if(edit)edit.onclick=()=>{if(!isGuest)toggle(form.hidden)};if(cancel)cancel.onclick=()=>toggle(false);inp.oninput=count;
  form.onsubmit=async e=>{e.preventDefault();if(submit.disabled)return;[edit,cancel,submit,inp].forEach(x=>x.disabled=true);stat.textContent='Opslaan…';let ok=false;
   try{stat.textContent=await saveProfileBio(name,inp.value.trim().slice(0,profileBioLimit));ok=true;show()}catch(er){console.warn(er);stat.textContent='Opslaan mislukt. Probeer opnieuw.'}finally{[edit,cancel,submit,inp].forEach(x=>x.disabled=false);if(ok)toggle(false)}}}
 /* ---------- Players-pagina ---------- */
@@ -1361,8 +1464,9 @@ const auditLabels={player_name:'Speler',session_date:'Sessiedatum',session_id:'S
 const auditHidden=new Set(['id','created_at','updated_at','user_id','actor_id']);
 const auditValue=v=>v===null||v===undefined||v===''?'Niet ingevuld':typeof v==='boolean'?(v?'Ja':'Nee'):Array.isArray(v)?v.map(auditValue).join(', '):typeof v==='object'?Object.values(v).map(auditValue).join(' · '):String(v);
 const eventIp=r=>String(r.actor_ip||r.ip_address||'').trim();
-const auditActorName=r=>{const ip=eventIp(r);return (ip&&auditPlayerIpLinks[ip])||'Niet gekoppeld'};
-async function loadIpMappings(){if(!isAdmin)return;const [h,l]=await Promise.all([db.from('actor_ip_history').select('actor_id,ip_address,seen_at').order('seen_at',{ascending:false}).limit(1000),db.from('player_ip_links').select('ip_address,player_name')]);auditIpHistory=h.data||[];auditPlayerIpLinks=Object.fromEntries((l.data||[]).map(r=>[String(r.ip_address),r.player_name]));renderAudit()}
+let auditPlayerByUid={};
+const auditActorName=r=>{const uid=String(r.actor_id||r.user_id||'');if(uid&&auditPlayerByUid[uid])return auditPlayerByUid[uid]+' (eigen account)';const ip=eventIp(r);return (ip&&auditPlayerIpLinks[ip])||'Niet gekoppeld'};
+async function loadIpMappings(){if(!isAdmin)return;const [h,l]=await Promise.all([db.from('actor_ip_history').select('actor_id,ip_address,seen_at').order('seen_at',{ascending:false}).limit(1000),db.from('player_ip_links').select('ip_address,player_name')]);auditIpHistory=h.data||[];auditPlayerIpLinks=Object.fromEntries((l.data||[]).map(r=>[String(r.ip_address),r.player_name]));try{const ph=await db.from('padel_phones').select('user_id,player_name');auditPlayerByUid=Object.fromEntries((ph.data||[]).filter(x=>x.user_id).map(x=>[String(x.user_id),x.player_name]))}catch{}renderAudit()}
 function assignAuditName(){
  if(!isAdmin)return;const uniq=new Map();for(const r of auditIpHistory){const ip=String(r.ip_address||'');if(ip&&!uniq.has(ip))uniq.set(ip,r)}for(const r of auditRows){const ip=eventIp(r);if(ip&&!uniq.has(ip))uniq.set(ip,{ip_address:ip,seen_at:r.created_at})}
  openSheet('IP-adres aan speler koppelen',`<p class="mut small">Selecteer een IP uit de registratiehistorie. Een speler mag meerdere IP-adressen hebben. Een IP is geen sluitend bewijs van identiteit.</p><label class="lbl">IP-adres</label><select class="fld" id="ipSel"><option value="">Selecteer IP-adres</option>${[...uniq].map(([ip,r])=>`<option value="${esc(ip)}">${esc(ip)} · ${r.seen_at?new Date(r.seen_at).toLocaleString('nl-NL'):'datum onbekend'}</option>`).join('')}</select><label class="lbl">Geregistreerde speler</label><select class="fld" id="ipPl"><option value="">Selecteer speler</option>${ALL().map(n=>`<option>${esc(n)}</option>`).join('')}</select><p class="err small" id="ipMsg"></p><button type="button" class="btn primary wide" id="ipSave">Koppelen</button><div id="ipLinked" class="linked"></div>`,b=>{
@@ -1399,7 +1503,7 @@ async function loadAudit(reset=false){
 /* ---------- Beheer (alleen admin) ---------- */
 const WIDE_Q='(min-width:800px) and (min-height:500px)',wideMQ=matchMedia(WIDE_Q);
 let adminView=null,adminSessId=null;
-const A_HOME=[['sessies','Sessies','Type, plekken, tijd en afgelasten','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z'],['spelers','Spelers','Toevoegen, hernoemen, activeren','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20c.8-4 4-6 8-6s7.2 2 8 6'],['credits','Credits','Saldo en handmatige correcties','M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z'],['aanmeldingen','Aanmeldingen','Namens iemand aan- of afmelden','M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],['teksten','Sarcastische teksten','Regels per situatie beheren','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z'],['meldingen','Meldingen','Pushstatus, toestellen en wachtrij','M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20a2 2 0 0 0 4 0'],['uiterlijk','Uiterlijk & seizoen','Naam, seizoensjaar en achtergrondfoto’s','M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 17 3 12 3ZM7.5 11.5h.01M10.5 7.5h.01M15 7.5h.01'],['instellingen','Instellingen','Plekken, tijd en credit-waarde','M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6']];
+const A_HOME=[['sessies','Sessies','Type, plekken, tijd en afgelasten','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z'],['spelers','Spelers','Toevoegen, hernoemen, activeren','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20c.8-4 4-6 8-6s7.2 2 8 6'],['credits','Credits','Saldo en handmatige correcties','M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z'],['aanmeldingen','Aanmeldingen','Namens iemand aan- of afmelden','M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],['teksten','Sarcastische teksten','Regels per situatie beheren','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z'],['meldingen','Meldingen','Pushstatus, toestellen en wachtrij','M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20a2 2 0 0 0 4 0'],['uiterlijk','Uiterlijk & seizoen','Naam, seizoensjaar en achtergrondfoto’s','M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 17 3 12 3ZM7.5 11.5h.01M10.5 7.5h.01M15 7.5h.01'],['instellingen','Instellingen','Plekken, tijd en credit-waarde','M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6'],['backup','Back-up','Alles downloaden als bestand','M12 3v12M7 11l5 5 5-5M5 21h14'],['telefoons','Accounts & codes','Persoonlijke code, e-mail en wachtwoord','M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2']];
 const sqlNote=()=>`<div class="notice"><b>Database-uitbreiding ontbreekt</b><span>Voer het bestand <code>beheer.sql</code> één keer uit in Supabase (SQL Editor) en open de app daarna opnieuw.</span></div>`;
 const ext=()=>{if(!extReady){toast('Eerst beheer.sql uitvoeren','Zie de melding bovenaan in Beheer.');return false}return true};
 function adminNav(){return `<nav class="a-nav" aria-label="Beheeronderdelen">${A_HOME.map(([k,t,sub,ic])=>`<div class="anav-item${k===adminView?' on':''}" role="button" tabindex="0" data-anav="${k}"${k===adminView?' aria-current="page"':''}><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${sub}</small></span></div>`).join('')}</nav>`}
@@ -1414,7 +1518,7 @@ function renderAdmin(){
  if(!adminView&&wideMQ.matches)adminView='sessies';
  if(!adminView){root.innerHTML=`<div class="a-head"><h2>Beheer</h2><p class="mut">Hier bepaal je de inhoud en invulling van de app.</p></div>${extReady?'':sqlNote()}<div class="agroup">${A_HOME.map(([k,t,s,ic])=>`<button type="button" class="arow" data-view="${k}"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${s}</small></span>${ICON.chev}</button>`).join('')}</div>`;
   root.onclick=e=>{const b=e.target.closest('[data-view]');if(b){adminView=b.dataset.view;renderAdmin()}};return}
- root.onclick=null;({sessies:adminSessies,spelers:adminSpelers,credits:adminCredits,aanmeldingen:adminAanmeldingen,teksten:adminTeksten,meldingen:adminMeldingen,uiterlijk:adminUiterlijk,instellingen:adminInstellingen})[adminView]()}
+ root.onclick=null;({sessies:adminSessies,spelers:adminSpelers,credits:adminCredits,aanmeldingen:adminAanmeldingen,teksten:adminTeksten,meldingen:adminMeldingen,uiterlijk:adminUiterlijk,instellingen:adminInstellingen,backup:adminBackup,telefoons:adminTelefoons})[adminView]()}
 const isMissing=e=>e&&(['PGRST204','42703','PGRST205','42P01'].includes(e.code)||/column|relation|schema cache/i.test(e.message||''));
 /* Sessies */
 function adminSessies(){
@@ -1546,7 +1650,7 @@ function adminUiterlijk(){
   toast('Foto verwerken en uploaden…');
   try{const img=await createImageBitmap(f),sc=Math.min(1,1600/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);img.close();
    const blob=await new Promise((res,rej)=>cv.toBlob(x=>x?res(x):rej(Error('Foto verwerken mislukt')),'image/jpeg',.82));
-   const {error}=await db.storage.from('player-photos').upload('bg-'+k+'.jpg',blob,{contentType:'image/jpeg',upsert:true,cacheControl:'60'});if(error)throw error;
+   const {error}=await db.storage.from('player-photos').upload('bg-'+k+'.jpg',blob,{contentType:'image/jpeg',upsert:true,cacheControl:'86400'});if(error)throw error;
    await loadSeasonBgs();toast('Achtergrond bijgewerkt','Zichtbaar voor de hele groep.');adminUiterlijk()}
   catch(er){console.error('Achtergrond upload:',er);toast('Upload mislukt','Controleer de bucket player-photos en de policies.')}}}
 /* Instellingen */
@@ -1558,6 +1662,236 @@ function adminInstellingen(){
  $('#stSave').onclick=async()=>{const p=parseInt($('#stP').value,10),tm=getTimes(),t=timeLabel(tm.st,tm.en),c=parseInt($('#stC').value,10),e=parseFloat($('#stE2').value.replace(',','.')),court=getCourt();if(!(p>0)||!(tm.en>tm.st)||!(c>=0)||!(e>=0))return toast('Controleer de ingevulde waarden');
   const {error}=await db.from('padel_settings').upsert([{key:'places',value:String(p)},{key:'time_label',value:t},{key:'credits',value:String(c)},{key:'euro',value:String(e)},{key:'court',value:court?String(court):''}],{onConflict:'key'});if(error)return toast('Opslaan mislukt',quip('error'));
   Object.assign(settings,{court,places:p,time_label:t,credits:c,euro:e});invalidateCredits();toast('Instellingen opgeslagen',court?`Donderdag speelt op baan ${court}.`:'Zo is het geregeld.');if(activeSession)renderSession();renderTabs()}}
+
+
+/* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
+const APP_VERSION='2026.12.17-3';
+let rtLost=false;
+const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
+function realtimeStatus(st){
+ if(st==='SUBSCRIBED'){if(rtLost){rtLost=false;const e=$('#status');if(e)e.textContent=liveText();scheduleRealtimeReload(true)}}
+ else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){rtLost=true;const e=$('#status');if(e)e.textContent='Live verbinding even weg \u00B7 wordt hersteld'}}
+/* Stil verversen als je terugkeert in de app (iOS sluit de live-verbinding in de achtergrond) */
+let quietBusy=false;
+async function quietRefresh(){
+ if(quietBusy||!currentUser||refreshBusy)return;quietBusy=true;
+ try{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id);invalidateCredits()}catch(e){console.warn('Stil verversen:',e)}finally{quietBusy=false}}
+/* Nieuwe versie? Vergelijk het versienummer in de pagina met de versie op de server */
+let lastUpdCheck=0,newVersion='';
+async function checkUpdate(){
+ if(!/^https?:$/.test(location.protocol))return;lastUpdCheck=Date.now();
+ try{const r=await fetch(location.origin+location.pathname+'?_v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=/<meta name="app-version" content="([^"]+)"/.exec(t);
+  if(m&&m[1]&&m[1]!==APP_VERSION){newVersion=m[1];const b=$('#updBar');if(b)b.hidden=false}}catch{}}
+const maybeCheckUpdate=()=>{if(Date.now()-lastUpdCheck>15*60*1000)return checkUpdate()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!currentUser)return;if(Date.now()-lastSessionLoadStart>45000)void quietRefresh();void maybeCheckUpdate()});
+$('#updGo').onclick=()=>{location.href=location.origin+location.pathname+'?v='+encodeURIComponent(newVersion||Date.now())};
+$('#appVer').textContent='v'+APP_VERSION;
+setTimeout(()=>void checkUpdate(),4000);
+/* Tekstgrootte en privacy */
+function applyTextSize(v){const r=document.documentElement;if(v==='l'||v==='xl')r.setAttribute('data-ts',v);else r.removeAttribute('data-ts');try{(v==='l'||v==='xl')?localStorage.setItem('padel_ts',v):localStorage.removeItem('padel_ts')}catch{}}
+$('#textBtn').onclick=()=>{const cur=document.documentElement.getAttribute('data-ts')||'n',b=(k,l)=>`<button type="button" data-ts="${k}" class="${cur===k?'active':''}" role="radio" aria-checked="${cur===k}">${l}</button>`;
+ openSheet('Tekstgrootte',`<p class="info-text">Kies wat prettig leest. Dit geldt alleen voor dit toestel.</p><div class="seg ts-seg" role="radiogroup" aria-label="Tekstgrootte">${b('n','Normaal')}${b('l','Groot')}${b('xl','Extra groot')}</div><button type="button" class="btn primary wide" onclick="closeSheet()">Klaar</button>`,body=>{
+  body.querySelector('.ts-seg').addEventListener('click',e=>{const x=e.target.closest('[data-ts]');if(!x)return;applyTextSize(x.dataset.ts);body.querySelectorAll('[data-ts]').forEach(y=>{const on=y===x;y.classList.toggle('active',on);y.setAttribute('aria-checked',String(on))})})})};
+$('#privacyBtn').onclick=()=>openSheet('Privacy in het kort',`<p class="info-text">De app bewaart namen, aanmeldingen, scores, opmerkingen en profielfoto's van de groep in een Supabase-database.</p><p class="info-text">Bij het inloggen wordt het IP-adres vastgelegd in het registratielog. Dat is alleen zichtbaar voor de beheerder en dient om te zien wie iets heeft gewijzigd.</p><p class="info-text">Als je een eigen account maakt, bewaart de app je e-mailadres en een wachtwoord (versleuteld bij Supabase). Je e-mailadres is alleen zichtbaar voor de beheerder en wordt alleen gebruikt als je een nieuw wachtwoord aanvraagt. De beheerder bewaart ook je mobiele nummer, om je persoonlijke code te kunnen sturen.</p><p class="info-text">Meldingen lopen via OneSignal en gaan alleen naar toestellen waarop je ze zelf hebt aangezet. De app laadt hulpbibliotheken van jsDelivr en OneSignal.</p><p class="info-text">Vragen of iets laten verwijderen? Vraag het de beheerder.</p><button type="button" class="btn primary wide" onclick="closeSheet()">Begrepen</button>`);
+/* Back-up (Beheer) */
+const BACKUP_TABLES=[['sessions',['id']],['participants',['id']],['matches',['id']],['sets',['id']],['padel_players',['name']],['padel_settings',['key']],['padel_quips',['id']],['padel_credit_adjustments',['id']],['player_cards',['player_name']],['session_notes',['session_id','kind']],['player_ip_links',['ip_address']]];
+async function exportBackup(btn){
+ btn.disabled=true;const tables={},skipped=[];
+ try{for(const [t,ord] of BACKUP_TABLES){const rows=[];let off=0,failed=null;
+   while(true){let q=db.from(t).select('*');ord.forEach(o=>{q=q.order(o)});const {data,error}=await q.range(off,off+999);if(error){failed=error;break}rows.push(...(data||[]));if(!data||data.length<1000)break;off+=1000}
+   if(failed){skipped.push(t+' ('+(failed.code||failed.message||'fout')+')')}else tables[t]=rows}
+  const payload={app:'Padel Thursday',app_version:APP_VERSION,exported_at:new Date().toISOString(),note:'Foto\u2019s staan in Supabase Storage (bucket player-photos) en zitten hier niet bij.',tables,skipped};
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),a=document.createElement('a'),fn='padel-backup-'+today()+'.json';
+  a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  try{localStorage.setItem('padel_last_backup',new Date().toISOString())}catch{}
+  const n=Object.values(tables).reduce((v,x)=>v+x.length,0);toast('Back-up gedownload',n+' rijen uit '+Object.keys(tables).length+' tabellen'+(skipped.length?' \u00B7 overgeslagen: '+skipped.length:''));adminBackup()}
+ catch(e){console.warn('Back-up:',e);toast('Back-up mislukt',quip('error'));btn.disabled=false}}
+function adminBackup(){
+ let last='';try{last=localStorage.getItem('padel_last_backup')||''}catch{}
+ const days=last?Math.floor((Date.now()-new Date(last).getTime())/864e5):null,old=days===null||days>30;
+ adminShell('Back-up',`${old?`<div class="notice"><b>${days===null?'Nog geen back-up gemaakt op dit toestel':'Laatste back-up is '+days+' dagen oud'}</b><span>Bij een gratis Supabase-project kun je zelf geen back-up downloaden. Dit bestand is je vangnet.</span></div>`:`<div class="notice" style="background:var(--green-soft);color:var(--green)"><b>Laatste back-up: ${esc(new Date(last).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}))}</b><span>${days===0?'Vandaag.':days+' dagen geleden.'}</span></div>`}
+ <p class="mut">Download alle gegevens (sessies, aanmeldingen, matches, scores, spelers, instellingen, teksten, credits, spelerskaarten, opmerkingen en IP-koppelingen) als \u00E9\u00E9n JSON-bestand. Bewaar het buiten je telefoon, bijvoorbeeld in je cloudopslag.</p>
+ <p class="mut small">Het registratielog en de profielfoto's zitten er niet in. Terugzetten doe je via de SQL Editor of door het bestand aan de ontwikkelaar te geven.</p>
+ <button type="button" class="btn primary wide" id="bkGo">${ICON.share}Back-up downloaden</button>`);
+ $('#bkGo').onclick=e=>exportBackup(e.currentTarget)}
+
+
+
+/* ====================== Ronde 6: naam + wachtwoord, de eerste keer met een persoonlijke code ====================== */
+const PW_MIN=8;
+const LOGIN_ERR={offline:'Geen verbinding. Controleer je internet en probeer het nog eens.',server:'Er ging iets mis. Probeer het zo nog eens, of vraag Erik.',unknown_player:'Deze naam is niet gevonden. Vraag Erik om hulp.',locked_login:'Te veel foute pogingen. Wacht 15 minuten, of tik op \u201CWachtwoord vergeten?\u201D.',limit_ip:'Er zijn te veel pogingen vanaf dit netwerk. Probeer het later opnieuw.',blocked:'Dit account is geblokkeerd. Vraag Erik.',not_registered:'Je hebt nog geen wachtwoord. Vul eerst de code in die Erik je stuurde.',no_code:'Deze code is verlopen of bestaat niet. Vraag Erik om een nieuwe.',code_dead:'Te veel foute pogingen met deze code. Vraag Erik om een nieuwe.',locked:'Te veel foute pogingen. Probeer het morgen opnieuw, of vraag Erik.',bad_format:'Een code heeft 4 cijfers.',bad_email:'Dit e-mailadres lijkt niet te kloppen.',weak_password:'Kies een wachtwoord van minstens 8 tekens.',email_taken:'Dit e-mailadres is al in gebruik. Gebruik je eigen adres, of vraag Erik om hulp.',setup_expired:'Dat duurde te lang. Vul je code opnieuw in.',too_soon:'Wacht even: er is net al een mail gestuurd. Kijk ook in je ongewenste mail.',limit_player:'Je hebt al een paar mails gevraagd. Probeer het over een uur opnieuw, of vraag Erik om een nieuwe code.',limit_global:'Er zijn vandaag al veel mails verstuurd. Vraag Erik om een nieuwe code.',mail_limit:'De mail kon nu niet worden verstuurd (te veel mails). Probeer het later, of vraag Erik om een nieuwe code.',mail_not_authorized:'De mail kon niet worden verstuurd. Vraag Erik om een nieuwe code.',mail_failed:'De mail kon niet worden verstuurd. Vraag Erik om een nieuwe code.',forbidden:'Dit mag alleen de beheerder.',link_expired:'Deze link is verlopen of al gebruikt. Tik op \u201CWachtwoord vergeten?\u201D voor een nieuwe.'};
+const lerr=j=>LOGIN_ERR[j&&j.error]||LOGIN_ERR.server;
+const cleanUrl=()=>{try{history.replaceState(null,'',location.pathname)}catch{}};
+async function pwCall(body,admin){
+ try{const h={'Content-Type':'application/json',apikey:SUPABASE_KEY};
+  if(admin){const {data:{session}}=await db.auth.getSession();if(!session)return {ok:false,status:401,j:{error:'forbidden'}};h.Authorization='Bearer '+session.access_token}
+  const r=await fetch(SUPABASE_URL+'/functions/v1/padel-login',{method:'POST',headers:h,body:JSON.stringify(body)});
+  return {ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}}
+ catch{return {ok:false,status:0,j:{error:'offline'}}}}
+async function pwBusy(btn,txt,fn){if(lp.busy)return;lp.busy=true;const old=btn.textContent;btn.disabled=true;btn.textContent=txt;try{return await fn()}finally{lp.busy=false;btn.disabled=false;btn.textContent=old}}
+const loginMsg=t=>{$('#loginError').textContent=t||''};
+function pwStep(k,keep){['Name','Pass','Code','Setup','Forgot'].forEach(x=>{const e=$('#pwStep'+x);if(e)e.hidden=x!==k});const c=document.querySelector('#loginScreen .login-card');if(c)c.classList.toggle('in-flow',k!=='Name');if(!keep)loginMsg('')}
+function pwShow(on){const f=$('#loginForm'),w=$('#pwFlow');if(!f||!w||recovery.active)return;if(!on){const c=document.querySelector('#loginScreen .login-card');if(c)c.classList.remove('in-flow')}f.hidden=on;f.style.display=on?'none':'';w.hidden=!on;if(on)pwInit()}
+function pwInit(){
+ let mem='';try{mem=localStorage.getItem('padel_pw_name')||''}catch{}
+ $('#pwNames').innerHTML=lp.names.map(n=>`<button type="button" class="sms-name" data-n="${esc(n.player_name)}">${esc(n.player_name)}</button>`).join('');
+ if(mem&&lp.names.some(n=>n.player_name===mem))pwPick(mem,true);else pwStep('Name',true)}
+function pwPick(n,keep){
+ const rec=lp.names.find(x=>x.player_name===n);lp.pick=n;lp.reg=!!(rec&&rec.registered);try{localStorage.setItem('padel_pw_name',n)}catch{}
+ $('#pwUser').value=n;$('#pwUser2').value=n;$('#pwHello').textContent='Hoi '+n+'!';$('#pwCodeHi').textContent='Hoi '+n+'!';
+ $('#loginBtn').textContent='Inloggen als '+n;
+ if(lp.reg){pwStep('Pass',keep);$('#pwPass').value='';if(!keep)setTimeout(()=>$('#pwPass').focus(),50)}else{pwStep('Code',keep);$('#pwCode').value='';$('#pwCodeGo').disabled=true;setTimeout(()=>$('#pwCode').focus(),50)}}
+function pwBack(){lp.pending='';try{localStorage.removeItem('padel_pw_name')}catch{}lp.pick='';lp.token='';pwStep('Name')}
+async function pwEnter(sess){if(!sess||!sess.access_token)return 'geen sessie';const {error}=await db.auth.setSession({access_token:sess.access_token,refresh_token:sess.refresh_token});return error}
+async function pwLogin(){
+ const pass=$('#pwPass').value;if(!pass){loginMsg('Vul je wachtwoord in.');return}
+ await pwBusy($('#pwGo'),'Bezig\u2026',async()=>{
+  loginMsg('');const r=await pwCall({action:'login',player_name:lp.pick,password:pass});
+  if(r.ok&&r.j.ok){const er=await pwEnter(r.j.session);if(er){console.warn('setSession:',er);loginMsg(LOGIN_ERR.server)}return}
+  if(r.j&&r.j.error==='wrong'){const n=r.j.left;loginMsg('Dat wachtwoord klopt niet.'+(n>0?' Nog '+n+(n===1?' poging.':' pogingen.'):' Wacht even of kies \u201CWachtwoord vergeten?\u201D.'));$('#pwPass').select();return}
+  if(r.j&&r.j.error==='not_registered'){lp.reg=false;pwStep('Code');loginMsg(LOGIN_ERR.not_registered);return}
+  loginMsg(lerr(r.j))})}
+async function pwVerify(){
+ const code=$('#pwCode').value.replace(/\D/g,'');if(code.length!==4||lp.busy)return;
+ await pwBusy($('#pwCodeGo'),'Bezig\u2026',async()=>{
+  loginMsg('');const r=await pwCall({action:'verify_code',player_name:lp.pick,code});
+  if(r.ok&&r.j.ok){lp.token=r.j.setup_token;$('#pwSetupHi').textContent='Welkom '+lp.pick+'!';$('#pwSetupTxt').textContent=r.j.again?'Kies een nieuw e-mailadres en wachtwoord.':'Nog twee dingen: vul je e-mailadres in en kies je eigen wachtwoord.';pwStep('Setup');['suMail','suMail2','suPass','suPass2'].forEach(i=>{$('#'+i).value=''});setTimeout(()=>$('#suMail').focus(),50);return}
+  if(r.j&&r.j.error==='wrong'){const n=r.j.left;loginMsg('Dat klopt niet. Nog '+n+(n===1?' poging.':' pogingen.'))}else loginMsg(lerr(r.j));
+  $('#pwCode').value='';$('#pwCode').focus()});
+ $('#pwCodeGo').disabled=$('#pwCode').value.replace(/\D/g,'').length!==4}
+async function pwSetup(){
+ const m1=$('#suMail').value.trim().toLowerCase(),m2=$('#suMail2').value.trim().toLowerCase(),p1=$('#suPass').value,p2=$('#suPass2').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m1)){loginMsg(LOGIN_ERR.bad_email);$('#suMail').focus();return}
+ if(m1!==m2){loginMsg('De twee e-mailadressen zijn niet hetzelfde. Controleer ze goed.');$('#suMail2').focus();return}
+ if(p1.length<PW_MIN){loginMsg(LOGIN_ERR.weak_password);$('#suPass').focus();return}
+ if(p1!==p2){loginMsg('De twee wachtwoorden zijn niet hetzelfde.');$('#suPass2').focus();return}
+ await pwBusy($('#suGo'),'Bezig\u2026',async()=>{
+  loginMsg('');const r=await pwCall({action:'finish_setup',setup_token:lp.token,email:m1,password:p1});
+  if(r.ok&&r.j.ok){lp.reg=true;const rec=lp.names.find(x=>x.player_name===lp.pick);if(rec)rec.registered=true;
+   if(r.j.session){const er=await pwEnter(r.j.session);if(!er)return}
+   pwStep('Pass');$('#pwPass').value='';loginMsg('Je account is klaar. Log nu in met je nieuwe wachtwoord.');return}
+  if(r.j&&r.j.error==='setup_expired'){pwStep('Code');$('#pwCode').value='';$('#pwCodeGo').disabled=true}
+  loginMsg(lerr(r.j))})}
+async function pwForgotSend(){
+ await pwBusy($('#pwMail'),'Bezig\u2026',async()=>{
+  loginMsg('');const r=await pwCall({action:'forgot',player_name:lp.pick,redirect_to:location.origin+location.pathname});
+  if(r.ok&&r.j.ok){const ok=$('#pwForgotOk');ok.hidden=false;ok.textContent='We hebben een mail gestuurd naar '+r.j.masked+'. Kijk ook in je ongewenste mail. Tik op de link in de mail en kies een nieuw wachtwoord.';return}
+  if(r.j&&r.j.error==='not_registered'){lp.reg=false;pwStep('Code');loginMsg(LOGIN_ERR.not_registered);return}
+  loginMsg(lerr(r.j))})}
+async function loadLoginPlayers(){
+ if(!db||!$('#pwNames'))return;
+ try{const r=await db.rpc('padel_login_players');if(r.error)throw r.error;lp.names=(r.data||[]).filter(x=>x&&x.player_name).sort((a,b)=>nlSort(a.player_name,b.player_name))}catch{lp.names=[]}
+ const t=document.querySelector('[data-login-role="speler"]'),box=document.querySelector('.login-roles');
+ if(t){t.hidden=!lp.names.length;box.classList.toggle('four',lp.names.length>0)}
+ const cur=document.querySelector('.login-role[aria-pressed="true"]')?.dataset.loginRole;
+ if(lp.names.length&&(cur==='padel'||!cur)){let last='';try{last=localStorage.getItem('padel_login_role')||''}catch{}if(last!=='padel'&&last!=='erik'&&last!=='gast')chooseLoginRole('speler')}
+ if(!lp.names.length&&cur==='speler')chooseLoginRole('padel');
+ else if(lp.names.length&&document.querySelector('.login-role[aria-pressed="true"]')?.dataset.loginRole==='speler')pwInit();
+ if(lp.pending)loginMsg(lp.pending)}
+$('#pwNames').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){lp.pending='';pwPick(b.dataset.n)}});
+$('#pwForm').addEventListener('submit',e=>{e.preventDefault();pwLogin()});
+$('#pwCode').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v;$('#pwCodeGo').disabled=v.length!==4||lp.busy;if(v.length===4)pwVerify()});
+$('#pwCodeGo').onclick=pwVerify;
+$('#pwSetupForm').addEventListener('submit',e=>{e.preventDefault();pwSetup()});
+$('#pwForgot').onclick=()=>{$('#pwForgotHi').textContent='Wachtwoord vergeten, '+lp.pick+'?';$('#pwForgotOk').hidden=true;pwStep('Forgot')};
+$('#pwForgotBack').onclick=()=>pwStep(lp.reg?'Pass':'Code');
+$('#pwMail').onclick=pwForgotSend;
+$('#pwHaveCode').onclick=()=>{lp.reg=false;pwStep('Code');$('#pwCode').value='';$('#pwCodeGo').disabled=true;setTimeout(()=>$('#pwCode').focus(),50)};
+$('#pwHavePw').onclick=()=>{lp.reg=true;pwStep('Pass');setTimeout(()=>$('#pwPass').focus(),50)};
+document.querySelectorAll('[data-pw-back]').forEach(b=>b.addEventListener('click',pwBack));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-eye]');if(!t)return;const i=document.getElementById(t.dataset.eye);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';t.textContent=show?'Verberg':'Toon';t.setAttribute('aria-label',show?'Wachtwoord verbergen':'Wachtwoord tonen')});
+$$('.login-role').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('padel_login_role',b.dataset.loginRole)}catch{}}));
+/* ---------- Wachtwoord vergeten: de link uit de mail ---------- */
+function showRecover(){
+ $('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');
+ const card=document.querySelector('#loginScreen .login-card'),h=card.querySelector('h1'),p=h&&h.nextElementSibling;
+ if(h)h.textContent='Bijna klaar';if(p&&p.tagName==='P')p.hidden=true;
+ document.querySelector('.login-roles').hidden=true;$('#loginForm').style.display='none';$('#pwFlow').hidden=true;$('#recoverFlow').hidden=false;loginMsg('')}
+function hideRecover(){
+ const card=document.querySelector('#loginScreen .login-card'),h=card.querySelector('h1'),p=h&&h.nextElementSibling;
+ if(h)h.textContent='Welkom terug!';if(p&&p.tagName==='P')p.hidden=false;
+ document.querySelector('.login-roles').hidden=false;$('#recoverFlow').hidden=true;$('#loginForm').style.display=''}
+async function recoverSave(){
+ const a=$('#rcPass').value,b=$('#rcPass2').value;loginMsg('');
+ if(a.length<PW_MIN){loginMsg(LOGIN_ERR.weak_password);return}
+ if(a!==b){loginMsg('De twee wachtwoorden zijn niet hetzelfde.');return}
+ const btn=$('#rcGo');btn.disabled=true;btn.textContent='Bezig\u2026';
+ try{
+  if(recovery.mode==='token'){const {error}=await db.auth.verifyOtp({token_hash:recovery.token_hash,type:'recovery'});if(error){console.warn('verifyOtp recovery:',error);loginMsg(LOGIN_ERR.link_expired);return}}
+  const {error}=await db.auth.updateUser({password:a});
+  if(error){loginMsg(/different|same/i.test(error.message)?'Kies een ander wachtwoord dan je oude.':/weak|least|short|character/i.test(error.message)?LOGIN_ERR.weak_password:LOGIN_ERR.link_expired);return}
+  recovery.active=false;cleanUrl();hideRecover();const {data:{session}}=await db.auth.getSession();await setAuth(session);toast('Wachtwoord opgeslagen','Je bent ingelogd.')}
+ finally{btn.disabled=false;btn.textContent='Opslaan en inloggen'}}
+$('#rcForm').addEventListener('submit',e=>{e.preventDefault();recoverSave()});
+if(recovery.error==='expired'){lp.pending=LOGIN_ERR.link_expired;cleanUrl()}
+void loadLoginPlayers();
+/* ---------- Wachtwoord wijzigen (eigen account) ---------- */
+$('#pwBtn').onclick=()=>openSheet('Wachtwoord wijzigen',`<label class="lbl" for="cwA">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="cwA" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="cwA" aria-label="Wachtwoord tonen">Toon</button></div><label class="lbl" for="cwB">Nog een keer</label><input id="cwB" class="fld" type="password" autocomplete="new-password"><button type="button" class="btn primary wide" id="cwGo">Opslaan</button>`,b=>{
+ b.querySelector('#cwGo').onclick=async()=>{const a=b.querySelector('#cwA').value,c=b.querySelector('#cwB').value;
+  if(a.length<PW_MIN)return toast('Te kort','Minstens 8 tekens.');if(a!==c)return toast('Niet hetzelfde','De twee wachtwoorden verschillen.');
+  const {error}=await db.auth.updateUser({password:a});
+  if(error)return toast(/different|same/i.test(error.message)?'Kies een ander wachtwoord':'Wijzigen mislukt',/different|same/i.test(error.message)?'Het moet anders zijn dan je oude.':quip('error'));
+  closeSheet();toast('Wachtwoord gewijzigd','Gebruik het voortaan om in te loggen.')}});
+/* ---------- Eigen account: alleen jezelf aan- en afmelden ---------- */
+function personalizeList(l,edit){
+ const b=$('#meAct');
+ if(!currentPlayer){if(b)b.hidden=true;return}
+ l.querySelectorAll('.prow:not(.guest)').forEach(li=>{
+  const btn=li.querySelector('.pbtn[data-name]');if(!btn)return;const n=btn.dataset.name;
+  if(n===currentPlayer){li.classList.add('mine');return}
+  const d=document.createElement('div');d.className='pbtn static';d.innerHTML=btn.innerHTML;btn.replaceWith(d);li.classList.add('locked')});
+ l.querySelectorAll('.gx').forEach(x=>{const g=participants.find(p=>String(p.id)===String(x.dataset.gid));if(!g||g.guest_owner!==currentPlayer)x.remove()});
+ const mine=l.querySelector('.prow.mine.out'),firstOut=[...l.children].find(x=>x.classList.contains('out'));
+ if(mine&&firstOut&&firstOut!==mine)l.insertBefore(mine,firstOut);
+ if(!b)return;b.hidden=false;
+ const ord=[...participants].sort(byCreated),idx=ord.findIndex(p=>p.player_name===currentPlayer&&!p.is_guest),inn=idx>=0,res=inn&&idx>=placesFor(activeSession);
+ b.disabled=!edit;b.className='btn wide me-act '+(inn?'tint':'primary');
+ b.textContent=!inn?'Ik doe mee':res?'Je staat als reserve \u00B7 afmelden':'Je doet mee \u00B7 afmelden';
+ b.onclick=()=>togglePlayer(currentPlayer)}
+/* ---------- Beheer: accounts en persoonlijke codes ---------- */
+function normPhone(raw){let v=String(raw||'').replace(/[\s().-]/g,'');if(v.startsWith('00'))v='+'+v.slice(2);if(/^06\d{8}$/.test(v))v='+31'+v.slice(1);else if(/^6\d{8}$/.test(v))v='+31'+v;return /^\+[1-9]\d{7,14}$/.test(v)?v:null}
+const fmtPhone=p=>{const m=/^\+31(6)(\d{4})(\d{4})$/.exec(p||'');return m?'06 '+m[2]+' '+m[3]:(p||'')};
+const maskPhone=p=>{const m=/^\+31(6)(\d{4})(\d{4})$/.exec(p||'');return m?'06 \u2022\u2022\u2022\u2022 '+m[3]:(p?p.slice(0,3)+' \u2022\u2022\u2022 '+p.slice(-3):'')};
+const sqlNote6=()=>`<div class="notice"><b>Database-uitbreiding ontbreekt</b><span>Voer het bestand <code>STAP-2-database.sql</code> \u00E9\u00E9n keer uit in Supabase (SQL Editor) en open de app daarna opnieuw.</span></div>`;
+const fmtDay=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+function waMessage(name,code){return `Hoi ${name}! Je persoonlijke code voor Padel Thursday is ${code}.\n\n1. Open de app: ${location.origin+location.pathname}\n2. Tik op \u201CIk ben\u2026\u201D en daarna op je naam\n3. Vul de code in en kies je eigen wachtwoord\n\nDe code werkt \u00E9\u00E9n keer en is 7 dagen geldig. Deel hem met niemand.`}
+const waUrl=(phone,msg)=>'https://wa.me/'+String(phone||'').replace(/\D/g,'')+'?text='+encodeURIComponent(msg);
+function showCode(name,phone,code,registered,expires){
+ const msg=waMessage(name,code);
+ openSheet('Code voor '+name,`<p class="info-text">${registered?esc(name)+' heeft al een account. Met deze code kiest '+esc(name)+' een nieuw e-mailadres en wachtwoord.':'Stuur deze code naar '+esc(name)+'.'} Hij werkt \u00E9\u00E9n keer en is tot ${esc(fmtDay(expires))} geldig. Je ziet hem hierna niet meer.</p><div class="pinbox" aria-live="polite">${esc(code)}</div>${phone?`<a class="btn primary wide" id="waGo" href="${esc(waUrl(phone,msg))}" target="_blank" rel="noopener">Stuur via WhatsApp naar ${esc(maskPhone(phone))}</a>`:'<p class="mut small">Voeg eerst een mobiel nummer toe om via WhatsApp te sturen.</p>'}<button type="button" class="btn wide" id="codeCopy">Kopieer bericht</button><button type="button" class="btn wide" onclick="closeSheet()">Klaar</button>`,b=>{
+  b.querySelector('#codeCopy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('Bericht gekopieerd')}catch{toast('Kopi\u00EBren lukt niet','Tik op WhatsApp of schrijf de code over.')}}})}
+function showCodes(list){
+ openSheet('Codes voor iedereen',`<p class="info-text">Tik per speler op WhatsApp. Je ziet deze codes alleen nu. Elke code werkt \u00E9\u00E9n keer en is 7 dagen geldig.</p><div class="agroup">${list.map(x=>`<div class="arow static"><span class="at"><b>${esc(x.name)}</b><small>Code <b>${esc(x.code)}</b></small></span>${x.phone?`<a class="btn small primary" href="${esc(waUrl(x.phone,waMessage(x.name,x.code)))}" target="_blank" rel="noopener" aria-label="Stuur de code aan ${esc(x.name)} via WhatsApp">WhatsApp</a>`:'<small class="mut">geen nummer</small>'}</div>`).join('')}</div><button type="button" class="btn wide" id="codesCopy">Kopieer alle codes</button><button type="button" class="btn primary wide" onclick="closeSheet()">Klaar</button>`,b=>{
+  b.querySelector('#codesCopy').onclick=async()=>{try{await navigator.clipboard.writeText(list.map(x=>x.name+': '+x.code).join('\n'));toast('Codes gekopieerd')}catch{toast('Kopi\u00EBren lukt niet','Schrijf ze even over.')}}})}
+async function adminTelefoons(){
+ adminShell('Accounts & codes','<div class="empty">Laden\u2026</div>');
+ const [ov,st]=await Promise.all([db.rpc('padel_admin_overview'),pwCall({action:'status'})]),miss=!!ov.error,all=ov.data||[],by=Object.fromEntries(all.map(x=>[x.player_name,x])),adm=all.filter(x=>x.is_admin_user).map(x=>x.player_name);
+ const names=playerRows.map(p=>p.name).filter(n=>!adm.includes(n));
+ const warn=[];if(!st.ok)warn.push(['bad','De functie padel-login is niet bereikbaar. Is hij gedeployed onder precies die naam?']);else{if(!st.j.service_key)warn.push(['bad','Het secret PADEL_SERVICE_KEY ontbreekt.']);if(!st.j.anon_key)warn.push(['bad','Het secret PADEL_ANON_KEY ontbreekt.']);if(!st.j.salt)warn.push(['warn','Zet het secret PADEL_SALT (een lange willekeurige tekst).']);if(!st.j.app_url)warn.push(['warn','Zet het secret APP_URL (het webadres van de app), zodat herstelmails naar het juiste adres linken.'])}
+ const chips=warn.length?warn.map(w=>`<p><span class="sms-chip ${w[0]}"><i></i>${esc(w[1])}</span></p>`).join(''):'<p><span class="sms-chip"><i></i>Inlogfunctie bereikbaar en ingesteld</span></p>';
+ const line=r=>{if(!r)return 'Geen nummer ingevuld';const b=[];if(r.registered_at){b.push('Heeft een account');if(r.email)b.push(esc(r.email))}else if(r.invite_expires_at)b.push('Code klaar tot '+fmtDay(r.invite_expires_at)+', nog niet ingelogd');else b.push('Nog geen code gemaakt');if(r.last_login_at)b.push('laatst ingelogd '+fmtDay(r.last_login_at));b.push('nummer '+esc(maskPhone(r.phone)));if(!r.active)b.push('uitgezet');return b.join(' \u00B7 ')};
+ const todo=names.filter(n=>by[n]&&!by[n].registered_at&&by[n].active);
+ adminShell('Accounts & codes',`${miss?sqlNote6():''}${chips}
+ <p class="mut">Zo werkt het: jij maakt een persoonlijke code van 4 cijfers en stuurt die via WhatsApp. De speler kiest op het inlogscherm zijn naam, vult de code in en kiest dan zelf zijn e-mailadres en wachtwoord. Daarna logt hij in met naam en wachtwoord. Vergeten? Dan stuurt de app een mail naar zijn eigen adres.</p>
+ ${todo.length?`<button type="button" class="btn primary wide" id="acAll">Codes maken voor ${todo.length} ${todo.length===1?'speler':'spelers'} zonder account</button>`:''}
+ <div class="agroup">${names.map(n=>{const r=by[n];return `<div class="arow static acc"><span class="at"><b>${esc(n)}</b><small>${line(r)}</small></span>${r?`<button type="button" class="btn small primary" data-ac="invite" data-p="${esc(n)}">${r.registered_at?'Nieuwe code':'Code maken'}</button>`:''}<button type="button" class="btn small" data-ac="phone" data-p="${esc(n)}">${r?'Nummer':'Nummer toevoegen'}</button>${r?`<button type="button" class="btn small" data-ac="toggle" data-p="${esc(n)}">${r.active?'Uitzetten':'Aanzetten'}</button>`:''}${r&&r.registered_at?`<button type="button" class="btn small danger" data-ac="delete" data-p="${esc(n)}" aria-label="Account van ${esc(n)} verwijderen">${ICON.trash}</button>`:''}</div>`}).join('')||'<div class="empty">Nog geen spelers.</div>'}</div>
+ ${adm.length?`<p class="mut small">${esc(adm.join(', '))}: beheerder. Die logt in via de Admin-tegel met zijn eigen wachtwoord.</p>`:''}
+ <div class="notice"><b>Mail voor \u201CWachtwoord vergeten\u201D</b><span>De standaard mailer van Supabase stuurt alleen naar je eigen teamleden. Stel in Supabase een eigen mailservice in (Authentication \u203A Emails \u203A SMTP) en zet het webadres van de app bij Authentication \u203A URL Configuration. De stappen staan in de handleiding. Lukt de mail toch niet, maak dan een nieuwe code voor de speler.</span></div>`);
+ $('#adminBody').onclick=async e=>{
+  if(e.target.closest('#acAll')){const b=e.target.closest('#acAll');b.disabled=true;const out=[];
+   for(const n of todo){const r=await pwCall({action:'create_invite',player_name:n},true);if(!r.ok){toast('Code maken mislukt voor '+n,lerr(r.j));break}out.push({name:n,phone:by[n].phone,code:r.j.code})}
+   b.disabled=false;if(out.length){showCodes(out);adminTelefoons()}return}
+  const b=e.target.closest('[data-ac]');if(!b)return;const act=b.dataset.ac,name=b.dataset.p,x=by[name];
+  if(act==='invite'){b.disabled=true;const r=await pwCall({action:'create_invite',player_name:name},true);b.disabled=false;if(!r.ok)return toast('Code maken mislukt',lerr(r.j));showCode(name,x&&x.phone,r.j.code,r.j.registered,r.j.expires_at);adminTelefoons();return}
+  if(act==='toggle'){const {error}=await db.from('padel_phones').update({active:!x.active}).eq('player_name',name);if(error)return toast('Opslaan mislukt',quip('error'));toast(x.active?name+' uitgezet':name+' aangezet');return adminTelefoons()}
+  if(act==='delete'){if(!confirm('Het account van '+name+' verwijderen? '+name+' moet daarna met een nieuwe code opnieuw beginnen.'))return;const r=await pwCall({action:'delete_account',player_name:name},true);if(!r.ok)return toast('Verwijderen mislukt',lerr(r.j));toast('Account verwijderd');return adminTelefoons()}
+  openSheet('Mobiel nummer van '+name,`<label class="lbl" for="phIn">Mobiel nummer</label><input class="fld" id="phIn" type="tel" inputmode="tel" autocomplete="off" placeholder="06 12345678" value="${esc(x?fmtPhone(x.phone):'')}"><p class="mut small">Typ het zoals je het kent, bijvoorbeeld 06 12345678. Hier gaat de WhatsApp-knop naartoe: controleer het nummer goed.</p><button type="button" class="btn primary wide" id="phSave">Opslaan</button>`,sb=>{
+   sb.querySelector('#phIn').focus();sb.querySelector('#phIn').onkeydown=ev=>{if(ev.key==='Enter')sb.querySelector('#phSave').click()};
+   sb.querySelector('#phSave').onclick=async()=>{const ph=normPhone(sb.querySelector('#phIn').value);if(!ph)return toast('Dit nummer klopt niet','Gebruik bijvoorbeeld 06 12345678.');
+    const {error}=x?await db.from('padel_phones').update({phone:ph}).eq('player_name',name):await db.from('padel_phones').insert({player_name:name,phone:ph});
+    if(error)return toast(error.code==='23505'?'Dit nummer hoort al bij een andere speler':'Opslaan mislukt',error.code==='23505'?'Elk nummer mag maar \u00E9\u00E9n keer voorkomen.':(isMissing(error)?'Voer eerst STAP-2-database.sql uit.':quip('error')));
+    closeSheet();toast('Nummer opgeslagen');adminTelefoons()}})}}
+
 /* ---------- Navigatie, realtime en opstarten ---------- */
 function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.tabbar button').forEach(b=>{const on=b.dataset.view===id;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});window.scrollTo({top:0})}
 $$('.tabbar button').forEach(b=>b.onclick=()=>{const id=b.dataset.view;showView(id);
@@ -1567,27 +1901,29 @@ function scheduleRealtimeReload(counts){
  if(counts)realtimeCounts=true;if(!realtimeTimer)realtimeSince=Date.now();clearTimeout(realtimeTimer);
  realtimeTimer=setTimeout(async()=>{realtimeTimer=null;const need=realtimeCounts;realtimeCounts=false;if(need)await refreshSessionCounts();
   if(activeSession&&lastSessionLoadStart<realtimeSince){if(need)invalidateCredits();await loadSession(activeSession.id)}else if(need&&activeSession)renderTabs()},300)}
-function subscribe(){db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},()=>scheduleRealtimeReload(true)).on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},()=>{if(isAdmin){void refreshAuditToday();if(archiveMode==='audit'&&$('#view-history').classList.contains('active'))loadAudit(true)}}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},async()=>{const data=await loadSessions().catch(()=>null);if(data?.length){sessions=data;if(activeSession)activeSession=sessions.find(s=>s.id===activeSession.id)||activeSession}invalidateCredits();scheduleRealtimeReload(false)}).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>scheduleRealtimeReload(false)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>scheduleRealtimeReload(false)).subscribe()}
+function subscribe(){db.channel('padel-live').on('postgres_changes',{event:'*',schema:'public',table:'participants'},()=>scheduleRealtimeReload(true)).on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},()=>{if(isAdmin){void refreshAuditToday();if(archiveMode==='audit'&&$('#view-history').classList.contains('active'))loadAudit(true)}}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},async()=>{const data=await loadSessions().catch(()=>null);if(data?.length){sessions=data;if(activeSession)activeSession=sessions.find(s=>s.id===activeSession.id)||activeSession}invalidateCredits();scheduleRealtimeReload(false)}).on('postgres_changes',{event:'*',schema:'public',table:'matches'},()=>scheduleRealtimeReload(false)).on('postgres_changes',{event:'*',schema:'public',table:'sets'},()=>scheduleRealtimeReload(false)).subscribe(st=>realtimeStatus(st))}
 async function startApp(){
  try{await ensureSessions();archiveSig=sessions.filter(isArchived).length;await refreshSessionCounts();
   const want=new URLSearchParams(location.search).get('session_date'),pick=sessions.find(x=>x.session_date===want)||nextOpenSession();
   await loadSession(pick.id);void pcLoadPhotos().then(()=>{if(activeSession)renderList()});await loadLeaderboard();
   if(!appStarted){subscribe();appStarted=true}
-  $('#status').textContent=isGuest?'Live verbonden · Gastmodus (alleen lezen)':isAdmin?'Live verbonden · Adminmodus':'Live verbonden · Groepsaccount'}
+  $('#status').textContent=isGuest?'Live verbonden · Gastmodus (alleen lezen)':isAdmin?'Live verbonden · Adminmodus':(currentPlayer?'Live verbonden · '+currentPlayer:'Live verbonden · Groepsaccount')}
  catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis',quip('error'))}}
+let currentPlayer=null;
 async function setAuth(session){
+ if(recovery.active){showRecover();return}
  currentUser=session?.user||null;osUpdate();if(currentUser)setTimeout(()=>void padelSyncDevice(),1200);
- if(!currentUser){isAdmin=false;isGuest=false;document.body.classList.remove('is-admin','guest-mode');clearInterval(auditTodayTimer);void refreshAuditToday();$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');adminView=null;return}
- isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;
+ if(!currentUser){isAdmin=false;isGuest=false;currentPlayer=null;void loadLoginPlayers();document.body.classList.remove('is-admin','guest-mode');clearInterval(auditTodayTimer);void refreshAuditToday();$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');adminView=null;return}
+ isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;currentPlayer=(!isGuest&&!isAdmin&&currentUser.app_metadata?.role==='player')?(currentUser.app_metadata.player_name||null):null;
  document.body.classList.toggle('is-admin',isAdmin);document.body.classList.toggle('guest-mode',isGuest);startAuditToday();
  $('#guestBanner').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);$('#adminTab').classList.toggle('hidden',!isAdmin);$('#guestBtn').hidden=isGuest;$('#extraAdd').hidden=isGuest;
  if(!isAdmin&&archiveMode==='audit')archiveMode='future';
- $('#footerRole').textContent=isGuest?'Gast · alleen lezen':isAdmin?'Admin':'Groepsaccount';
+ $('#footerRole').textContent=isGuest?'Gast · alleen lezen':isAdmin?'Admin':(currentPlayer||'Groepsaccount');$('#pwBtn').hidden=!currentPlayer;
  $('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await loadExt();void loadSeasonBgs();await startApp()}
 $('#logoutBtn').onclick=signOut;
 (async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}
  const {data:{session}}=await db.auth.getSession();await setAuth(session);if(session&&session.user?.app_metadata?.role!=='guest')void registerLoginIp(session);
- db.auth.onAuthStateChange(async(ev,s)=>{await setAuth(s);if(ev==='SIGNED_IN'&&s&&s.user?.app_metadata?.role!=='guest')void registerLoginIp(s)})})();
+ db.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{try{const same=!!(s&&currentUser&&s.user&&s.user.id===currentUser.id);if(same&&(ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED'||ev==='INITIAL_SESSION'||ev==='USER_UPDATED'))return;await setAuth(s);if(ev==='SIGNED_IN'&&s&&s.user?.app_metadata?.role!=='guest')void registerLoginIp(s)}catch(er){console.warn('Auth-event:',er)}},0)})})();
 
 
 /* ---------- iPad/desktop: menu links, agenda-pijlen ---------- */
@@ -1646,7 +1982,8 @@ async function refreshAll(){
 /* Thema (licht/donker) */
 (function(){const b=$('#themeSwitch'),root=document.documentElement;
  function apply(t,save){root.setAttribute('data-theme',t);b.setAttribute('aria-checked',String(t==='dark'));b.setAttribute('aria-label',t==='dark'?'Donkere modus uitzetten':'Donkere modus aanzetten');const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0A0C10':'#F2F3F7');if(save){try{localStorage.setItem('padel_theme',t)}catch{}}}
- apply(root.getAttribute('data-theme')==='dark'?'dark':'light',false);b.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark',true))})();
+ apply(root.getAttribute('data-theme')==='dark'?'dark':'light',false);b.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark',true));
+   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{try{if(localStorage.getItem('padel_theme'))return}catch{}apply(e.matches?'dark':'light',false)})}catch{}})();
 
 </script>
 <script src="./padel-badge.js" defer></script>
