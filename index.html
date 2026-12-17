@@ -1725,7 +1725,7 @@ const cleanUrl=()=>{try{history.replaceState(null,'',location.pathname)}catch{}}
 async function pwCall(body,admin){
  try{const h={'Content-Type':'application/json',apikey:SUPABASE_KEY};
   if(admin){const {data:{session}}=await db.auth.getSession();if(!session)return {ok:false,status:401,j:{error:'forbidden'}};h.Authorization='Bearer '+session.access_token}
-  const r=await fetch(SUPABASE_URL+'/functions/v1/padel-login',{method:'POST',headers:h,body:JSON.stringify(body)});
+  const r=await fetch(SUPABASE_URL+'/functions/v1/quick-endpoint',{method:'POST',headers:h,body:JSON.stringify(body)});
   return {ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}}
  catch{return {ok:false,status:0,j:{error:'offline'}}}}
 async function pwBusy(btn,txt,fn){if(lp.busy)return;lp.busy=true;const old=btn.textContent;btn.disabled=true;btn.textContent=txt;try{return await fn()}finally{lp.busy=false;btn.disabled=false;btn.textContent=old}}
