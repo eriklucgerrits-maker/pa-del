@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="2026.12.17-3">
+<meta name="app-version" content="1.0.0">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -27,7 +27,7 @@ html[data-theme=dark]{--bg:#090B0F;--panel:rgba(17,20,26,.95);--panelS:#14171D;-
 #week.match{--fill:#D83C47;--acc:#D83C47;--acc-soft:rgba(216,60,71,.13);--blue:#D83C47}
 html[data-theme=dark] #week.match{--fill:#E0434F;--acc:#FF6671;--acc-soft:rgba(255,102,113,.18);--blue:#FF6671}
 
-/* ---- Seizoensachtergrond: foto + kleurfilter ---- */
+
 :root{--wt:rgba(232,238,246,.86);--wb:rgba(232,238,246,.62)}
 :root[data-season=winter]{--wt:rgba(238,243,249,.90);--wb:rgba(230,238,247,.68)}
 :root[data-season=lente]{--wt:rgba(237,245,233,.87);--wb:rgba(224,238,218,.62)}
@@ -59,7 +59,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 main{padding:0 16px}.view{display:none}.view.active{display:block}
 h1,h2,h3,h4{margin:0}
 .mut{color:var(--mut)}.small{font-size:calc(13px*var(--tf,1))}.c{text-align:center}.err{color:var(--red)}.status{font-size:calc(13px*var(--tf,1));color:var(--mut);text-align:center;margin:10px 0}
-/* header */
+
 :root{--topgap:20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + var(--topgap)) 16px 2px}
 .logo{font-size:clamp(23px,7vw,28px);font-weight:850;letter-spacing:-.045em;line-height:1.05;white-space:nowrap}.logo span{color:var(--ttl2)}
@@ -69,7 +69,7 @@ h1,h2,h3,h4{margin:0}
 .theme-switch svg{position:absolute;width:16px;height:16px;transition:opacity .18s,transform .22s}.ts-sun{color:#F5A000}.ts-moon{color:#4B54C8;opacity:0;transform:rotate(-40deg) scale(.6)}
 html[data-theme=dark] .ts-knob{transform:translateX(22px);background:#E9ECFF}html[data-theme=dark] .ts-sun{opacity:0;transform:rotate(40deg) scale(.6)}html[data-theme=dark] .ts-moon{opacity:1;transform:none}
 .guest-banner{margin:4px 16px 8px;padding:11px 14px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:calc(13px*var(--tf,1))}
-/* cards, buttons, fields */
+
 .card{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
 .btn{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--row2);color:var(--ink);font-weight:650;font-size:calc(15px*var(--tf,1));display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.primary{background:var(--fill);color:#fff;box-shadow:inset 0 .5px 0 var(--hl)}.btn.tint{background:var(--acc-soft);color:var(--acc)}.btn.wa{background:var(--thu);color:var(--on-thu)}.btn.danger{background:rgba(216,60,71,.13);color:var(--red)}
@@ -85,14 +85,12 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .pill{display:inline-flex;align-items:center;font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:var(--green-soft);color:var(--green)}.pill.match{background:rgba(216,60,71,.13);color:var(--red)}.pill.off{background:var(--row2);color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:calc(100% - 28px);max-width:520px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(30,32,38,.92);color:#fff;font-size:calc(13.5px*var(--tf,1));opacity:0;pointer-events:none;transition:.25s;z-index:400;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 36px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}.toast b{font-size:calc(14.5px*var(--tf,1))}.toast span{opacity:.82}
-/* tabbar */
+
 .tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:100;display:flex;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bar);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-top:.5px solid var(--line)}
 .tabbar button{position:relative;flex:1;min-width:0;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border-radius:12px;font-size:calc(12px*var(--tf,1));font-weight:650}
 .tabbar button svg{width:25px;height:25px}.tabbar button.active{color:var(--acc);background:var(--acc-soft)}
 .audit-today-badge{position:absolute;top:1px;left:calc(50% + 6px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#D83C47;color:#fff!important;font-size:calc(12px*var(--tf,1));font-weight:800;display:grid;place-items:center;border:2px solid var(--panel);box-sizing:content-box;line-height:1}
-.account-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:6px 16px 8px;font-size:calc(13px*var(--tf,1));color:var(--mut)}
-.account-footer button{border:0;background:none;color:var(--acc);font-size:calc(13px*var(--tf,1));font-weight:650;padding:6px 2px}.account-footer .footer-logout{color:var(--mut);font-weight:500;text-decoration:underline;text-underline-offset:3px}.os-panel small{display:none}
-/* sheet */
+
 .sheet-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{width:100%;max-width:560px;max-height:90dvh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .26s cubic-bezier(.2,.9,.3,1)}
 .sheet-grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 8px}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.sheet-head h3{font-size:calc(19px*var(--tf,1));letter-spacing:-.025em}
@@ -101,7 +99,7 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .kvs{display:grid;gap:6px;margin:10px 0}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--row);border-radius:10px;font-size:calc(13px*var(--tf,1))}.kv b{text-align:right;overflow-wrap:anywhere;font-weight:650}
 @keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0}}
 .notice{display:flex;flex-direction:column;gap:3px;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-size:calc(13.5px*var(--tf,1))}.notice code,.mut code{background:var(--row2);padding:1px 5px;border-radius:5px;font-size:.92em;color:var(--ink)}
-/* week: dates */
+
 .dates{margin:0 -16px}.dtabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 10px;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}.dtabs::-webkit-scrollbar{display:none}
 .dtab{position:relative;flex:0 0 73px;height:75px;border:0;border-radius:15px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-snap-align:start}
 .dtab i{font-style:normal;font-size:calc(12px*var(--tf,1));font-weight:700;letter-spacing:.06em;color:var(--mut)}.dtab b{font-size:calc(24px*var(--tf,1));font-weight:800;letter-spacing:-.04em;line-height:1.05}.dtab em{font-style:normal;font-size:calc(12px*var(--tf,1));font-weight:600;color:var(--mut)}
@@ -109,7 +107,7 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .dtab.match:not(.active) i,.dtab.match:not(.active) b,.dtab.match:not(.active) em{color:var(--red)}.dtab.cancelled{opacity:.55}.dtab.cancelled b{text-decoration:line-through}
 .dbadge{position:absolute;top:-9px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:12px;display:grid;place-items:center;font-size:calc(12px*var(--tf,1));font-weight:800;color:#fff;border:2px solid var(--bg);box-sizing:content-box;line-height:1}
 .dbadge.zero{background:#8A93A3}.dbadge.low{background:#D83C47}.dbadge.ready{background:var(--thu);color:var(--on-thu)}.dbadge.over{background:#E8820C}
-/* week: session card */
+
 .scard{padding:14px 14px 12px}.session-summary{position:relative;margin-bottom:10px}.session-info{min-width:0}
 .session-dow{display:block;font-size:calc(13px*var(--tf,1));font-weight:700;letter-spacing:.08em;color:var(--acc);margin-bottom:2px}
 .date-title{font-size:calc(clamp(25px,7.2vw,30px)*var(--tf,1));font-weight:800;letter-spacing:-.04em;line-height:1.1}.time{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:calc(14px*var(--tf,1));margin-top:2px}
@@ -117,7 +115,7 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .note-line{font-size:calc(13.5px*var(--tf,1));color:var(--ink);margin:0 0 12px;padding:9px 12px;border-radius:12px;background:var(--row);overflow-wrap:anywhere}
 .cancel-banner{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--row2);color:var(--mut);font-size:calc(13.5px*var(--tf,1));font-weight:600}
 .locked-note{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:calc(13px*var(--tf,1));font-weight:600}
-/* week: players */
+
 .pcard{padding:14px 12px 12px}.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.ph h2{font-size:calc(20px*var(--tf,1));font-weight:800;letter-spacing:-.03em}
 .occline{margin:1px 0 0;font-size:calc(13px*var(--tf,1));color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.occline b{color:var(--ink)}.occline b.ok{color:var(--green)}.occline em{font-style:normal;color:var(--amber);font-weight:650}
 .pips{display:none}
@@ -135,11 +133,11 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .gx{flex:none;width:40px;height:40px;margin-right:2px;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:50%}
 .quip{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:calc(13.5px*var(--tf,1));font-weight:600;line-height:1.35}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.actions .btn{min-width:0}.actions .btn.has{box-shadow:inset 0 0 0 1.5px var(--acc)}
-/* match */
+
 .match-box{display:none}.match-box.show{display:block}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .team-col{background:var(--row);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start}.team-col h4{font-size:calc(14px*var(--tf,1));color:var(--acc)}.team-col .fld{min-height:42px;padding:8px 8px;font-size:calc(15px*var(--tf,1))}.tsl{font-size:calc(12px*var(--tf,1));font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
 .tset{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:6px;font-size:calc(13px*var(--tf,1));font-weight:700}.tset .fld{text-align:center;font-weight:800}
-/* share-kaart (vaste kleuren voor html2canvas) */
+
 .share-export-card{background:linear-gradient(135deg,#0A3F99,#1569E0)!important;color:#fff!important;border-radius:20px!important;padding:14px!important;box-shadow:none!important;font-family:var(--font)}.share-export-card.is-match{background:linear-gradient(135deg,#8E1B2E,#D83C47)!important}
 .share-export-card .session-dow,.share-export-card .date-title,.share-export-card .time,.share-export-card .note-line{color:#fff!important;background:none!important}.share-export-card .note-line{padding:0;font-size:12px}.share-export-card .session-summary{margin-bottom:6px}
 .share-export-card .session-type-badge,.share-export-card .session-type-badge.is-match{position:static;background:#B9F43D!important;color:#1d3a05!important}.share-export-card.is-match .session-type-badge{background:#FFE5E8!important;color:#8F2336!important}
@@ -147,16 +145,13 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .sx-roster{margin-top:8px;padding:10px;border-radius:12px;background:rgba(5,25,70,.3);color:#fff;text-align:left}.sx-roster strong{display:block;font-size:13px;margin-bottom:4px;color:#fff}.sx-roster strong.sx-res{margin-top:10px;font-size:11px;color:#DCECFF}.sx-roster p{margin:0;font-size:12px;color:#fff}
 .sx-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.2)}.sx-av{position:relative;flex:0 0 46px;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #B9F43D;background:#EAF3FF;color:#165CA8;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-sizing:border-box}.sx-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sx-id{flex:1;min-width:0}.sx-nm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:850;color:#fff}.sx-tm{font-size:9px;padding:2px 5px;border-radius:5px;background:rgba(255,255,255,.2);color:#E5F1FF}.sx-hi{display:inline-block;margin-top:3px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.18);color:#B9F43D;font-size:10px;font-weight:800}.sx-info{display:block;margin-top:3px;font-size:10px;color:#E5F1FF}.sx-st{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:3px;font-size:10px;color:#DCECFF}
-/* login */
+
 .login-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(22px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse 120% 50% at 50% 0%,color-mix(in srgb,var(--fill) 12%,transparent),transparent 70%)}
 .login-card{width:min(440px,100%);background:var(--panel);border-radius:26px;padding:26px 20px 20px;box-shadow:0 0 0 .5px var(--line),0 24px 60px rgba(0,0,0,.12);text-align:center}
 .login-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:calc(19px*var(--tf,1));font-weight:850;letter-spacing:-.04em}.login-brand b{color:var(--ttl2)}.login-icon{width:40px;height:40px;color:var(--fill)}
 .login-card h1{font-size:calc(26px*var(--tf,1));letter-spacing:-.04em;margin:20px 0 4px}.login-card p{margin:0 0 18px;color:var(--mut);font-size:calc(14px*var(--tf,1))}
-.login-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.login-role{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 4px 12px;border:1.5px solid transparent;border-radius:16px;background:var(--row);color:var(--ink)}.login-role[aria-pressed=true]{border-color:var(--fill);background:var(--acc-soft)}
-.role-art{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:var(--panel);color:var(--fill);box-shadow:0 0 0 .5px var(--line)}.role-art svg{width:38px;height:38px}.login-role strong{font-size:calc(15px*var(--tf,1))}.login-role small{font-size:calc(12px*var(--tf,1));color:var(--mut)}
 .login-error{color:var(--red);font-size:calc(13px*var(--tf,1));min-height:20px;margin-top:8px}.login-foot{border-top:.5px solid var(--line);padding-top:14px;margin-top:8px;color:var(--mut);font-size:calc(12px*var(--tf,1))}
-/* players */
+
 .pg{font-size:calc(32px*var(--tf,1));font-weight:850;letter-spacing:-.045em;margin:8px 2px 12px}
 .phero{background:linear-gradient(150deg,#0A3F99,#1569E0);color:#fff;border-radius:20px;padding:18px 14px}.hero-eyebrow{font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.14em;color:#CFE2FF;text-transform:uppercase}.phero h3{font-size:calc(22px*var(--tf,1));letter-spacing:-.03em;margin:5px 0 14px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{position:relative;text-align:left;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:12px;min-width:0}.kpi b{display:block;font-size:calc(28px*var(--tf,1));line-height:1.1;color:#B9F43D;font-weight:850;overflow-wrap:anywhere}.kpi small{font-size:calc(12px*var(--tf,1));color:#E2EEFF;font-weight:600}.kpi em{display:block;font-style:normal;font-size:calc(12px*var(--tf,1));color:#CFE2FF;margin-top:3px}
@@ -184,7 +179,7 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .pc-name{position:relative;z-index:1;text-align:center;font-size:26px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}.pc-club{text-align:center;color:#c5e0ff;font-size:11px;letter-spacing:2px;font-weight:800;margin:6px 0 16px}.pc-divider{height:1px;background:linear-gradient(90deg,transparent,#B9F43D99,transparent);margin-bottom:14px}
 .pc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 19px;position:relative;z-index:1}.pc-stat{display:flex;align-items:center;gap:8px}.pc-stat b{font-size:25px;line-height:1;color:#B9F43D;min-width:35px}.pc-stat span{font-size:14px;font-weight:900;letter-spacing:1px}.pc-footer{text-align:center;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-top:20px;color:#d4e6ff}
 .pc-editor h4{font-size:16px}.pc-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pc-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--mut)}.pc-field.full{grid-column:1/-1}
-/* archief */
+
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filters .fld{min-height:42px;font-size:calc(14px*var(--tf,1))}.filters .btn,.filters .lbl2{min-width:0}.archive-tabs{margin-top:2px}
 .hitem{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-bottom:8px}.hitem.off{opacity:.6}
 .htile{text-align:center;border-radius:12px;background:var(--row);overflow:hidden;align-self:start}.htile b{display:block;padding-top:7px;font-size:calc(12px*var(--tf,1));color:var(--acc);letter-spacing:.06em}.htile strong{display:block;font-size:calc(25px*var(--tf,1));line-height:1.1;letter-spacing:-.03em}.htile span{display:block;margin-top:5px;padding:3px 0;background:var(--fill);color:#fff;font-size:calc(12px*var(--tf,1));font-weight:700}.htile.match span{background:#D83C47}
@@ -194,7 +189,7 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .atitle{font-size:calc(13px*var(--tf,1))}.aact{font-size:calc(12px*var(--tf,1));font-weight:800;color:var(--green);text-transform:uppercase}.aentry.out .aact{color:var(--red)}.ameta{font-size:calc(12px*var(--tf,1));color:var(--mut);line-height:1.5;margin-top:2px}.asum{font-size:calc(13px*var(--tf,1));margin-top:4px}.achanges{display:grid;gap:6px;margin-top:8px}.achange{padding:8px 10px;border-radius:10px;background:var(--row);font-size:calc(13px*var(--tf,1))}.av2{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:calc(13px*var(--tf,1))}.av2 s{opacity:.6}.av2 b{color:var(--green)}.av2 i{font-style:normal;opacity:.6}
 .adel{border:0;background:none;color:var(--red);font-size:calc(13px*var(--tf,1));padding:8px 0 0}.audit-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:calc(13px*var(--tf,1));color:var(--mut)}
 .linked{margin-top:14px;border-top:.5px solid var(--line);padding-top:10px;font-size:calc(13px*var(--tf,1))}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
-/* beheer */
+
 .a-head{margin:6px 0 12px}.a-head h2{font-size:calc(30px*var(--tf,1));font-weight:850;letter-spacing:-.045em}.a-head p{margin:4px 0 0;font-size:calc(14px*var(--tf,1))}
 .agroup{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px}
 .arow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:0;border-bottom:.5px solid var(--line);background:transparent;color:var(--ink);text-align:left}.arow:last-child{border-bottom:0}.arow.static{cursor:default}.arow.dim{opacity:.5}
@@ -202,10 +197,10 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--row)}.swrow span{display:flex;flex-direction:column}.swrow small{font-size:calc(13px*var(--tf,1));color:var(--mut)}.swrow input{position:absolute;opacity:0;pointer-events:none}
 .sw{flex:none;position:relative;width:51px;height:31px;border-radius:16px;background:var(--row2);transition:.2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:.2s}.swrow input:checked+.sw{background:var(--thu)}html[data-theme=dark] .swrow input:checked+.sw:after{background:#1d3a05}.swrow input:checked+.sw:after{transform:translateX(20px)}
 @media(min-width:700px){body{background:var(--bg)}.dtabs{padding-left:calc(16px)}}
-@media(max-width:360px){.pbtn{font-size:calc(15px*var(--tf,1))}.pb{padding:5px 8px}.actions .btn{font-size:calc(14px*var(--tf,1));padding:0 10px}.logo{font-size:22px}.login-roles{gap:6px}}
+@media(max-width:360px){.pbtn{font-size:calc(15px*var(--tf,1))}.pb{padding:5px 8px}.actions .btn{font-size:calc(14px*var(--tf,1));padding:0 10px}.logo{font-size:22px}}
 @media(max-height:760px) and (max-width:480px){.prow,.pbtn{min-height:41px}.plist{gap:5px}:root{--topgap:16px}}
 
-/* ---- Extra sessies ---- */
+
 :root{--ex:#6B4FE0;--ex-soft:rgba(107,79,224,.13)}
 html[data-theme=dark]{--ex:#A593FF;--ex-soft:rgba(165,147,255,.18)}
 .dtab.add{gap:1px;border:1.5px dashed color-mix(in srgb,var(--ex) 70%,transparent);background:transparent;box-shadow:none;color:var(--ex)}
@@ -221,7 +216,7 @@ html[data-theme=dark]{--ex:#A593FF;--ex-soft:rgba(165,147,255,.18)}
 input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:left;-webkit-appearance:none;appearance:none;min-height:46px}
 .share-export-card .extra-banner{background:rgba(255,255,255,.18)!important;color:#fff!important;padding:7px 10px}.share-export-card .extra-banner .xt b,.share-export-card .extra-banner .xt small{color:#fff!important}
 
-/* ---- Datumreeks: Extra-tegel altijd zichtbaar, niet-vol-meldingen ---- */
+
 .dates{display:flex;align-items:flex-start}
 .dtab.add{flex:0 0 68px;margin:10px 0 10px 16px}
 .dtabs{position:relative;flex:1 1 auto;min-width:0;padding:10px 16px 10px 10px;scroll-padding:0 16px 0 10px}
@@ -240,7 +235,7 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
 .whochips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.whochips span{padding:7px 11px;border-radius:99px;background:var(--row);font-size:calc(14px*var(--tf,1));font-weight:650}.whochips small{font-weight:500;color:var(--mut)}
 .share-export-card .full-banner{display:none}
 
-/* ---- Baan, spelvorm, tijdkiezers ---- */
+
 .court-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:calc(13px*var(--tf,1));font-weight:800;letter-spacing:.01em;margin-left:2px}
 .court-chip[hidden]{display:none}
 .share-export-card .court-chip{background:rgba(255,255,255,.22)!important;color:#fff!important}
@@ -254,7 +249,7 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
 .seg button small{font-size:calc(12px*var(--tf,1));font-weight:500;opacity:.85;margin-left:2px}
 .two select.fld{min-height:46px}
 
-/* ---- Sessie afgelasten: eigen blok, los van credits ---- */
+
 .sess-acts{margin:20px 0 6px}
 .sa-h{font-size:calc(13px*var(--tf,1));font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 6px 7px}
 .sa-card{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
@@ -266,7 +261,7 @@ input[type=date].fld,input[type=time].fld{display:block;min-width:0;text-align:l
 html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 .cx-list{margin:8px 0 6px;padding:0 0 0 20px;color:var(--mut);font-size:calc(14.5px*var(--tf,1));line-height:1.55}.cx-list li{margin:2px 0}
 
-/* ---- Extra-rij: paars veld (4/5) + rode afgelast-knop (1/5) ---- */
+
 .extra-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 10px;align-items:stretch}
 .extra-row.has-act{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
 .extra-row .extra-banner{margin:0}
@@ -277,7 +272,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 .share-export-card .extra-row{display:block!important}
 .sess-acts{display:none!important}
 
-/* ---- Merk, trek-om-te-verversen, achtergrondbeheer ---- */
+
 .logo #brandA{color:var(--ink)}
 #ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:150;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-44px)}
 .ptr-pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0 0 .5px var(--line),0 6px 18px rgba(0,0,0,.14);font-size:calc(13px*var(--tf,1));font-weight:650;color:var(--mut)}
@@ -287,9 +282,8 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 .bgprev{flex:none;width:54px;height:54px;border-radius:12px;background-size:cover;background-position:center;background-color:var(--row2);box-shadow:0 0 0 .5px var(--line)}
 
-/* ================= iPad / desktop: menu links, slimme indeling ================= */
+
 #sidebar{display:none}
-.sb-theme{display:contents}.sb-theme>span{display:none}
 .dnav{display:none}
 .pd-a,.pd-b,.pd-c{display:contents}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}}
@@ -300,7 +294,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  main{max-width:1240px;margin:0 auto;padding:30px var(--pad) 0}
  .guest-banner{width:calc(100% - 2*var(--pad));max-width:1184px;margin:24px auto -8px}
 
- /* --- Menu links --- */
+ 
  #sidebar{display:flex;position:fixed;left:0;top:0;bottom:0;width:var(--sb);z-index:120;flex-direction:column;align-items:stretch;padding:calc(env(safe-area-inset-top,0px) + 18px) 8px calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--bar);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-right:.5px solid var(--line);overflow-y:auto;overflow-x:hidden}
  #sidebar .top{position:static;display:block;padding:0 0 16px;margin:0}
  #sidebar .logo{font-size:13px;line-height:1.08;text-align:center;letter-spacing:-.02em;white-space:normal}
@@ -308,14 +302,9 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #sidebar .sublogo{display:none}
  #sidebar .tabbar{position:static;transform:none;left:auto;bottom:auto;width:100%;max-width:none;flex-direction:column;gap:4px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
  #sidebar .tabbar button{flex:none;width:100%;padding:10px 2px 8px}
- #sidebar .account-footer{margin-top:auto;flex-direction:column;align-items:center;gap:2px;padding:10px 0 0;border-top:.5px solid var(--line);text-align:center}
- #sidebar .account-footer .sep,#sidebar #footerRole{display:none}
- #sidebar .account-footer button{padding:6px 2px;font-size:calc(12px*var(--tf,1))}
- #sidebar .os-panel{display:flex;flex-direction:column;align-items:center}
- .sb-theme{display:flex;justify-content:center;padding:4px 0 8px}
  #sidebar .theme-switch{transform:scale(.86)}
 
- /* --- Agenda --- */
+ 
  .dates{margin:0 0 6px;align-items:center}
  .dtab.add{margin:10px 0 10px 0}
  .dtabs{padding:10px 20px 10px 14px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);scroll-behavior:smooth}
@@ -327,13 +316,13 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  .court,.chips{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}
  .card{padding:18px 20px}.scard{padding:18px 20px 16px}.pcard{padding:18px 20px 16px}
 
- /* --- Spelers --- */
+ 
  .phero{padding:22px 24px}
  .pl-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
  .pl-card{padding:14px}
  .banner{padding:22px 20px}
 
- /* --- Archief --- */
+ 
  .archive-tabs{max-width:480px}
  #historyFilters{grid-template-columns:220px minmax(0,1fr);max-width:720px}
  #auditPanel .filters{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end}
@@ -343,7 +332,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #auditList>:not(.aentry){grid-column:1/-1}
  .hitem,.aentry{margin-bottom:0}
 
- /* --- Beheer: menu links, inhoud rechts --- */
+ 
  .a-split{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
  .a-nav{position:sticky;top:24px;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
  .anav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;cursor:pointer;color:var(--ink)}
@@ -353,7 +342,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  .a-pane{min-width:0;max-width:860px}
  .a-pane .a-head{margin-top:0}
 
- /* --- Pop-ups als venster, toast en trek-balk naast het menu --- */
+ 
  .sheet-ov{align-items:center;padding:24px 24px 24px var(--sb)}
  .sheet{border-radius:22px;max-width:540px;max-height:min(88dvh,860px);padding:16px 22px 22px;animation:pop .2s ease-out}
  .sheet-grab{display:none}
@@ -383,16 +372,10 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #sidebar .tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:calc(15px*var(--tf,1));border-radius:12px}
  #sidebar .tabbar button svg{width:22px;height:22px}
  #sidebar .audit-today-badge{position:static;margin:0 0 0 auto;border:0;box-sizing:border-box}
- #sidebar .account-footer{align-items:stretch;gap:0;padding:12px 0 0;text-align:left;justify-content:flex-start}
- #sidebar #footerRole{display:block;padding:2px 10px 8px;font-size:calc(13px*var(--tf,1))}
- #sidebar .account-footer button{padding:8px 10px;font-size:calc(13px*var(--tf,1));text-align:left}
- #sidebar .os-panel{align-items:stretch}
- .sb-theme{justify-content:space-between;align-items:center;padding:2px 10px 10px}
- .sb-theme>span{display:inline;font-size:calc(13px*var(--tf,1));font-weight:600;color:var(--mut)}
  #sidebar .theme-switch{transform:none}
 
 
- /* Spelers */
+ 
  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
  .kpi{padding:14px 16px}
  #playersDetail:not([hidden]){display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);column-gap:24px;align-items:start;grid-template-rows:auto auto auto 1fr;grid-template-areas:"back back" "chips chips" "a b" "c b"}
@@ -406,11 +389,11 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  #historyList{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
 }
 
-/* ================= iPad / desktop: verfijning (iPhone blijft ongewijzigd) ================= */
+
 .pav,.atic,.atcnt{display:none}
 
 @media (min-width:800px) and (min-height:500px){
- /* Profielfoto naast de naam, nummer als bolletje op de foto */
+ 
  .plist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
  .plist .prow{border-radius:16px}
  .plist .pbtn{grid-template-columns:50px minmax(0,1fr) auto;gap:12px;min-height:62px;padding:0 12px 0 8px;font-size:calc(17px*var(--tf,1))}
@@ -432,7 +415,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  .plist .prow.guest .pbtn{grid-template-columns:46px minmax(0,1fr) auto;gap:10px;padding:0 4px 0 8px}
  .plist .prow.guest .pname small{overflow:hidden;text-overflow:ellipsis}
 
- /* Gewone sessiekaart staat volle breedte: info links, Training/Match rechts */
+ 
  #sessionCard .mode-switch{min-height:52px}
 }
 
@@ -445,7 +428,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
 }
 
 @media (min-width:1280px) and (min-height:500px){
- /* Links en rechts even hoog; wedstrijdkaart eronder over de volle breedte */
+ 
  #week.view.active{display:grid;grid-template-columns:minmax(340px,.8fr) minmax(0,1.2fr);column-gap:24px;align-items:start;grid-template-areas:"dates dates" "attn attn" "lock lock" "sess list" "match match" "stat stat"}
  #week .dates{grid-area:dates}#week #attn{grid-area:attn}#week #lockNote{grid-area:lock}#week #sessionCard{grid-area:sess}#week .pcard{grid-area:list}#week #matchBox{grid-area:match}#week #status{grid-area:stat}
  #week #sessionCard,#week .pcard{align-self:stretch;margin-bottom:12px;display:flex;flex-direction:column}
@@ -472,7 +455,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  .so-bar i.on{background:var(--thu)}.sess-occ.over .so-bar i.on{background:var(--amber)}
  .so-sub{font-size:calc(14px*var(--tf,1));font-weight:650;color:var(--ink)}
 }
-/* ---- Archief: kop met tabs, filterbalk ---- */
+
 @media (min-width:800px) and (min-height:500px){
  #view-history.active{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
  #view-history>.pg{margin:0 2px 18px;grid-column:1;grid-row:1}
@@ -495,7 +478,7 @@ html[data-theme=dark] .btn.danger-solid{background:#E0434F}
  .archive-tabs .archive-tab:not(.active):hover{background:var(--row);color:var(--ink)}
 }
 
-/* ================= Ronde 4: tikvlakken, tekstgrootte, update-balk ================= */
+
 :root{--mut:#5A6270}html[data-theme=dark]{--mut:#A0A7B4}
 html,body{max-width:100%;overflow-x:hidden}
 .btn.small,.xlink{min-height:44px}
@@ -504,9 +487,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .theme-switch::after{content:"";position:absolute;inset:-7px -5px}
 .prow,.pbtn{min-height:48px}
 .tabbar button{min-height:54px}
-.account-footer button:not(.theme-switch){min-height:44px;padding:8px 6px}
-.login-role small{overflow-wrap:anywhere}
-.app-ver{font-size:calc(12px*var(--tf,1));color:var(--mut)}
 @media(pointer:coarse){input,select,textarea{font-size:16px!important}}
 .upd-bar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--fill);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:calc(14.5px*var(--tf,1));font-weight:650}
 .upd-bar[hidden]{display:none}.upd-bar .btn{background:#fff;color:var(--fill);flex:none}
@@ -518,14 +498,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .ts-seg button{min-height:52px;font-size:calc(16px*var(--tf,1))}
 @media (min-width:800px) and (min-height:500px){.upd-bar{left:calc(50% + var(--sb)/2)}}
 html[data-ts=l]{--tf:1.15}html[data-ts=xl]{--tf:1.3}
-
-/* ================= Ronde 5: inloggen met sms-code, eigen account ================= */
-.login-roles.four{grid-template-columns:1fr 1fr}
-#smsFlow{text-align:center}#smsFlow[hidden]{display:none}
 .sms-hi{font-size:calc(21px*var(--tf,1));font-weight:800;letter-spacing:-.02em;margin:2px 0 10px}
-.sms-names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sms-name{min-height:62px;padding:10px;border-radius:16px;background:var(--row);border:1.5px solid transparent;color:var(--ink);font-size:calc(19px*var(--tf,1));font-weight:800;overflow-wrap:anywhere}
-.sms-name:hover,.sms-name:focus-visible{border-color:var(--fill)}
 input.sms-code{width:100%;text-align:center;font-size:calc(40px*var(--tf,1))!important;letter-spacing:.3em;font-weight:850;min-height:76px;padding:12px 8px 12px calc(8px + .3em);font-variant-numeric:tabular-nums;margin:6px 0 12px}
 .sms-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .sms-links button{background:none;border:0;color:var(--acc);font-weight:700;min-height:44px;padding:8px 12px;text-decoration:underline;font-size:calc(15px*var(--tf,1))}
@@ -535,9 +509,6 @@ input.sms-code{width:100%;text-align:center;font-size:calc(40px*var(--tf,1))!imp
 .prow.mine .pbtn{box-shadow:inset 0 0 0 2px var(--fill)}
 .prow.locked .pbtn{cursor:default}
 .sms-chip{display:inline-flex;align-items:center;gap:8px;font-weight:800}.sms-chip i{width:12px;height:12px;border-radius:50%;background:var(--green)}.sms-chip.bad{color:var(--red)}.sms-chip.bad i{background:var(--red)}.sms-chip.warn{color:var(--amber)}.sms-chip.warn i{background:var(--amber)}
-
-/* ================= Ronde 6: naam + wachtwoord, persoonlijke code, herstel ================= */
-.login-roles.four{grid-template-columns:1fr 1fr}
 #pwFlow,#recoverFlow{text-align:center}#pwFlow[hidden],#recoverFlow[hidden]{display:none}
 #pwFlow .lbl,#recoverFlow .lbl{display:block;text-align:left;margin:10px 2px 4px}
 #pwFlow .fld,#recoverFlow .fld{min-height:52px;margin-bottom:6px}
@@ -549,12 +520,118 @@ input.sms-code{width:100%;text-align:center;font-size:calc(40px*var(--tf,1))!imp
 .pw-ok{padding:12px 14px;border-radius:14px;background:var(--green-soft);color:var(--green);font-weight:650;text-align:left;margin:10px 0;line-height:1.4}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 .pinbox{font-size:calc(46px*var(--tf,1));font-weight:850;letter-spacing:.16em;text-align:center;padding:16px 8px 16px calc(8px + .16em);border-radius:16px;background:var(--row);margin:12px 0;font-variant-numeric:tabular-nums}
-.login-card.in-flow .login-roles,.login-card.in-flow>h1,.login-card.in-flow>h1+p{display:none}
+
 .login-card.in-flow{padding-top:22px}
 #pwFlow .sms-hi,#recoverFlow .sms-hi{font-size:calc(23px*var(--tf,1));font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:8px 0 10px;line-height:1.2}
 #pwFlow .mut,#recoverFlow .mut{font-size:calc(15.5px*var(--tf,1));line-height:1.45}
 .arow.acc{flex-wrap:wrap;align-items:flex-start;row-gap:10px}.arow.acc .at{flex:1 1 100%;min-width:0}.arow.acc .at small{display:block;overflow-wrap:anywhere;line-height:1.45}.arow.acc .btn{flex:0 0 auto}
 #acAll{margin:4px 0 12px}
+
+/* ================= Versie 1.0: persoonlijk inloggen, profiel, vakantie ================= */
+/* Kop: nachtmodus + profielfoto rechtsboven */
+.top-actions{display:flex;align-items:center;gap:14px;flex:none}
+.top-actions .theme-switch{margin:0}
+.me-btn{position:relative;flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink)}
+.me-btn[hidden]{display:none}
+.me-avw{position:relative;display:block;line-height:0}
+.me-av{width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:calc(16px*var(--tf,1));line-height:1;box-shadow:0 0 0 2px var(--panel),0 3px 12px rgba(0,0,0,.2)}
+.me-av img{width:100%;height:100%;object-fit:cover;display:block}.me-av svg{width:24px;height:24px}
+.me-gear{position:absolute;right:-5px;bottom:-5px;width:21px;height:21px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;border:2px solid var(--panelS,#fff)}.me-gear svg{width:11px;height:11px}
+.me-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--panelS,#fff)}.me-dot[hidden]{display:none}
+#mainApp.wide main>.top-actions{display:flex;justify-content:flex-end;padding:2px 2px 14px}
+html,body{max-width:100%;overflow-x:hidden}
+
+/* Inlogscherm: foto's */
+.login-card.in-flow>h1,.login-card.in-flow>h1+p,.login-card.in-recover>h1,.login-card.in-recover>h1+p{display:none}
+.login-card.in-flow{padding-top:22px}
+.lg-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 8px;margin:8px 0 6px}
+.lg-tile{width:calc(33.333% - 6px);min-width:86px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 4px;border:0;background:none;color:var(--ink);border-radius:18px;position:relative}
+.lg-tile b{font-size:calc(17px*var(--tf,1));font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere;line-height:1.15}
+.lg-av{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:calc(26px*var(--tf,1));box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px var(--line);transition:box-shadow .15s,transform .15s}
+.lg-av img{width:100%;height:100%;object-fit:cover;display:block}
+.lg-tile:hover .lg-av,.lg-tile:focus-visible .lg-av{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--fill)}
+.lg-tile:active .lg-av{transform:scale(.96)}
+.lg-tile.adm::after{content:"";position:absolute;top:2px;left:calc(50% + 20px);width:24px;height:24px;border-radius:50%;background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='m12 3 7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z'/><path d='m9 12 2 2 4-4'/></svg>") center/14px no-repeat;border:2px solid var(--panel)}
+.lg-who{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 12px}
+.lg-who[hidden]{display:none}
+.lg-who .lg-av{width:68px;height:68px;font-size:calc(22px*var(--tf,1))}
+.lg-who b{font-size:calc(24px*var(--tf,1));font-weight:800;letter-spacing:-.02em;text-align:left;line-height:1.15}
+@media (max-width:359px){.lg-av{width:72px;height:72px}.lg-tile{min-width:76px}}
+.sms-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.sms-links button{background:none;border:0;color:var(--acc);font-weight:700;min-height:44px;padding:8px 12px;text-decoration:underline;font-size:calc(15px*var(--tf,1))}
+.sms-links button[hidden]{display:none}
+
+/* Persoonlijke kaart bovenaan de aanmeldlijst */
+.me-card{margin:2px 0 14px;padding:14px;border-radius:18px;background:var(--acc-soft)}
+.me-card[hidden]{display:none}
+.me-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.me-card-av{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--panel);color:var(--acc);font-weight:850;font-size:calc(18px*var(--tf,1))}
+.me-card-av img{width:100%;height:100%;object-fit:cover}
+.me-card-t b{display:block;font-size:calc(19px*var(--tf,1));font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.me-card-t small{display:block;margin-top:2px;font-size:calc(15px*var(--tf,1));color:var(--mut);line-height:1.35}
+.me-card .me-act{margin:0;min-height:54px;font-size:calc(17px*var(--tf,1))}.me-card .me-act[hidden]{display:none}
+.prow.mine .pname::after{content:" \00B7  jij";font-weight:650;color:var(--mut)}
+.prow.mine .pbtn{box-shadow:inset 0 0 0 2px var(--fill)}
+.prow.locked .pbtn{cursor:default}
+
+/* Vakantie */
+.vac-line{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-size:calc(14.5px*var(--tf,1));font-weight:650;line-height:1.4}
+.vac-line[hidden]{display:none}.vac-line svg{flex:none;width:20px;height:20px;margin-top:1px}
+.pname .vac{display:flex;align-items:center;gap:5px;margin-top:2px;color:var(--amber);font-size:calc(13px*var(--tf,1));font-weight:650;line-height:1.3}.pname .vac svg{flex:none;width:15px;height:15px}
+.pb.vacp{background:var(--amber-soft);color:var(--amber)}.pb.vacp svg{width:15px;height:15px}
+.pf-vac{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border-radius:12px;background:var(--panel)}
+.pf-vac span{flex:1;font-weight:650;font-size:calc(15px*var(--tf,1))}
+.pf-vac button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--red);display:grid;place-items:center}.pf-vac button svg{width:20px;height:20px}
+.pf-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-dates label{font-size:calc(13px*var(--tf,1));font-weight:700;color:var(--mut)}.pf-dates input{margin-top:4px;min-height:48px}
+
+/* Profiel */
+.pf-head{display:flex;align-items:center;gap:14px;margin:2px 0 14px}
+.pf-av{position:relative;flex:none;width:80px;height:80px;border-radius:50%;border:0;padding:0;background:transparent}
+.pf-avi{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;overflow:hidden;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:calc(27px*var(--tf,1))}
+.pf-avi img{width:100%;height:100%;object-fit:cover;display:block}.pf-avi svg{width:36px;height:36px}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;border:2px solid var(--panel)}.pf-cam svg{width:15px;height:15px}
+.pf-who{min-width:0}.pf-who b{display:block;font-size:calc(23px*var(--tf,1));letter-spacing:-.02em;line-height:1.15}
+.pf-who small{display:block;margin-top:2px;color:var(--mut);font-size:calc(14px*var(--tf,1));overflow-wrap:anywhere;line-height:1.35}
+.pf-group{margin:16px 2px 6px;font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pf-card{background:var(--row);border-radius:16px;overflow:hidden}
+.pf-item+.pf-item{border-top:.5px solid var(--line)}
+.pf-row{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border:0;background:none;color:var(--ink);text-align:left}
+.pf-row .pf-t{flex:1;min-width:0}
+.pf-row .pf-t b{display:block;font-size:calc(16px*var(--tf,1));font-weight:700}
+.pf-row .pf-t small{display:block;color:var(--mut);font-size:calc(13.5px*var(--tf,1));line-height:1.35;overflow-wrap:anywhere}
+.pf-row>svg{flex:none;width:18px;height:18px;color:var(--mut);transition:transform .15s}
+.pf-item.open>.pf-row>svg.pf-chev{transform:rotate(90deg)}
+.pf-body{padding:2px 14px 14px}.pf-body[hidden]{display:none}
+.pf-body p{margin:0 0 10px;font-size:calc(14.5px*var(--tf,1));line-height:1.5;color:var(--ink)}
+.pf-body textarea{width:100%;min-height:96px;resize:vertical}
+.pf-body .btn{margin-top:8px}
+.pf-chip{flex:none;padding:3px 9px;border-radius:999px;background:var(--red);color:#fff;font-size:calc(12px*var(--tf,1));font-weight:800}
+.pf-out{margin-top:18px}
+.pf-stat{min-height:20px;margin:6px 2px 0;font-size:calc(13.5px*var(--tf,1));color:var(--mut)}
+.ts-seg button{min-height:48px}
+
+/* Wat is nieuw */
+.rel{margin:0 0 18px}
+.rel-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rel-h b{font-size:calc(20px*var(--tf,1));letter-spacing:-.02em}.rel-h small{color:var(--mut);font-size:calc(13.5px*var(--tf,1))}
+.rel-now{padding:2px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:calc(12px*var(--tf,1));font-weight:800}
+.rel-t{margin:4px 0 8px;font-weight:700;font-size:calc(15.5px*var(--tf,1))}
+.rel h4{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:calc(13px*var(--tf,1));text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.rel h4 i{width:10px;height:10px;border-radius:50%;background:var(--acc)}.rel h4.fix i{background:var(--green)}.rel h4.imp i{background:var(--amber)}
+.rel ul{margin:0;padding:0 0 0 20px}.rel li{margin:5px 0;font-size:calc(15px*var(--tf,1));line-height:1.5}
+.pf-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 6px -6px;padding:0 10px;border:0;background:none;color:var(--acc);font-weight:750;font-size:calc(15px*var(--tf,1))}.pf-back svg{width:16px;height:16px}
+.upd-bar{gap:10px}
+.top .brand{min-width:0;flex:1 1 auto}
+.top .logo{font-size:clamp(20px,5.6vw,26px);white-space:normal}
+.top-actions{gap:10px;margin-left:auto}
+.pname .vac{white-space:normal;overflow:visible;text-overflow:clip;align-items:flex-start}
+.pname .vac>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.pname .vac svg{margin-top:1px}
+.pf-dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pf-dates label{min-width:0}
+.pf-dates input{min-width:0;width:100%;max-width:100%}
+@media (max-width:380px){.pf-dates{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -562,49 +639,43 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <div id="loginScreen" class="login-screen">
  <div class="login-card">
   <div class="login-brand"><svg class="login-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="9" stroke="currentColor" stroke-width="2.6"/><path d="M14 8v24M20 6v28M26 8v24M8 15h24M7 22h26M10 29h20" stroke="currentColor" stroke-width="1.4"/><circle cx="32" cy="31" r="5" fill="#B9F43D" stroke="white" stroke-width="1.5"/></svg><span><span id="lbA">PADEL</span> <b id="lbB">THURSDAY</b></span></div>
-  <h1>Welkom terug!</h1><p>Kies je account om verder te gaan.</p>
-  <div class="login-roles" aria-label="Kies account">
-   <button type="button" class="login-role" data-login-role="speler" aria-pressed="false" hidden><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="22" r="11" stroke="currentColor" stroke-width="3"/><path d="M12 56c2-12 10-18 20-18s18 6 20 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><strong>Ik ben…</strong><small>Met je eigen wachtwoord</small></button>
-   <button type="button" class="login-role" data-login-role="erik" aria-pressed="false"><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="m32 5 22 9v16c0 15-9 24-22 29C19 54 10 45 10 30V14L32 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m22 31 7 7 14-16" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Admin</strong><small>Beheer</small></button>
-   <button type="button" class="login-role" data-login-role="padel" aria-pressed="true"><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="18" y="6" width="30" height="39" rx="15" transform="rotate(22 33 25)" stroke="currentColor" stroke-width="3"/><path d="M22 17l20 8M19 25l25 8M20 34l19 7M30 9l-9 31M39 11l-9 32M29 43l-9 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="49" r="9" fill="#A7F432" stroke="currentColor" stroke-width="2"/></svg></span><strong>Padel</strong><small>Groepsaccount</small></button>
-   <button type="button" class="login-role" data-login-role="gast" aria-pressed="false"><span class="role-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M7 32s9-16 25-16 25 16 25 16-9 16-25 16S7 32 7 32Z" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><strong>Gast</strong><small>Alleen kijken</small></button>
-  </div>
-  <form id="loginForm"><input id="loginUsername" type="hidden" autocomplete="username"><label class="sr" for="loginPassword">Wachtwoord voor <span id="selectedRoleName">je account</span></label><input id="loginPassword" class="fld" type="password" autocomplete="current-password" placeholder="Wachtwoord" required><button id="loginBtn" type="submit" class="btn primary wide" disabled>Kies eerst een account</button></form>
-  <div id="pwFlow" hidden>
-   <div id="pwStepName"><p class="sms-hi">Wie ben je?</p><div id="pwNames" class="sms-names"></div><p class="mut small pw-note">Voor het eerst hier? Vraag Erik om je persoonlijke code.</p></div>
-   <div id="pwStepPass" hidden><p class="sms-hi" id="pwHello">Hoi!</p>
-    <form id="pwForm"><input id="pwUser" class="sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true"><label class="sr" for="pwPass">Wachtwoord</label>
-     <div class="pw-wrap"><input id="pwPass" class="fld" type="password" name="password" autocomplete="current-password" placeholder="Je wachtwoord" required><button type="button" class="pw-eye" data-eye="pwPass" aria-label="Wachtwoord tonen">Toon</button></div>
-     <button id="pwGo" type="submit" class="btn primary wide">Inloggen</button></form>
-    <div class="sms-links"><button type="button" id="pwForgot">Wachtwoord vergeten?</button><button type="button" id="pwHaveCode">Ik heb een nieuwe code van Erik</button><button type="button" data-pw-back>Ik ben iemand anders</button></div></div>
-   <div id="pwStepCode" hidden><p class="sms-hi" id="pwCodeHi">Hoi!</p><p class="mut">Vul de persoonlijke code in die je van Erik hebt gekregen.</p>
-    <label class="sr" for="pwCode">Code van 4 cijfers</label><input id="pwCode" class="fld sms-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="&bull;&bull;&bull;&bull;">
-    <button id="pwCodeGo" type="button" class="btn primary wide" disabled>Verder</button>
-    <div class="sms-links"><button type="button" id="pwHavePw">Ik heb al een wachtwoord</button><button type="button" data-pw-back>Ik ben iemand anders</button></div></div>
-   <div id="pwStepSetup" hidden><p class="sms-hi" id="pwSetupHi">Welkom!</p><p class="mut" id="pwSetupTxt"></p>
-    <form id="pwSetupForm" novalidate><input id="pwUser2" class="sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
-     <label class="lbl" for="suMail">Je e-mailadres</label><input id="suMail" class="fld" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl">
-     <label class="lbl" for="suMail2">Je e-mailadres nog een keer</label><input id="suMail2" class="fld" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl">
-     <p class="pw-hint">Dit adres gebruiken we alleen om je een nieuw wachtwoord te kunnen sturen als je het vergeet.</p>
-     <label class="lbl" for="suPass">Kies een wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="suPass" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="suPass" aria-label="Wachtwoord tonen">Toon</button></div>
-     <label class="lbl" for="suPass2">Je wachtwoord nog een keer</label><input id="suPass2" class="fld" type="password" autocomplete="new-password">
-     <button id="suGo" type="submit" class="btn primary wide">Account maken</button></form></div>
-   <div id="pwStepForgot" hidden><p class="sms-hi" id="pwForgotHi">Wachtwoord vergeten?</p><p class="mut" id="pwForgotTxt">We sturen een mail naar het e-mailadres dat je bij het aanmaken van je account hebt ingevuld. Daarin staat een link om een nieuw wachtwoord te kiezen.</p>
-    <div id="pwForgotOk" class="pw-ok" hidden></div>
-    <button id="pwMail" type="button" class="btn primary wide">Stuur mij een mail</button>
-    <div class="sms-links"><button type="button" id="pwForgotBack">Terug</button></div></div>
-  </div>
-  <div id="recoverFlow" hidden><p class="sms-hi">Kies een nieuw wachtwoord</p><p class="mut" id="rcTxt">Dit wachtwoord gebruik je voortaan om in te loggen.</p>
-   <form id="rcForm" novalidate><label class="lbl" for="rcPass">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="rcPass" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="rcPass" aria-label="Wachtwoord tonen">Toon</button></div>
-    <label class="lbl" for="rcPass2">Nog een keer</label><input id="rcPass2" class="fld" type="password" autocomplete="new-password">
-    <button id="rcGo" type="submit" class="btn primary wide">Opslaan en inloggen</button></form></div>
-  <div id="loginError" class="login-error" role="alert"></div>
+  <h1>Wie ben jij?</h1><p>Tik op je foto om in te loggen.</p>
+   <div id="pwFlow">
+    <div id="pwStepName"><div id="pwNames" class="lg-grid"></div><p class="mut small pw-note">Voor het eerst hier? Je krijgt je persoonlijke code van Erik.</p></div>
+    <div id="pwWho" class="lg-who" hidden><span class="lg-av" id="pwAv"></span><b id="pwHello">Hoi!</b></div>
+    <div id="pwStepPass" hidden>
+     <form id="pwForm"><input id="pwUser" class="sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true"><label class="sr" for="pwPass">Wachtwoord</label>
+      <div class="pw-wrap"><input id="pwPass" class="fld" type="password" name="password" autocomplete="current-password" placeholder="Je wachtwoord" required><button type="button" class="pw-eye" data-eye="pwPass" aria-label="Wachtwoord tonen">Toon</button></div>
+      <button id="pwGo" type="submit" class="btn primary wide">Inloggen</button></form>
+     <div class="sms-links"><button type="button" id="pwForgot">Wachtwoord vergeten?</button><button type="button" id="pwHaveCode">Ik heb een nieuwe code van Erik</button><button type="button" data-pw-back>Ik ben iemand anders</button></div></div>
+    <div id="pwStepCode" hidden><p class="mut">Vul de persoonlijke code in die je van Erik hebt gekregen.</p>
+     <label class="sr" for="pwCode">Code van 4 cijfers</label><input id="pwCode" class="fld sms-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="&bull;&bull;&bull;&bull;">
+     <button id="pwCodeGo" type="button" class="btn primary wide" disabled>Verder</button>
+     <div class="sms-links"><button type="button" id="pwHavePw">Ik heb al een wachtwoord</button><button type="button" data-pw-back>Ik ben iemand anders</button></div></div>
+    <div id="pwStepSetup" hidden><p class="mut" id="pwSetupTxt"></p>
+     <form id="pwSetupForm" novalidate><input id="pwUser2" class="sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
+      <label class="lbl" for="suMail">Je e-mailadres</label><input id="suMail" class="fld" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl">
+      <label class="lbl" for="suMail2">Je e-mailadres nog een keer</label><input id="suMail2" class="fld" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl">
+      <p class="pw-hint">Dit adres gebruiken we alleen om je een nieuw wachtwoord te kunnen sturen als je het vergeet.</p>
+      <label class="lbl" for="suPass">Kies een wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="suPass" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="suPass" aria-label="Wachtwoord tonen">Toon</button></div>
+      <label class="lbl" for="suPass2">Je wachtwoord nog een keer</label><input id="suPass2" class="fld" type="password" autocomplete="new-password">
+      <button id="suGo" type="submit" class="btn primary wide">Account maken</button></form></div>
+    <div id="pwStepForgot" hidden><p class="mut" id="pwForgotTxt">We sturen een mail naar het e-mailadres dat je bij het aanmaken van je account hebt ingevuld. Daarin staat een link om een nieuw wachtwoord te kiezen.</p>
+     <div id="pwForgotOk" class="pw-ok" hidden></div>
+     <button id="pwMail" type="button" class="btn primary wide">Stuur mij een mail</button>
+     <div class="sms-links"><button type="button" id="pwForgotBack">Terug</button></div></div>
+   </div>
+   <div id="recoverFlow" hidden><p class="sms-hi">Kies een nieuw wachtwoord</p><p class="mut">Dit wachtwoord gebruik je voortaan om in te loggen.</p>
+    <form id="rcForm" novalidate><label class="lbl" for="rcPass">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="rcPass" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="rcPass" aria-label="Wachtwoord tonen">Toon</button></div>
+     <label class="lbl" for="rcPass2">Nog een keer</label><input id="rcPass2" class="fld" type="password" autocomplete="new-password">
+     <button id="rcGo" type="submit" class="btn primary wide">Opslaan en inloggen</button></form></div>
+   <div id="loginError" class="login-error" role="alert"></div>
   <div class="login-foot" id="loginTag">Serieuze sport. Twijfelachtige techniek.</div>
  </div>
 </div>
 <div id="mainApp" class="app hidden">
  <header class="top"><div class="brand"><div class="logo"><span id="brandA">PADEL</span> <span id="brandB">THURSDAY</span></div><div class="sublogo" id="brandTag">Serieuze sport. Twijfelachtige techniek.</div></div>
-  <button type="button" id="themeSwitch" class="theme-switch" role="switch" aria-checked="false" aria-label="Donkere modus"><span class="ts-knob"><svg class="ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ts-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></span></button></header>
+  <div class="top-actions" id="topActions"><button type="button" id="themeSwitch" class="theme-switch" role="switch" aria-checked="false" aria-label="Donkere modus"><span class="ts-knob"><svg class="ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ts-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></span></button><button type="button" id="meBtn" class="me-btn" aria-label="Mijn profiel" hidden><span class="me-avw"><span class="me-av" id="meAv"></span><span class="me-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span></span><span class="me-dot" id="meDot" hidden></span></button></div></header>
  <div id="guestBanner" class="guest-banner" hidden><b>Gastmodus</b> · Je kunt datums, spelers en het archief bekijken. Aanmelden of wijzigen is niet mogelijk.</div>
  <main>
   <section id="week" class="view active">
@@ -622,7 +693,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
    <div id="lockNote" class="locked-note" hidden>Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.</div>
    <div class="card pcard">
     <div class="ph"><div><h2>Wie doet mee?</h2><p class="occline"><span id="occ"></span><span id="pips" class="pips"></span></p></div><button id="guestBtn" class="btn small gbtn" type="button">+ Gast</button></div>
-    <button type="button" id="meAct" class="btn wide me-act" hidden></button>
+    <div id="meCard" class="me-card" hidden><div class="me-hd"><span class="me-card-av"></span><div class="me-card-t"><b></b><small></small></div></div><button type="button" id="meAct" class="btn wide me-act" hidden></button></div>
+     <div id="vacLine" class="vac-line" hidden></div>
     <ul id="plist" class="plist loading" aria-label="Spelers"></ul>
     <div id="quip" class="quip" aria-live="polite"></div>
     <div class="actions note-actions"><button id="noteBtn" class="btn tint" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/></svg><span>Opmerking</span></button><button id="copyPlayers" class="btn wa" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>WhatsApp</span></button></div>
@@ -647,13 +719,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
    <div id="historyFilters" class="filters"><select id="historyFilter" class="fld" aria-label="Filter sessietype"><option value="all">Alle sessies</option><option value="training">Trainingen</option><option value="match">Matches</option></select><input id="historySearch" class="fld" type="search" placeholder="Zoek speler, datum, stand…" aria-label="Zoek in geschiedenis"></div>
    <div id="historyList"></div>
    <div id="auditPanel" hidden>
-    <div class="filters"><input id="auditSearch" class="fld" type="search" placeholder="Zoek speler, gast of datum" aria-label="Zoek registratielog"><select id="auditFilter" class="fld" aria-label="Filter actie"><option value="all">Alle acties</option><option value="INSERT">Aanmeldingen</option><option value="DELETE">Verwijderd</option><option value="UPDATE">Gewijzigd</option></select><select id="auditCategory" class="fld" aria-label="Filter categorie"><option value="all">Alle categorieën</option><option value="registration">Registraties</option><option value="session">Sessies</option><option value="match">Matches</option><option value="score">Scores</option><option value="player">Spelers</option><option value="other">Overig</option></select><button id="auditAssignName" type="button" class="btn tint">Account aan naam koppelen</button><label class="lbl2">Van<input id="auditFrom" class="fld" type="date" aria-label="Vanaf datum"></label><label class="lbl2">Tot<input id="auditTo" class="fld" type="date" aria-label="Tot datum"></label></div>
+    <div class="filters"><input id="auditSearch" class="fld" type="search" placeholder="Zoek speler, gast of datum" aria-label="Zoek registratielog"><select id="auditFilter" class="fld" aria-label="Filter actie"><option value="all">Alle acties</option><option value="INSERT">Aanmeldingen</option><option value="DELETE">Verwijderd</option><option value="UPDATE">Gewijzigd</option></select><select id="auditCategory" class="fld" aria-label="Filter categorie"><option value="all">Alle categorieën</option><option value="registration">Registraties</option><option value="session">Sessies</option><option value="match">Matches</option><option value="score">Scores</option><option value="player">Spelers</option><option value="other">Overig</option></select><label class="lbl2">Van<input id="auditFrom" class="fld" type="date" aria-label="Vanaf datum"></label><label class="lbl2">Tot<input id="auditTo" class="fld" type="date" aria-label="Tot datum"></label></div>
     <p id="auditSummary" class="status"></p><div id="auditList"></div><div id="auditPagination" class="audit-pagination"></div>
    </div>
   </section>
   <section id="view-admin" class="view"><div id="adminBody"></div></section>
  </main>
- <footer class="account-footer"><span id="footerRole">Groepsaccount</span><span class="sep" aria-hidden="true">·</span><span id="osPanel" class="os-panel hidden"><button type="button" id="osButton" disabled>Meldingen</button><small id="osStatus" role="status"></small></span><button id="pwBtn" type="button" hidden>Wachtwoord wijzigen</button><button id="textBtn" type="button">Tekstgrootte</button><button id="privacyBtn" type="button">Privacy</button><button id="logoutBtn" class="footer-logout" type="button">Uitloggen</button><span id="appVer" class="app-ver"></span><button id="osDiagnoseOpen" type="button" hidden>Controle meldingen</button></footer>
+ <div id="osHost" hidden><span id="osPanel" class="os-panel hidden"><button type="button" id="osButton" disabled>Meldingen</button><small id="osStatus" role="status"></small></span><button id="osDiagnoseOpen" type="button" hidden>Controle meldingen</button></div>
  <nav class="tabbar" aria-label="Hoofdnavigatie">
   <button type="button" class="active" data-view="week" aria-label="Week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg><span>Week</span></button>
   <button type="button" data-view="view-players" aria-label="Spelers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.8 3.2-5.6 6.2-5.6s5.5 1.8 6.2 5.6M16 4.8a3.2 3.2 0 0 1 0 6.2M18 14.8c1.8.6 3 2.2 3.4 5"/></svg><span>Spelers</span></button>
@@ -661,7 +733,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   <button type="button" id="adminTab" class="hidden" data-view="view-admin" aria-label="Beheer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></svg><span>Beheer</span></button>
  </nav>
 </div>
-<div id="updBar" class="upd-bar" role="status" hidden><span>Nieuwe versie beschikbaar</span><button type="button" id="updGo" class="btn small">Nu bijwerken</button></div>
+<div id="updBar" class="upd-bar" role="status" hidden><span id="updTxt">Nieuwe versie beschikbaar</span><button type="button" id="updGo" class="btn small">Nu bijwerken</button></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="ptr" aria-hidden="true"><div class="ptr-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><i class="ptr-ring"></i><span id="ptrTxt">Trek om te verversen</span></div></div>
 <input id="pcPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -673,7 +745,6 @@ const BG={winter:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsHCAo
 let SEASON_YEAR=2027; // wordt overschreven door Beheer › Uiterlijk & seizoen
 const SUPABASE_URL='https://ltjgcjzdviqsavhscknv.supabase.co';
 const SUPABASE_KEY='sb_publishable_xhxottoi1nGqo5UQNHcR2w_8mW9gP7O';
-const GUEST_LOGIN_EMAIL='gast@padel-thursday.example';
 // OneSignal App ID is public; zet hier NOOIT een REST API key.
 const ONESIGNAL_APP_ID='e00dd5c1-2725-4074-94b9-05581579746a';
 const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_KEY.startsWith('VUL_');
@@ -802,26 +873,7 @@ async function loadSeasonBgs(){
   if(changed){curSeason='';setSeason(lastSeasonIso||today())}}
  catch(e){console.warn('Achtergronden laden:',e)}}
 /* ---------- Inloggen ---------- */
-let lp={names:[],pick:'',reg:false,token:'',busy:false,pending:''};
-const recovery=Object.assign({active:false,mode:'',token_hash:'',error:''},window.__padelRecovery||{});
-const loginRoles={padel:'Padel',erik:'Admin',gast:'Gast',speler:'Speler'};
-function chooseLoginRole(role){if(!Object.hasOwn(loginRoles,role))return;$('#loginUsername').value=role;$$('.login-role').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loginRole===role)));$('#selectedRoleName').textContent=loginRoles[role];$('#loginPassword').placeholder='Wachtwoord voor '+loginRoles[role];$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen als '+loginRoles[role];$('#loginError').textContent='';$('#loginPassword').value='';pwShow(role==='speler')}
-$$('.login-role').forEach(b=>b.addEventListener('click',()=>{chooseLoginRole(b.dataset.loginRole);if(b.dataset.loginRole!=='speler')$('#loginPassword').focus()}));
-chooseLoginRole('padel');
-$('#loginForm').addEventListener('submit',e=>{e.preventDefault();signIn()});
-async function signIn(){const username=$('#loginUsername').value.trim().toLowerCase(),password=$('#loginPassword').value;$('#loginError').textContent='';if(!username||!password){$('#loginError').textContent='Vul gebruikersnaam en wachtwoord in.';return}
- $('#loginBtn').disabled=true;$('#loginBtn').textContent='Bezig…';
- const {data:email,error:le}=username==='gast'?{data:GUEST_LOGIN_EMAIL,error:null}:await db.rpc('login_email_for_username',{p_username:username});
- const reset=()=>{$('#loginBtn').disabled=false;$('#loginBtn').textContent='Inloggen als '+(loginRoles[username]||'account')};
- if(le||!email){reset();$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.';return}
- const {error}=await db.auth.signInWithPassword({email,password});reset();if(error)$('#loginError').textContent='Gebruikersnaam of wachtwoord klopt niet.'}
 async function signOut(){try{await db.auth.signOut({scope:'local'})}catch(e){console.warn(e)}try{sessionStorage.clear()}catch{}location.replace(location.pathname)}
-let ipRequestBusy=false;
-async function registerLoginIp(session){
- if(!session?.access_token||ipRequestBusy)return;ipRequestBusy=true;
- try{const r=await fetch(SUPABASE_URL+'/functions/v1/bright-worker',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:'{}'});
-  const res=await r.json().catch(()=>({}));if(!r.ok){console.warn('IP-registratie:',r.status,res);if(isAdmin)toast('IP-registratie: '+r.status+' '+(res.error||''))}else if(isAdmin)void loadIpMappings()}
- catch(e){console.warn('IP-registratie niet bereikbaar:',e)}finally{ipRequestBusy=false}}
 /* ---------- Registratielogs vandaag (badge bij Archief) ---------- */
 let auditTodayTimer=null,auditTodayRequest=0;
 function dutchToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -979,9 +1031,9 @@ function renderList(){
  const inSet=new Set(ord.filter(p=>!p.is_guest).map(p=>p.player_name));
  const head=ord.map((p,i)=>{const res=i>=places,badge=res?`<span class="pb res">${ICON.person}Reserve ${i-places+1}</span>`:`<span class="pb in">${ICON.check}Aan</span>`;
   if(p.is_guest)return `<li class="prow guest ${res?'res':'in'}"><div class="pbtn static"><span class="pn">${i+1}</span><span class="pav g" aria-hidden="true">${esc(pcInitials(p.player_name))}</span><span class="pname">${esc(p.player_name)}<small>Gast${p.guest_owner?' · via '+esc(p.guest_owner):''}</small></span>${badge}</div>${edit?`<button type="button" class="gx" data-gid="${esc(p.id)}" aria-label="Gast ${esc(p.player_name)} verwijderen">${ICON.x}</button>`:''}</li>`;
-  return `<li class="prow ${res?'res':'in'}"><button type="button" class="pbtn" data-name="${esc(p.player_name)}"><span class="pn">${i+1}</span><span class="pav" aria-hidden="true">${pcPhoto(p.player_name)}</span><span class="pname">${esc(p.player_name)}${creditText(p.player_name)}</span>${badge}</button></li>`}).join('');
- const rest=ACT().filter(n=>!inSet.has(n)).sort(nlSort).map(n=>`<li class="prow out"><button type="button" class="pbtn" data-name="${esc(n)}"><span class="pn ring" aria-hidden="true"></span><span class="pav" aria-hidden="true">${pcPhoto(n)}</span><span class="pname">${esc(n)}${creditText(n)}</span><span class="pb off">${ICON.minus}Af</span></button></li>`).join('');
- const l=$('#plist');l.innerHTML=head+rest;l.classList.remove('loading');l.classList.toggle('is-disabled',!edit);l.classList.toggle('readonly',isGuest);personalizeList(l,edit)}
+  return `<li class="prow ${res?'res':'in'}"><button type="button" class="pbtn" data-name="${esc(p.player_name)}"><span class="pn">${i+1}</span><span class="pav" aria-hidden="true">${pcPhoto(p.player_name)}</span><span class="pname">${esc(p.player_name)}${creditText(p.player_name)}${vacSub(p.player_name)}</span>${badge}</button></li>`}).join('');
+ const rest=ACT().filter(n=>!inSet.has(n)).sort(nlSort).map(n=>`<li class="prow out${vacOn(n)?' vac':''}"><button type="button" class="pbtn" data-name="${esc(n)}"><span class="pn ring" aria-hidden="true"></span><span class="pav" aria-hidden="true">${pcPhoto(n)}</span><span class="pname">${esc(n)}${creditText(n)}${vacSub(n)}</span>${vacOn(n)?`<span class="pb vacp">${SVGX.umb}Weg</span>`:`<span class="pb off">${ICON.minus}Af</span>`}</button></li>`).join('');
+ const l=$('#plist');l.innerHTML=head+rest;l.classList.remove('loading');l.classList.toggle('is-disabled',!edit);l.classList.toggle('readonly',isGuest);personalizeList(l,edit);renderVacLine()}
 function renderSession(){
  const s=activeSession,places=placesFor(s),n=participants.length,isMatch=s.session_type==='match',reserves=Math.max(0,n-places),open=Math.max(0,places-n);
  sessionCounts[s.id]=n;$('#week').classList.toggle('match',isMatch);$('#week').classList.toggle('is-cancelled',!!s.cancelled);
@@ -1356,7 +1408,7 @@ async function pcUploadPhoto(ev){
  try{const img=await createImageBitmap(file),cv=document.createElement('canvas'),sc=Math.min(1,480/Math.max(img.width,img.height));cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);img.close();
   const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(Error('Foto verwerken mislukt')),'image/webp',.86)),path=name.toLowerCase()+'.webp';
   const {error}=await db.storage.from('player-photos').upload(path,blob,{contentType:'image/webp',upsert:true,cacheControl:'86400'});if(error)throw error;
-  pcPhotoUrls[name]=db.storage.from('player-photos').getPublicUrl(path).data.publicUrl+'?v='+Date.now();toast('Spelersfoto bijgewerkt','Zichtbaar voor de hele groep.');if($('#view-players').classList.contains('active'))unifiedOpen(name)}
+  pcPhotoUrls[name]=db.storage.from('player-photos').getPublicUrl(path).data.publicUrl+'?v='+Date.now();toast('Spelersfoto bijgewerkt','Zichtbaar voor de hele groep.');updateMe();if(activeSession)renderList();if(window.__pfRefreshAv)window.__pfRefreshAv();if($('#view-players').classList.contains('active'))unifiedOpen(name)}
  catch(e){console.error('Foto upload:',e);toast('Upload mislukt','Controleer de bucket player-photos en de policies.')}}
 $('#pcPhotoInput').addEventListener('change',pcUploadPhoto);
 const profileBioLimit=280,profileBioKey='padel_thursday_player_bios_v1';
@@ -1459,22 +1511,13 @@ let archiveSig=-1;
 function archiveTick(){if(!currentUser||!sessions.length)return;const n=sessions.filter(isArchived).length;if(n===archiveSig)return;const first=archiveSig<0;archiveSig=n;if(first)return;renderTabs();if(document.querySelector('#view-history.active'))renderHistory()}
 setInterval(archiveTick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)archiveTick()});
 /* ---------- Registratielog (admin) ---------- */
-let auditRows=[],auditOffset=0,auditHasMore=false,auditBusy=false,auditPage=0,auditIpHistory=[],auditPlayerIpLinks={};const auditPageSize=100,auditPerPage=8;
+let auditRows=[],auditOffset=0,auditHasMore=false,auditBusy=false,auditPage=0;const auditPageSize=100,auditPerPage=8;
 const auditLabels={player_name:'Speler',session_date:'Sessiedatum',session_id:'Sessie',is_guest:'Gast',guest_owner:'Gast van',score:'Score',status:'Status',type:'Type',name:'Naam',rating:'Sterkte',position:'Positie',photo_url:'Profielfoto',team_a:'Team A',team_b:'Team B',winner:'Winnaar',created_at:'Aangemaakt',updated_at:'Bijgewerkt'};
 const auditHidden=new Set(['id','created_at','updated_at','user_id','actor_id']);
 const auditValue=v=>v===null||v===undefined||v===''?'Niet ingevuld':typeof v==='boolean'?(v?'Ja':'Nee'):Array.isArray(v)?v.map(auditValue).join(', '):typeof v==='object'?Object.values(v).map(auditValue).join(' · '):String(v);
-const eventIp=r=>String(r.actor_ip||r.ip_address||'').trim();
-let auditPlayerByUid={};
-const auditActorName=r=>{const uid=String(r.actor_id||r.user_id||'');if(uid&&auditPlayerByUid[uid])return auditPlayerByUid[uid]+' (eigen account)';const ip=eventIp(r);return (ip&&auditPlayerIpLinks[ip])||'Niet gekoppeld'};
-async function loadIpMappings(){if(!isAdmin)return;const [h,l]=await Promise.all([db.from('actor_ip_history').select('actor_id,ip_address,seen_at').order('seen_at',{ascending:false}).limit(1000),db.from('player_ip_links').select('ip_address,player_name')]);auditIpHistory=h.data||[];auditPlayerIpLinks=Object.fromEntries((l.data||[]).map(r=>[String(r.ip_address),r.player_name]));try{const ph=await db.from('padel_phones').select('user_id,player_name');auditPlayerByUid=Object.fromEntries((ph.data||[]).filter(x=>x.user_id).map(x=>[String(x.user_id),x.player_name]))}catch{}renderAudit()}
-function assignAuditName(){
- if(!isAdmin)return;const uniq=new Map();for(const r of auditIpHistory){const ip=String(r.ip_address||'');if(ip&&!uniq.has(ip))uniq.set(ip,r)}for(const r of auditRows){const ip=eventIp(r);if(ip&&!uniq.has(ip))uniq.set(ip,{ip_address:ip,seen_at:r.created_at})}
- openSheet('IP-adres aan speler koppelen',`<p class="mut small">Selecteer een IP uit de registratiehistorie. Een speler mag meerdere IP-adressen hebben. Een IP is geen sluitend bewijs van identiteit.</p><label class="lbl">IP-adres</label><select class="fld" id="ipSel"><option value="">Selecteer IP-adres</option>${[...uniq].map(([ip,r])=>`<option value="${esc(ip)}">${esc(ip)} · ${r.seen_at?new Date(r.seen_at).toLocaleString('nl-NL'):'datum onbekend'}</option>`).join('')}</select><label class="lbl">Geregistreerde speler</label><select class="fld" id="ipPl"><option value="">Selecteer speler</option>${ALL().map(n=>`<option>${esc(n)}</option>`).join('')}</select><p class="err small" id="ipMsg"></p><button type="button" class="btn primary wide" id="ipSave">Koppelen</button><div id="ipLinked" class="linked"></div>`,b=>{
-  const msg=b.querySelector('#ipMsg'),lk=b.querySelector('#ipLinked');
-  const refresh=()=>{lk.innerHTML='<strong>Bestaande koppelingen</strong>'+Object.entries(auditPlayerIpLinks).map(([ip,p])=>`<div class="lrow"><span>${esc(ip)} → ${esc(p)}</span><button type="button" class="btn small" data-del="${esc(ip)}">Verwijder</button></div>`).join('')};
-  lk.onclick=async e=>{const d=e.target.closest('[data-del]');if(!d)return;const {error}=await db.from('player_ip_links').delete().eq('ip_address',d.dataset.del);if(error){msg.textContent=error.message;return}delete auditPlayerIpLinks[d.dataset.del];refresh();renderAudit()};
-  b.querySelector('#ipSel').onchange=e=>{b.querySelector('#ipPl').value=auditPlayerIpLinks[e.target.value]||''};
-  b.querySelector('#ipSave').onclick=async()=>{const ip=b.querySelector('#ipSel').value,pl=b.querySelector('#ipPl').value;if(!ip||!ALL().includes(pl)){msg.textContent='Selecteer een IP-adres en speler.';return}const {error}=await db.from('player_ip_links').upsert({ip_address:ip,player_name:pl},{onConflict:'ip_address'});if(error){msg.textContent=error.message;return}auditPlayerIpLinks[ip]=pl;msg.textContent='';toast('Koppeling opgeslagen');refresh();renderAudit()};refresh()})}
+let auditAccounts={};
+const auditActorName=r=>{const uid=String(r.actor_id||r.user_id||'');return auditAccounts[uid]||(uid&&currentUser&&uid===String(currentUser.id)?(meName()||'Beheerder')+' (jij)':(r.actor_email||'Onbekend'))};
+async function loadAuditAccounts(){if(!isAdmin)return;try{const r=await db.from('padel_phones').select('user_id,player_name');auditAccounts=Object.fromEntries((r.data||[]).filter(x=>x.user_id).map(x=>[String(x.user_id),x.player_name]))}catch{}if(currentUser&&adminPlayer)auditAccounts[String(currentUser.id)]=adminPlayer;renderAudit()}
 const auditSessionDates=new Map();
 async function loadAuditSessionDates(){if(!isAdmin)return;const {data,error}=await db.from('sessions').select('id,session_date');if(!error){auditSessionDates.clear();(data||[]).forEach(x=>auditSessionDates.set(String(x.id),x.session_date));renderAudit()}}
 function auditDate(r,b,a){const raw=a.session_date||b.session_date||r.session_date||auditSessionDates.get(String(a.session_id??b.session_id??r.session_id));if(!raw)return 'datum onbekend';const d=new Date(String(raw).slice(0,10)+'T12:00:00');return isNaN(d.getTime())?'datum onbekend':d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
@@ -1485,21 +1528,21 @@ function auditDescription(r,b,a){const name=a.player_name||b.player_name||r.play
  if(r.category==='score'||r.table_name==='sets')return `Score ${A==='INSERT'?'toegevoegd':w} voor ${date}`;return A==='INSERT'?'Nieuw toegevoegd':A==='DELETE'?'Verwijderd':'Gewijzigd'}
 function renderAudit(){
  if(!isAdmin)return;const q=$('#auditSearch').value.trim().toLocaleLowerCase('nl'),type=$('#auditFilter').value,cat=$('#auditCategory').value,from=$('#auditFrom').value,to=$('#auditTo').value;
- const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,auditDate(r,r.old_data||{},r.new_data||{}),r.session_id,r.actor_email,auditActorName(r),eventIp(r),r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
+ const rows=auditRows.filter(r=>(type==='all'||r.action===type)&&(cat==='all'||r.category===cat)&&(!from||r.created_at.slice(0,10)>=from)&&(!to||r.created_at.slice(0,10)<=to)&&(!q||[r.player_name,auditDate(r,r.old_data||{},r.new_data||{}),r.session_id,r.actor_email,auditActorName(r),r.table_name,r.action,JSON.stringify(r.old_data),JSON.stringify(r.new_data)].join(' ').toLocaleLowerCase('nl').includes(q)));
  $('#auditSummary').textContent=`${rows.length} gebeurtenissen zichtbaar${auditHasMore?' · laad meer voor oudere':''}`;
  const AC={INSERT:'Toegevoegd',UPDATE:'Gewijzigd',DELETE:'Verwijderd'},CT={registration:'Registratie',session:'Sessie',match:'Match',score:'Score',player:'Speler',other:'Overig'},pc=Math.max(1,Math.ceil(rows.length/auditPerPage));auditPage=Math.min(auditPage,pc-1);
  $('#auditList').innerHTML=rows.slice(auditPage*auditPerPage,(auditPage+1)*auditPerPage).map(r=>{const stamp=new Date(r.created_at).toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'}),b=r.old_data||{},a=r.new_data||{};
   const keys=[...new Set([...Object.keys(b),...Object.keys(a)])].filter(k=>!auditHidden.has(k)&&JSON.stringify(b[k])!==JSON.stringify(a[k])&&!['created_by','updated_by'].includes(k)),vis=r.action==='UPDATE'?keys:keys.filter(k=>!['session_id','player_name','is_guest','guest_owner'].includes(k));
   const ch=vis.map(k=>`<div class="achange"><div>${esc(auditLabels[k]||k.replaceAll('_',' '))}</div><div class="av2">${r.action!=='INSERT'?`<s>${esc(auditValue(b[k]))}</s>`:''}${r.action==='UPDATE'?'<i>→</i>':''}${r.action!=='DELETE'?`<b>${esc(auditValue(a[k]))}</b>`:''}</div></div>`).join('');
-  return `<div class="aentry ${r.action==='DELETE'?'out':''}"><span class="adot"></span><div class="abody"><div class="atitle"><span class="aact">${AC[r.action]||esc(r.action)}</span> · <strong>${esc(CT[r.category]||'Gebeurtenis')}</strong></div><div class="ameta">${esc(stamp)}<br>${esc(auditActorName(r))} · IP: ${esc(eventIp(r)||'Niet vastgelegd')}</div><div class="asum">${esc(auditDescription(r,b,a))}</div>${ch?`<div class="achanges">${ch}</div>`:''}<button type="button" class="adel" data-audit-id="${esc(String(r.id))}">Verwijderen</button></div></div>`}).join('')||'<div class="empty">Geen gebeurtenissen gevonden met deze filters.</div>';
+  return `<div class="aentry ${r.action==='DELETE'?'out':''}"><span class="adot"></span><div class="abody"><div class="atitle"><span class="aact">${AC[r.action]||esc(r.action)}</span> · <strong>${esc(CT[r.category]||'Gebeurtenis')}</strong></div><div class="ameta">${esc(stamp)}<br>${esc(auditActorName(r))}</div><div class="asum">${esc(auditDescription(r,b,a))}</div>${ch?`<div class="achanges">${ch}</div>`:''}<button type="button" class="adel" data-audit-id="${esc(String(r.id))}">Verwijderen</button></div></div>`}).join('')||'<div class="empty">Geen gebeurtenissen gevonden met deze filters.</div>';
  $('#auditPagination').innerHTML=`<button type="button" class="btn small" id="auditPrev" ${auditPage===0?'disabled':''}>‹ Vorige</button><span>Pagina ${auditPage+1} van ${pc}</span><button type="button" class="btn small" id="auditNext" ${auditPage>=pc-1&&!auditHasMore?'disabled':''}>Volgende ›</button>`;
  $('#auditPrev').onclick=()=>{if(auditPage>0){auditPage--;renderAudit()}};$('#auditNext').onclick=async()=>{if(auditPage<pc-1){auditPage++;renderAudit()}else if(auditHasMore){await loadAudit(false);auditPage++;renderAudit()}}}
 $('#auditList').addEventListener('click',async e=>{const b=e.target.closest('.adel');if(!b||!isAdmin||!confirm('Deze gebeurtenis definitief uit het log verwijderen? Dit kan niet ongedaan worden gemaakt.'))return;const id=b.dataset.auditId,{data,error}=await db.from('activity_log').delete().eq('id',id).select('id');if(error||!data?.length){toast('Verwijderen niet toegestaan','Controleer de Supabase-beheerdersrechten.');return}auditRows=auditRows.filter(r=>String(r.id)!==id);renderAudit();toast('Gebeurtenis verwijderd')});
 async function loadAudit(reset=false){
  if(!isAdmin||auditBusy)return;if(reset){auditPage=0;auditRows=[];auditOffset=0;auditHasMore=false;$('#auditList').innerHTML='<div class="empty">Activiteiten laden…</div>'}auditBusy=true;
- try{const {data,error}=await db.from('activity_log').select('*').order('id',{ascending:false}).range(auditOffset,auditOffset+auditPageSize-1);if(error)throw error;auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();if(reset){void loadIpMappings();void loadAuditSessionDates()}}
+ try{const {data,error}=await db.from('activity_log').select('*').order('id',{ascending:false}).range(auditOffset,auditOffset+auditPageSize-1);if(error)throw error;auditRows.push(...(data||[]));auditOffset+=data?.length||0;auditHasMore=(data?.length||0)===auditPageSize;renderAudit();if(reset){void loadAuditAccounts();void loadAuditSessionDates()}}
  catch(e){console.error('Registratielog:',e);$('#auditList').innerHTML='<div class="empty">Activiteitenlog niet beschikbaar. Controleer of activity_log bestaat en je account leesrechten heeft.</div>'}finally{auditBusy=false}}
-['auditSearch','auditFilter','auditCategory','auditFrom','auditTo'].forEach(id=>$('#'+id).addEventListener('input',()=>{auditPage=0;renderAudit()}));$('#auditAssignName').onclick=assignAuditName;
+['auditSearch','auditFilter','auditCategory','auditFrom','auditTo'].forEach(id=>$('#'+id).addEventListener('input',()=>{auditPage=0;renderAudit()}));
 /* ---------- Beheer (alleen admin) ---------- */
 const WIDE_Q='(min-width:800px) and (min-height:500px)',wideMQ=matchMedia(WIDE_Q);
 let adminView=null,adminSessId=null;
@@ -1665,7 +1708,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2026.12.17-3';
+const APP_VERSION='1.0.0';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -1675,26 +1718,20 @@ function realtimeStatus(st){
 let quietBusy=false;
 async function quietRefresh(){
  if(quietBusy||!currentUser||refreshBusy)return;quietBusy=true;
- try{await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id);invalidateCredits()}catch(e){console.warn('Stil verversen:',e)}finally{quietBusy=false}}
+ try{await loadAbsences();await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id);invalidateCredits()}catch(e){console.warn('Stil verversen:',e)}finally{quietBusy=false}}
 /* Nieuwe versie? Vergelijk het versienummer in de pagina met de versie op de server */
 let lastUpdCheck=0,newVersion='';
 async function checkUpdate(){
  if(!/^https?:$/.test(location.protocol))return;lastUpdCheck=Date.now();
  try{const r=await fetch(location.origin+location.pathname+'?_v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=/<meta name="app-version" content="([^"]+)"/.exec(t);
-  if(m&&m[1]&&m[1]!==APP_VERSION){newVersion=m[1];const b=$('#updBar');if(b)b.hidden=false}}catch{}}
+  if(m&&m[1]&&m[1]!==APP_VERSION){newVersion=m[1];const b=$('#updBar');if($('#updTxt'))$('#updTxt').textContent='Nieuwe versie beschikbaar (v'+m[1]+')';if(b)b.hidden=false}}catch{}}
 const maybeCheckUpdate=()=>{if(Date.now()-lastUpdCheck>15*60*1000)return checkUpdate()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!currentUser)return;if(Date.now()-lastSessionLoadStart>45000)void quietRefresh();void maybeCheckUpdate()});
 $('#updGo').onclick=()=>{location.href=location.origin+location.pathname+'?v='+encodeURIComponent(newVersion||Date.now())};
-$('#appVer').textContent='v'+APP_VERSION;
 setTimeout(()=>void checkUpdate(),4000);
 /* Tekstgrootte en privacy */
-function applyTextSize(v){const r=document.documentElement;if(v==='l'||v==='xl')r.setAttribute('data-ts',v);else r.removeAttribute('data-ts');try{(v==='l'||v==='xl')?localStorage.setItem('padel_ts',v):localStorage.removeItem('padel_ts')}catch{}}
-$('#textBtn').onclick=()=>{const cur=document.documentElement.getAttribute('data-ts')||'n',b=(k,l)=>`<button type="button" data-ts="${k}" class="${cur===k?'active':''}" role="radio" aria-checked="${cur===k}">${l}</button>`;
- openSheet('Tekstgrootte',`<p class="info-text">Kies wat prettig leest. Dit geldt alleen voor dit toestel.</p><div class="seg ts-seg" role="radiogroup" aria-label="Tekstgrootte">${b('n','Normaal')}${b('l','Groot')}${b('xl','Extra groot')}</div><button type="button" class="btn primary wide" onclick="closeSheet()">Klaar</button>`,body=>{
-  body.querySelector('.ts-seg').addEventListener('click',e=>{const x=e.target.closest('[data-ts]');if(!x)return;applyTextSize(x.dataset.ts);body.querySelectorAll('[data-ts]').forEach(y=>{const on=y===x;y.classList.toggle('active',on);y.setAttribute('aria-checked',String(on))})})})};
-$('#privacyBtn').onclick=()=>openSheet('Privacy in het kort',`<p class="info-text">De app bewaart namen, aanmeldingen, scores, opmerkingen en profielfoto's van de groep in een Supabase-database.</p><p class="info-text">Bij het inloggen wordt het IP-adres vastgelegd in het registratielog. Dat is alleen zichtbaar voor de beheerder en dient om te zien wie iets heeft gewijzigd.</p><p class="info-text">Als je een eigen account maakt, bewaart de app je e-mailadres en een wachtwoord (versleuteld bij Supabase). Je e-mailadres is alleen zichtbaar voor de beheerder en wordt alleen gebruikt als je een nieuw wachtwoord aanvraagt. De beheerder bewaart ook je mobiele nummer, om je persoonlijke code te kunnen sturen.</p><p class="info-text">Meldingen lopen via OneSignal en gaan alleen naar toestellen waarop je ze zelf hebt aangezet. De app laadt hulpbibliotheken van jsDelivr en OneSignal.</p><p class="info-text">Vragen of iets laten verwijderen? Vraag het de beheerder.</p><button type="button" class="btn primary wide" onclick="closeSheet()">Begrepen</button>`);
 /* Back-up (Beheer) */
-const BACKUP_TABLES=[['sessions',['id']],['participants',['id']],['matches',['id']],['sets',['id']],['padel_players',['name']],['padel_settings',['key']],['padel_quips',['id']],['padel_credit_adjustments',['id']],['player_cards',['player_name']],['session_notes',['session_id','kind']],['player_ip_links',['ip_address']]];
+const BACKUP_TABLES=[['sessions',['id']],['participants',['id']],['matches',['id']],['sets',['id']],['padel_players',['name']],['padel_settings',['key']],['padel_quips',['id']],['padel_credit_adjustments',['id']],['player_cards',['player_name']],['session_notes',['session_id','kind']]];
 async function exportBackup(btn){
  btn.disabled=true;const tables={},skipped=[];
  try{for(const [t,ord] of BACKUP_TABLES){const rows=[];let off=0,failed=null;
@@ -1710,52 +1747,67 @@ function adminBackup(){
  let last='';try{last=localStorage.getItem('padel_last_backup')||''}catch{}
  const days=last?Math.floor((Date.now()-new Date(last).getTime())/864e5):null,old=days===null||days>30;
  adminShell('Back-up',`${old?`<div class="notice"><b>${days===null?'Nog geen back-up gemaakt op dit toestel':'Laatste back-up is '+days+' dagen oud'}</b><span>Bij een gratis Supabase-project kun je zelf geen back-up downloaden. Dit bestand is je vangnet.</span></div>`:`<div class="notice" style="background:var(--green-soft);color:var(--green)"><b>Laatste back-up: ${esc(new Date(last).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}))}</b><span>${days===0?'Vandaag.':days+' dagen geleden.'}</span></div>`}
- <p class="mut">Download alle gegevens (sessies, aanmeldingen, matches, scores, spelers, instellingen, teksten, credits, spelerskaarten, opmerkingen en IP-koppelingen) als \u00E9\u00E9n JSON-bestand. Bewaar het buiten je telefoon, bijvoorbeeld in je cloudopslag.</p>
+ <p class="mut">Download alle gegevens (sessies, aanmeldingen, matches, scores, spelers, instellingen, teksten, credits, spelerskaarten en opmerkingen) als \u00E9\u00E9n JSON-bestand. Bewaar het buiten je telefoon, bijvoorbeeld in je cloudopslag.</p>
  <p class="mut small">Het registratielog en de profielfoto's zitten er niet in. Terugzetten doe je via de SQL Editor of door het bestand aan de ontwikkelaar te geven.</p>
  <button type="button" class="btn primary wide" id="bkGo">${ICON.share}Back-up downloaden</button>`);
  $('#bkGo').onclick=e=>exportBackup(e.currentTarget)}
 
 
 
-/* ====================== Ronde 6: naam + wachtwoord, de eerste keer met een persoonlijke code ====================== */
-const PW_MIN=8;
+/* ====================== Inloggen: tik op je foto, daarna wachtwoord (of de eerste keer je persoonlijke code) ====================== */
+const PW_MIN=8,LOGIN_FN=SUPABASE_URL+'/functions/v1/quick-endpoint',ADMIN_USERNAME='erik';
 const LOGIN_ERR={offline:'Geen verbinding. Controleer je internet en probeer het nog eens.',server:'Er ging iets mis. Probeer het zo nog eens, of vraag Erik.',unknown_player:'Deze naam is niet gevonden. Vraag Erik om hulp.',locked_login:'Te veel foute pogingen. Wacht 15 minuten, of tik op \u201CWachtwoord vergeten?\u201D.',limit_ip:'Er zijn te veel pogingen vanaf dit netwerk. Probeer het later opnieuw.',blocked:'Dit account is geblokkeerd. Vraag Erik.',not_registered:'Je hebt nog geen wachtwoord. Vul eerst de code in die Erik je stuurde.',no_code:'Deze code is verlopen of bestaat niet. Vraag Erik om een nieuwe.',code_dead:'Te veel foute pogingen met deze code. Vraag Erik om een nieuwe.',locked:'Te veel foute pogingen. Probeer het morgen opnieuw, of vraag Erik.',bad_format:'Een code heeft 4 cijfers.',bad_email:'Dit e-mailadres lijkt niet te kloppen.',weak_password:'Kies een wachtwoord van minstens 8 tekens.',email_taken:'Dit e-mailadres is al in gebruik. Gebruik je eigen adres, of vraag Erik om hulp.',setup_expired:'Dat duurde te lang. Vul je code opnieuw in.',too_soon:'Wacht even: er is net al een mail gestuurd. Kijk ook in je ongewenste mail.',limit_player:'Je hebt al een paar mails gevraagd. Probeer het over een uur opnieuw, of vraag Erik om een nieuwe code.',limit_global:'Er zijn vandaag al veel mails verstuurd. Vraag Erik om een nieuwe code.',mail_limit:'De mail kon nu niet worden verstuurd (te veel mails). Probeer het later, of vraag Erik om een nieuwe code.',mail_not_authorized:'De mail kon niet worden verstuurd. Vraag Erik om een nieuwe code.',mail_failed:'De mail kon niet worden verstuurd. Vraag Erik om een nieuwe code.',forbidden:'Dit mag alleen de beheerder.',link_expired:'Deze link is verlopen of al gebruikt. Tik op \u201CWachtwoord vergeten?\u201D voor een nieuwe.'};
 const lerr=j=>LOGIN_ERR[j&&j.error]||LOGIN_ERR.server;
+let lp={names:[],pick:'',reg:false,admin:false,token:'',busy:false,pending:''};
+const recovery=Object.assign({active:false,mode:'',token_hash:'',error:''},window.__padelRecovery||{});
 const cleanUrl=()=>{try{history.replaceState(null,'',location.pathname)}catch{}};
+const lgInit=n=>String(n).split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+function lgAv(n){let u='';try{u=db.storage.from('player-photos').getPublicUrl(String(n).toLowerCase()+'.webp').data.publicUrl}catch{}return u?`<img src="${esc(u)}" alt="" data-init="${esc(lgInit(n))}">`:esc(lgInit(n))}
+/* Ontbreekt een foto, dan tonen we de initialen */
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.init!==undefined&&t.closest('#loginScreen'))t.replaceWith(document.createTextNode(t.dataset.init))},true);
 async function pwCall(body,admin){
  try{const h={'Content-Type':'application/json',apikey:SUPABASE_KEY};
   if(admin){const {data:{session}}=await db.auth.getSession();if(!session)return {ok:false,status:401,j:{error:'forbidden'}};h.Authorization='Bearer '+session.access_token}
-  const r=await fetch(SUPABASE_URL+'/functions/v1/quick-endpoint',{method:'POST',headers:h,body:JSON.stringify(body)});
+  const r=await fetch(LOGIN_FN,{method:'POST',headers:h,body:JSON.stringify(body)});
   return {ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}}
  catch{return {ok:false,status:0,j:{error:'offline'}}}}
 async function pwBusy(btn,txt,fn){if(lp.busy)return;lp.busy=true;const old=btn.textContent;btn.disabled=true;btn.textContent=txt;try{return await fn()}finally{lp.busy=false;btn.disabled=false;btn.textContent=old}}
 const loginMsg=t=>{$('#loginError').textContent=t||''};
-function pwStep(k,keep){['Name','Pass','Code','Setup','Forgot'].forEach(x=>{const e=$('#pwStep'+x);if(e)e.hidden=x!==k});const c=document.querySelector('#loginScreen .login-card');if(c)c.classList.toggle('in-flow',k!=='Name');if(!keep)loginMsg('')}
-function pwShow(on){const f=$('#loginForm'),w=$('#pwFlow');if(!f||!w||recovery.active)return;if(!on){const c=document.querySelector('#loginScreen .login-card');if(c)c.classList.remove('in-flow')}f.hidden=on;f.style.display=on?'none':'';w.hidden=!on;if(on)pwInit()}
+function pwStep(k,keep,title){
+ ['Name','Pass','Code','Setup','Forgot'].forEach(x=>{const e=$('#pwStep'+x);if(e)e.hidden=x!==k});
+ $('#pwWho').hidden=k==='Name';if(title)$('#pwHello').textContent=title;
+ document.querySelector('#loginScreen .login-card').classList.toggle('in-flow',k!=='Name');if(!keep)loginMsg('')}
 function pwInit(){
+ $('#pwNames').innerHTML=lp.names.map(n=>`<button type="button" class="lg-tile${n.is_admin?' adm':''}" data-n="${esc(n.player_name)}" aria-label="${esc(n.player_name)}${n.is_admin?' (beheerder)':''}"><span class="lg-av">${lgAv(n.player_name)}</span><b>${esc(n.player_name)}</b></button>`).join('');
  let mem='';try{mem=localStorage.getItem('padel_pw_name')||''}catch{}
- $('#pwNames').innerHTML=lp.names.map(n=>`<button type="button" class="sms-name" data-n="${esc(n.player_name)}">${esc(n.player_name)}</button>`).join('');
  if(mem&&lp.names.some(n=>n.player_name===mem))pwPick(mem,true);else pwStep('Name',true)}
 function pwPick(n,keep){
- const rec=lp.names.find(x=>x.player_name===n);lp.pick=n;lp.reg=!!(rec&&rec.registered);try{localStorage.setItem('padel_pw_name',n)}catch{}
- $('#pwUser').value=n;$('#pwUser2').value=n;$('#pwHello').textContent='Hoi '+n+'!';$('#pwCodeHi').textContent='Hoi '+n+'!';
- $('#loginBtn').textContent='Inloggen als '+n;
- if(lp.reg){pwStep('Pass',keep);$('#pwPass').value='';if(!keep)setTimeout(()=>$('#pwPass').focus(),50)}else{pwStep('Code',keep);$('#pwCode').value='';$('#pwCodeGo').disabled=true;setTimeout(()=>$('#pwCode').focus(),50)}}
-function pwBack(){lp.pending='';try{localStorage.removeItem('padel_pw_name')}catch{}lp.pick='';lp.token='';pwStep('Name')}
+ const rec=lp.names.find(x=>x.player_name===n);lp.pick=n;lp.admin=!!(rec&&rec.is_admin);lp.reg=lp.admin||!!(rec&&rec.registered);
+ try{localStorage.setItem('padel_pw_name',n)}catch{}
+ $('#pwUser').value=n;$('#pwUser2').value=n;$('#pwAv').innerHTML=lgAv(n);$('#pwForgot').hidden=lp.admin;$('#pwHaveCode').hidden=lp.admin;
+ if(lp.reg){pwStep('Pass',keep,'Hoi '+n+'!');$('#pwPass').value='';if(!keep)setTimeout(()=>$('#pwPass').focus(),50)}
+ else{pwStep('Code',keep,'Hoi '+n+'!');$('#pwCode').value='';$('#pwCodeGo').disabled=true;if(!keep)setTimeout(()=>$('#pwCode').focus(),50)}}
+function pwBack(){try{localStorage.removeItem('padel_pw_name')}catch{}lp.pick='';lp.token='';lp.pending='';pwStep('Name')}
 async function pwEnter(sess){if(!sess||!sess.access_token)return 'geen sessie';const {error}=await db.auth.setSession({access_token:sess.access_token,refresh_token:sess.refresh_token});return error}
+async function adminLogin(pass){
+ const {data:email,error:le}=await db.rpc('login_email_for_username',{p_username:ADMIN_USERNAME});
+ if(le||!email){loginMsg('Dat wachtwoord klopt niet.');return}
+ const {error}=await db.auth.signInWithPassword({email,password:pass});if(error){loginMsg('Dat wachtwoord klopt niet.');$('#pwPass').select()}}
 async function pwLogin(){
  const pass=$('#pwPass').value;if(!pass){loginMsg('Vul je wachtwoord in.');return}
  await pwBusy($('#pwGo'),'Bezig\u2026',async()=>{
-  loginMsg('');const r=await pwCall({action:'login',player_name:lp.pick,password:pass});
+  loginMsg('');
+  if(lp.admin){await adminLogin(pass);return}
+  const r=await pwCall({action:'login',player_name:lp.pick,password:pass});
   if(r.ok&&r.j.ok){const er=await pwEnter(r.j.session);if(er){console.warn('setSession:',er);loginMsg(LOGIN_ERR.server)}return}
   if(r.j&&r.j.error==='wrong'){const n=r.j.left;loginMsg('Dat wachtwoord klopt niet.'+(n>0?' Nog '+n+(n===1?' poging.':' pogingen.'):' Wacht even of kies \u201CWachtwoord vergeten?\u201D.'));$('#pwPass').select();return}
-  if(r.j&&r.j.error==='not_registered'){lp.reg=false;pwStep('Code');loginMsg(LOGIN_ERR.not_registered);return}
+  if(r.j&&r.j.error==='not_registered'){lp.reg=false;pwStep('Code',false,'Hoi '+lp.pick+'!');loginMsg(LOGIN_ERR.not_registered);return}
   loginMsg(lerr(r.j))})}
 async function pwVerify(){
  const code=$('#pwCode').value.replace(/\D/g,'');if(code.length!==4||lp.busy)return;
  await pwBusy($('#pwCodeGo'),'Bezig\u2026',async()=>{
   loginMsg('');const r=await pwCall({action:'verify_code',player_name:lp.pick,code});
-  if(r.ok&&r.j.ok){lp.token=r.j.setup_token;$('#pwSetupHi').textContent='Welkom '+lp.pick+'!';$('#pwSetupTxt').textContent=r.j.again?'Kies een nieuw e-mailadres en wachtwoord.':'Nog twee dingen: vul je e-mailadres in en kies je eigen wachtwoord.';pwStep('Setup');['suMail','suMail2','suPass','suPass2'].forEach(i=>{$('#'+i).value=''});setTimeout(()=>$('#suMail').focus(),50);return}
+  if(r.ok&&r.j.ok){lp.token=r.j.setup_token;$('#pwSetupTxt').textContent=r.j.again?'Kies een nieuw e-mailadres en wachtwoord.':'Nog twee dingen: vul je e-mailadres in en kies je eigen wachtwoord.';pwStep('Setup',false,'Welkom '+lp.pick+'!');['suMail','suMail2','suPass','suPass2'].forEach(i=>{$('#'+i).value=''});setTimeout(()=>$('#suMail').focus(),50);return}
   if(r.j&&r.j.error==='wrong'){const n=r.j.left;loginMsg('Dat klopt niet. Nog '+n+(n===1?' poging.':' pogingen.'))}else loginMsg(lerr(r.j));
   $('#pwCode').value='';$('#pwCode').focus()});
  $('#pwCodeGo').disabled=$('#pwCode').value.replace(/\D/g,'').length!==4}
@@ -1769,48 +1821,38 @@ async function pwSetup(){
   loginMsg('');const r=await pwCall({action:'finish_setup',setup_token:lp.token,email:m1,password:p1});
   if(r.ok&&r.j.ok){lp.reg=true;const rec=lp.names.find(x=>x.player_name===lp.pick);if(rec)rec.registered=true;
    if(r.j.session){const er=await pwEnter(r.j.session);if(!er)return}
-   pwStep('Pass');$('#pwPass').value='';loginMsg('Je account is klaar. Log nu in met je nieuwe wachtwoord.');return}
-  if(r.j&&r.j.error==='setup_expired'){pwStep('Code');$('#pwCode').value='';$('#pwCodeGo').disabled=true}
+   pwStep('Pass',false,'Hoi '+lp.pick+'!');$('#pwPass').value='';loginMsg('Je account is klaar. Log nu in met je nieuwe wachtwoord.');return}
+  if(r.j&&r.j.error==='setup_expired'){pwStep('Code',false,'Hoi '+lp.pick+'!');$('#pwCode').value='';$('#pwCodeGo').disabled=true}
   loginMsg(lerr(r.j))})}
 async function pwForgotSend(){
  await pwBusy($('#pwMail'),'Bezig\u2026',async()=>{
   loginMsg('');const r=await pwCall({action:'forgot',player_name:lp.pick,redirect_to:location.origin+location.pathname});
   if(r.ok&&r.j.ok){const ok=$('#pwForgotOk');ok.hidden=false;ok.textContent='We hebben een mail gestuurd naar '+r.j.masked+'. Kijk ook in je ongewenste mail. Tik op de link in de mail en kies een nieuw wachtwoord.';return}
-  if(r.j&&r.j.error==='not_registered'){lp.reg=false;pwStep('Code');loginMsg(LOGIN_ERR.not_registered);return}
+  if(r.j&&r.j.error==='not_registered'){lp.reg=false;pwStep('Code',false,'Hoi '+lp.pick+'!');loginMsg(LOGIN_ERR.not_registered);return}
   loginMsg(lerr(r.j))})}
 async function loadLoginPlayers(){
- if(!db||!$('#pwNames'))return;
- try{const r=await db.rpc('padel_login_players');if(r.error)throw r.error;lp.names=(r.data||[]).filter(x=>x&&x.player_name).sort((a,b)=>nlSort(a.player_name,b.player_name))}catch{lp.names=[]}
- const t=document.querySelector('[data-login-role="speler"]'),box=document.querySelector('.login-roles');
- if(t){t.hidden=!lp.names.length;box.classList.toggle('four',lp.names.length>0)}
- const cur=document.querySelector('.login-role[aria-pressed="true"]')?.dataset.loginRole;
- if(lp.names.length&&(cur==='padel'||!cur)){let last='';try{last=localStorage.getItem('padel_login_role')||''}catch{}if(last!=='padel'&&last!=='erik'&&last!=='gast')chooseLoginRole('speler')}
- if(!lp.names.length&&cur==='speler')chooseLoginRole('padel');
- else if(lp.names.length&&document.querySelector('.login-role[aria-pressed="true"]')?.dataset.loginRole==='speler')pwInit();
- if(lp.pending)loginMsg(lp.pending)}
+ if(!db||!$('#pwNames'))return;let rows=[];
+ try{const r=await db.rpc('padel_login_players');if(r.error)throw r.error;rows=(r.data||[]).filter(x=>x&&x.player_name)}catch{rows=[]}
+ /* Noodroute: ontbreekt de beheerder in de lijst (database nog niet bijgewerkt), dan blijft Erik altijd bereikbaar. */
+ if(!rows.some(x=>x.is_admin))rows.push({player_name:'Erik',registered:true,is_admin:true});
+ lp.names=rows.sort((a,b)=>nlSort(a.player_name,b.player_name));pwInit();if(lp.pending)loginMsg(lp.pending)}
 $('#pwNames').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){lp.pending='';pwPick(b.dataset.n)}});
 $('#pwForm').addEventListener('submit',e=>{e.preventDefault();pwLogin()});
 $('#pwCode').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v;$('#pwCodeGo').disabled=v.length!==4||lp.busy;if(v.length===4)pwVerify()});
 $('#pwCodeGo').onclick=pwVerify;
 $('#pwSetupForm').addEventListener('submit',e=>{e.preventDefault();pwSetup()});
-$('#pwForgot').onclick=()=>{$('#pwForgotHi').textContent='Wachtwoord vergeten, '+lp.pick+'?';$('#pwForgotOk').hidden=true;pwStep('Forgot')};
-$('#pwForgotBack').onclick=()=>pwStep(lp.reg?'Pass':'Code');
+$('#pwForgot').onclick=()=>{$('#pwForgotOk').hidden=true;pwStep('Forgot',false,'Wachtwoord vergeten, '+lp.pick+'?')};
+$('#pwForgotBack').onclick=()=>pwStep(lp.reg?'Pass':'Code',false,'Hoi '+lp.pick+'!');
 $('#pwMail').onclick=pwForgotSend;
-$('#pwHaveCode').onclick=()=>{lp.reg=false;pwStep('Code');$('#pwCode').value='';$('#pwCodeGo').disabled=true;setTimeout(()=>$('#pwCode').focus(),50)};
-$('#pwHavePw').onclick=()=>{lp.reg=true;pwStep('Pass');setTimeout(()=>$('#pwPass').focus(),50)};
+$('#pwHaveCode').onclick=()=>{lp.reg=false;pwStep('Code',false,'Hoi '+lp.pick+'!');$('#pwCode').value='';$('#pwCodeGo').disabled=true;setTimeout(()=>$('#pwCode').focus(),50)};
+$('#pwHavePw').onclick=()=>{lp.reg=true;pwStep('Pass',false,'Hoi '+lp.pick+'!');setTimeout(()=>$('#pwPass').focus(),50)};
 document.querySelectorAll('[data-pw-back]').forEach(b=>b.addEventListener('click',pwBack));
 document.addEventListener('click',e=>{const t=e.target.closest('[data-eye]');if(!t)return;const i=document.getElementById(t.dataset.eye);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';t.textContent=show?'Verberg':'Toon';t.setAttribute('aria-label',show?'Wachtwoord verbergen':'Wachtwoord tonen')});
-$$('.login-role').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('padel_login_role',b.dataset.loginRole)}catch{}}));
 /* ---------- Wachtwoord vergeten: de link uit de mail ---------- */
 function showRecover(){
  $('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');
- const card=document.querySelector('#loginScreen .login-card'),h=card.querySelector('h1'),p=h&&h.nextElementSibling;
- if(h)h.textContent='Bijna klaar';if(p&&p.tagName==='P')p.hidden=true;
- document.querySelector('.login-roles').hidden=true;$('#loginForm').style.display='none';$('#pwFlow').hidden=true;$('#recoverFlow').hidden=false;loginMsg('')}
-function hideRecover(){
- const card=document.querySelector('#loginScreen .login-card'),h=card.querySelector('h1'),p=h&&h.nextElementSibling;
- if(h)h.textContent='Welkom terug!';if(p&&p.tagName==='P')p.hidden=false;
- document.querySelector('.login-roles').hidden=false;$('#recoverFlow').hidden=true;$('#loginForm').style.display=''}
+ document.querySelector('#loginScreen .login-card').classList.add('in-recover');$('#pwFlow').hidden=true;$('#recoverFlow').hidden=false;loginMsg('')}
+function hideRecover(){document.querySelector('#loginScreen .login-card').classList.remove('in-recover');$('#recoverFlow').hidden=true;$('#pwFlow').hidden=false}
 async function recoverSave(){
  const a=$('#rcPass').value,b=$('#rcPass2').value;loginMsg('');
  if(a.length<PW_MIN){loginMsg(LOGIN_ERR.weak_password);return}
@@ -1825,36 +1867,136 @@ async function recoverSave(){
 $('#rcForm').addEventListener('submit',e=>{e.preventDefault();recoverSave()});
 if(recovery.error==='expired'){lp.pending=LOGIN_ERR.link_expired;cleanUrl()}
 void loadLoginPlayers();
-/* ---------- Wachtwoord wijzigen (eigen account) ---------- */
-$('#pwBtn').onclick=()=>openSheet('Wachtwoord wijzigen',`<label class="lbl" for="cwA">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="cwA" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="cwA" aria-label="Wachtwoord tonen">Toon</button></div><label class="lbl" for="cwB">Nog een keer</label><input id="cwB" class="fld" type="password" autocomplete="new-password"><button type="button" class="btn primary wide" id="cwGo">Opslaan</button>`,b=>{
- b.querySelector('#cwGo').onclick=async()=>{const a=b.querySelector('#cwA').value,c=b.querySelector('#cwB').value;
-  if(a.length<PW_MIN)return toast('Te kort','Minstens 8 tekens.');if(a!==c)return toast('Niet hetzelfde','De twee wachtwoorden verschillen.');
-  const {error}=await db.auth.updateUser({password:a});
-  if(error)return toast(/different|same/i.test(error.message)?'Kies een ander wachtwoord':'Wijzigen mislukt',/different|same/i.test(error.message)?'Het moet anders zijn dan je oude.':quip('error'));
-  closeSheet();toast('Wachtwoord gewijzigd','Gebruik het voortaan om in te loggen.')}});
-/* ---------- Eigen account: alleen jezelf aan- en afmelden ---------- */
+
+/* ====================== Profiel, vakantie en versie ====================== */
+const SVGX={
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ umb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0H3Z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/><path d="M12 3V2"/></svg>',
+ chev:'<svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'};
+const todayStr=()=>new Date().toLocaleDateString('sv-SE');
+const dShort=d=>new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+const dLong=d=>new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+/* ---------- Wie ben ik? (speler, of Erik als beheerder) ---------- */
+let adminPlayer=null;
+const meName=()=>currentPlayer||adminPlayer||null;
+async function resolveAdminPlayer(){
+ adminPlayer=null;if(!isAdmin)return;
+ try{const r=await db.rpc('padel_login_players');const a=(r.data||[]).find(x=>x.is_admin);adminPlayer=a?a.player_name:(ALL().includes('Erik')?'Erik':null)}catch{adminPlayer=ALL().includes('Erik')?'Erik':null}}
+const seenVersion=()=>{try{return localStorage.getItem('padel_seen_version')||''}catch{return ''}};
+function updateMe(){
+ const b=$('#meBtn');if(!b)return;b.hidden=!currentUser;if(!currentUser)return;
+ const n=meName();$('#meAv').innerHTML=n?pcPhoto(n):ICON.person;b.setAttribute('aria-label','Mijn profiel'+(n?', '+n:''));$('#meDot').hidden=seenVersion()===APP_VERSION}
+$('#meBtn').addEventListener('click',()=>openProfile());
+/* ---------- Vakantie ---------- */
+let absences=[];
+async function loadAbsences(){
+ try{const r=await db.from('padel_absences').select('id,player_name,start_date,end_date').gte('end_date',todayStr()).order('start_date');absences=r.error?[]:(r.data||[])}catch{absences=[]}}
+const sessDay=()=>activeSession?String(activeSession.session_date).slice(0,10):'';
+const absOn=(name,d)=>d?(absences.find(a=>a.player_name===name&&a.start_date<=d&&a.end_date>=d)||null):null;
+const VAC_LINES=['Cocktail in de hand','Zon, zee en geen racket','Ergens onder een parasol','De baan even met rust gelaten'];
+function vacFun(name,a){let h=0;for(const c of String(name))h=(h*31+c.charCodeAt(0))>>>0;return VAC_LINES[h%VAC_LINES.length]+' \u00B7 t/m '+dShort(a.end_date)}
+const vacOn=n=>absOn(n,sessDay());
+const vacSub=n=>{const a=vacOn(n);return a?`<span class="vac">${SVGX.umb}<span>${esc(vacFun(n,a))}</span></span>`:''};
+function renderVacLine(){
+ const el=$('#vacLine');if(!el)return;const d=sessDay(),set=new Set(ALL());
+ const who=d?[...new Set(absences.filter(a=>a.start_date<=d&&a.end_date>=d&&set.has(a.player_name)).map(a=>a.player_name))].sort(nlSort):[];
+ el.hidden=!who.length;if(who.length)el.innerHTML=`${SVGX.umb}<span>Op vakantie: <b>${who.map(esc).join(', ')}</b></span>`}
+function vacSummary(mine){
+ if(!mine.length)return 'Geef door wanneer je er niet bent';const t=todayStr(),now=mine.find(a=>a.start_date<=t&&a.end_date>=t);
+ if(now)return 'Nu op vakantie \u00B7 t/m '+dShort(now.end_date);const nx=mine.find(a=>a.start_date>t);return nx?'Volgende: '+dShort(nx.start_date)+' t/m '+dShort(nx.end_date):'Geef door wanneer je er niet bent'}
+/* ---------- Persoonlijke kaart + aanmeldlijst ---------- */
 function personalizeList(l,edit){
- const b=$('#meAct');
- if(!currentPlayer){if(b)b.hidden=true;return}
- l.querySelectorAll('.prow:not(.guest)').forEach(li=>{
-  const btn=li.querySelector('.pbtn[data-name]');if(!btn)return;const n=btn.dataset.name;
-  if(n===currentPlayer){li.classList.add('mine');return}
-  const d=document.createElement('div');d.className='pbtn static';d.innerHTML=btn.innerHTML;btn.replaceWith(d);li.classList.add('locked')});
- l.querySelectorAll('.gx').forEach(x=>{const g=participants.find(p=>String(p.id)===String(x.dataset.gid));if(!g||g.guest_owner!==currentPlayer)x.remove()});
+ const card=$('#meCard'),me=meName();
+ if(!me||isGuest){if(card)card.hidden=true;return}
+ const own=!!currentPlayer;
+ l.querySelectorAll('.prow:not(.guest)').forEach(li=>{const btn=li.querySelector('.pbtn[data-name]');if(!btn)return;const n=btn.dataset.name;
+  if(n===me){li.classList.add('mine');return}
+  if(own){const d=document.createElement('div');d.className='pbtn static';d.innerHTML=btn.innerHTML;btn.replaceWith(d);li.classList.add('locked')}});
+ if(own)l.querySelectorAll('.gx').forEach(x=>{const g=participants.find(p=>String(p.id)===String(x.dataset.gid));if(!g||g.guest_owner!==currentPlayer)x.remove()});
  const mine=l.querySelector('.prow.mine.out'),firstOut=[...l.children].find(x=>x.classList.contains('out'));
  if(mine&&firstOut&&firstOut!==mine)l.insertBefore(mine,firstOut);
- if(!b)return;b.hidden=false;
- const ord=[...participants].sort(byCreated),idx=ord.findIndex(p=>p.player_name===currentPlayer&&!p.is_guest),inn=idx>=0,res=inn&&idx>=placesFor(activeSession);
- b.disabled=!edit;b.className='btn wide me-act '+(inn?'tint':'primary');
- b.textContent=!inn?'Ik doe mee':res?'Je staat als reserve \u00B7 afmelden':'Je doet mee \u00B7 afmelden';
- b.onclick=()=>togglePlayer(currentPlayer)}
+ if(!card)return;
+ const places=placesFor(activeSession),ord=[...participants].sort(byCreated),idx=ord.findIndex(p=>p.player_name===me&&!p.is_guest),inn=idx>=0,res=inn&&idx>=places,vac=vacOn(me),cx=isCancelled();
+ const hr=new Date().getHours(),hi=hr<6?'Goedenacht':hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond';
+ card.hidden=false;card.querySelector('.me-card-av').innerHTML=pcPhoto(me);card.querySelector('b').textContent=hi+', '+me;
+ card.querySelector('small').textContent=cx?'Deze sessie is afgelast.':inn?(res?'Je staat als reserve (nr '+(idx-places+1)+').':'Je doet mee \u00B7 plek '+(idx+1)+' van '+places+'.'):vac?'Je staat op vakantie \u00B7 t/m '+dShort(vac.end_date)+'.':'Je staat nog niet op de lijst.';
+ const b=$('#meAct');b.hidden=!edit;if(!edit)return;
+ b.className='btn wide me-act '+(inn?'tint':'primary');b.textContent=!inn?(vac?'Ik doe toch mee':'Ik doe mee'):'Afmelden';b.onclick=()=>togglePlayer(me)}
+/* ---------- Wat is nieuw ---------- */
+const RELEASES=[{v:'1.0.0',date:'2026-12-17',title:'De eerste officiële versie',items:{
+ nieuw:['Persoonlijk inloggen: tik op je eigen foto en log in met je eigen wachtwoord. Je persoonlijke code krijg je eenmalig van Erik.','Mijn profiel: tik rechtsboven op je foto voor je profielfoto, Over mij, wachtwoord, meldingen en tekstgrootte.','Vakantie doorgeven: geef in je profiel aan van wanneer tot wanneer je weg bent. In de sessie zie je dan wie er niet is.','Een persoonlijke begroeting met een grote Ik-doe-mee-knop bovenaan de aanmeldlijst.','Je kunt alleen jezelf (en je eigen gasten) aan- en afmelden. Beheerder Erik kan alles.','Wat is nieuw: hier lees je voortaan per versie wat er is veranderd.'],
+ verbeterd:['De donkere modus staat nu bovenin, naast je profielfoto. Het menu onderaan is opgeruimd.','De app ververst zichzelf als je terugkomt en meldt wanneer er een nieuwe versie is.','Grotere knoppen en een instelbare tekstgrootte.','Beheerders kunnen een back-up downloaden.'],
+ opgelost:['Statistieken kapten af bij grote aantallen aanmeldingen.','Twee mensen konden tegelijk dezelfde speler aanmelden.']}}];
+const fmtRel=d=>new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+function openReleases(){
+ try{localStorage.setItem('padel_seen_version',APP_VERSION)}catch{}updateMe();
+ const lab=[['nieuw','Nieuw',''],['verbeterd','Verbeterd','imp'],['opgelost','Opgelost','fix']];
+ const html=`<button type="button" class="pf-back" id="relBack">${ICON.back}Profiel</button>`+RELEASES.map((r,i)=>`<section class="rel"><div class="rel-h"><b>Versie ${esc(r.v)}</b>${i===0?'<span class="rel-now">Huidig</span>':''}<small>${esc(fmtRel(r.date))}</small></div><p class="rel-t">${esc(r.title)}</p>${lab.filter(([k])=>r.items[k]&&r.items[k].length).map(([k,t,c])=>`<h4 class="${c}"><i></i>${t}</h4><ul>${r.items[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`).join('');
+ openSheet('Wat is nieuw',html+'<button type="button" class="btn primary wide" onclick="closeSheet()">Sluiten</button>',b=>{b.querySelector('#relBack').onclick=()=>openProfile()})}
+/* ---------- Mijn profiel ---------- */
+function applyTextSize(v){const r=document.documentElement;if(v==='l'||v==='xl')r.setAttribute('data-ts',v);else r.removeAttribute('data-ts');try{(v==='l'||v==='xl')?localStorage.setItem('padel_ts',v):localStorage.removeItem('padel_ts')}catch{}}
+function openProfile(){
+ if(!currentUser)return;
+ const n=meName(),role=isGuest?'Alleen kijken':isAdmin?'Beheerder':currentPlayer?'Speler':'Groepsaccount',email=currentPlayer&&currentUser.email?currentUser.email:'',ts=document.documentElement.getAttribute('data-ts')||'n',unseen=seenVersion()!==APP_VERSION;
+ const item=(k,ttl,sub,body)=>`<div class="pf-item" data-k="${k}"><button type="button" class="pf-row" data-tog="${k}" aria-expanded="false"><span class="pf-t"><b>${ttl}</b><small>${sub}</small></span>${SVGX.chev}</button><div class="pf-body" hidden>${body}</div></div>`;
+ const link=(id,ttl,sub,extra)=>`<button type="button" class="pf-row" id="${id}"><span class="pf-t"><b>${ttl}</b><small>${sub}</small></span>${extra||''}${SVGX.chev}</button>`;
+ const bodies={
+  bio:`<form id="pfBioForm"><textarea class="fld" id="pfBio" maxlength="${profileBioLimit}" aria-label="Over mij" placeholder="Vertel iets over jezelf, bijvoorbeeld je beste slag."></textarea><div class="pf-stat" id="pfBioSt"></div><button type="submit" class="btn primary wide">Opslaan</button></form>`,
+  vac:`<div id="pfVacList"></div><div class="pf-dates"><label>Van<input class="fld" type="date" id="pfVacA"></label><label>Tot en met<input class="fld" type="date" id="pfVacB"></label></div><button type="button" class="btn primary wide" id="pfVacAdd">Vakantie toevoegen</button>`,
+  pw:`<label class="lbl" for="cwA">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="cwA" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="cwA" aria-label="Wachtwoord tonen">Toon</button></div><label class="lbl" for="cwB">Nog een keer</label><input id="cwB" class="fld" type="password" autocomplete="new-password"><button type="button" class="btn primary wide" id="cwGo">Wachtwoord opslaan</button><p class="pf-stat">Je e-mailadres wijzigen? Vraag Erik om een nieuwe code.</p>`,
+  ts:`<div class="seg ts-seg" role="radiogroup" aria-label="Tekstgrootte">${[['n','Normaal'],['l','Groot'],['xl','Extra groot']].map(([k,l])=>`<button type="button" data-ts="${k}" class="${ts===k?'active':''}" role="radio" aria-checked="${ts===k}">${l}</button>`).join('')}</div>`,
+  priv:`<p>De app bewaart namen, aanmeldingen, scores, opmerkingen en profielfoto's van de groep in een Supabase-database.</p><p>Als je een eigen account maakt, bewaart de app je e-mailadres en een wachtwoord (versleuteld bij Supabase). Je e-mailadres is alleen zichtbaar voor de beheerder en wordt alleen gebruikt als je een nieuw wachtwoord aanvraagt. De beheerder bewaart ook je mobiele nummer, om je persoonlijke code te kunnen sturen.</p><p>Je vakantie is zichtbaar voor de groep, zodat iedereen weet wie er niet is.</p><p>Meldingen lopen via OneSignal en gaan alleen naar toestellen waarop je ze zelf hebt aangezet. De app laadt hulpbibliotheken van jsDelivr en OneSignal.</p><p>Vragen of iets laten verwijderen? Vraag het de beheerder.</p>`};
+ const html=`<div class="pf-head"><button type="button" class="pf-av" id="pfPhoto" aria-label="Profielfoto wijzigen" ${n&&!isGuest?'':'disabled'}><span class="pf-avi">${n?pcPhoto(n):ICON.person}</span>${n&&!isGuest?`<span class="pf-cam">${SVGX.cam}</span>`:''}</button><div class="pf-who"><b>${esc(n||role)}</b><small>${esc(role)}${email?' \u00B7 '+esc(email):''}</small></div></div>
+ ${n&&!isGuest?`<div class="pf-group">Mijn profiel</div><div class="pf-card">${item('bio','Over mij','Een stukje over jezelf',bodies.bio)}${item('vac','Vakantie','',bodies.vac)}</div>`:''}
+ ${currentPlayer?`<div class="pf-group">Account</div><div class="pf-card">${item('pw','Wachtwoord wijzigen','Kies een nieuw wachtwoord',bodies.pw)}</div>`:''}
+ <div class="pf-group">Instellingen</div><div class="pf-card"><div class="pf-item"><div class="pf-row"><span class="pf-t"><b>Meldingen</b><small id="pfOsSt"></small></span><button type="button" class="btn small" id="pfOsBtn">\u2026</button></div></div>${item('ts','Tekstgrootte','Alleen op dit toestel',bodies.ts)}</div>
+ <div class="pf-group">App</div><div class="pf-card"><div class="pf-item">${link('pfRel','Wat is nieuw','Versie '+esc(APP_VERSION),unseen?'<span class="pf-chip">Nieuw</span>':'')}</div>${item('priv','Privacy','Wat de app bewaart',bodies.priv)}${isAdmin?`<div class="pf-item">${link('pfDiag','Controle meldingen','Is dit toestel geregistreerd?')}</div>`:''}</div>
+ <button type="button" class="btn danger wide pf-out" id="pfOut">Uitloggen</button>`;
+ openSheet('Mijn profiel',html,b=>{
+  const mineAbs=()=>absences.filter(a=>a.player_name===n).sort((a,c)=>a.start_date.localeCompare(c.start_date));
+  const renderVac=()=>{const L=b.querySelector('#pfVacList');if(!L)return;const m=mineAbs();
+   L.innerHTML=m.length?m.map(a=>`<div class="pf-vac"><span>${esc(dLong(a.start_date))} t/m ${esc(dLong(a.end_date))}</span><button type="button" data-vdel="${esc(a.id)}" aria-label="Vakantie verwijderen">${ICON.trash}</button></div>`).join(''):'<p class="pf-stat">Je hebt geen vakantie doorgegeven.</p>';
+   const s=b.querySelector('[data-tog="vac"] small');if(s)s.textContent=vacSummary(m)};
+  const renderOs=()=>{const st=b.querySelector('#pfOsSt'),bt=b.querySelector('#pfOsBtn');if(st)st.textContent=$('#osStatus').textContent||'Zet meldingen aan om op de hoogte te blijven.';if(bt){bt.textContent=$('#osButton').textContent||'Meldingen';bt.disabled=$('#osButton').disabled}};
+  const bioSub=()=>{const s=b.querySelector('[data-tog="bio"] small');if(s)s.textContent=profileBioValue(n)||'Een stukje over jezelf'};
+  renderVac();renderOs();bioSub();
+  window.__pfRefreshAv=()=>{const a=b.querySelector('.pf-avi');if(a&&n)a.innerHTML=pcPhoto(n)};
+  b.addEventListener('click',async e=>{
+   const t=e.target.closest('[data-tog]');
+   if(t){const it=t.closest('.pf-item'),o=!it.classList.contains('open');it.classList.toggle('open',o);t.setAttribute('aria-expanded',String(o));it.querySelector('.pf-body').hidden=!o;
+    if(o&&t.dataset.tog==='bio'){try{await pcLoad()}catch{}b.querySelector('#pfBio').value=profileBioValue(n);bioSub()}return}
+   if(e.target.closest('#pfPhoto')&&n&&!isGuest){pcSelected=n;$('#pcPhotoInput').click();return}
+   const d=e.target.closest('[data-vdel]');
+   if(d){const {error}=await db.from('padel_absences').delete().eq('id',d.dataset.vdel);if(error)return toast('Verwijderen mislukt',quip('error'));await loadAbsences();renderVac();if(activeSession)renderList();toast('Vakantie verwijderd');return}
+   if(e.target.closest('#pfVacAdd')){const a=b.querySelector('#pfVacA').value,c=b.querySelector('#pfVacB').value;
+    if(!a||!c)return toast('Vul beide data in','Van en tot en met.');if(c<a)return toast('De einddatum ligt voor de begindatum','Controleer de data.');if(c<todayStr())return toast('Dat is al voorbij','Kies een datum vanaf vandaag.');
+    const {error}=await db.from('padel_absences').insert({player_name:n,start_date:a,end_date:c});
+    if(error)return toast(isMissing(error)?'Vakantie vraagt een database-update':'Opslaan mislukt',isMissing(error)?'Vraag Erik om de database bij te werken.':quip('error'));
+    b.querySelector('#pfVacA').value='';b.querySelector('#pfVacB').value='';await loadAbsences();renderVac();if(activeSession)renderList();toast('Vakantie doorgegeven','Je ziet het bij de sessies.');return}
+   if(e.target.closest('#cwGo')){const a=b.querySelector('#cwA').value,c=b.querySelector('#cwB').value;
+    if(a.length<PW_MIN)return toast('Te kort','Minstens 8 tekens.');if(a!==c)return toast('Niet hetzelfde','De twee wachtwoorden verschillen.');
+    const {error}=await db.auth.updateUser({password:a});
+    if(error)return toast(/different|same/i.test(error.message)?'Kies een ander wachtwoord':'Wijzigen mislukt',/different|same/i.test(error.message)?'Het moet anders zijn dan je oude.':quip('error'));
+    b.querySelector('#cwA').value='';b.querySelector('#cwB').value='';toast('Wachtwoord gewijzigd','Gebruik het voortaan om in te loggen.');return}
+   const tsb=e.target.closest('.ts-seg [data-ts]');
+   if(tsb){applyTextSize(tsb.dataset.ts);b.querySelectorAll('.ts-seg [data-ts]').forEach(y=>{const on=y===tsb;y.classList.toggle('active',on);y.setAttribute('aria-checked',String(on))});return}
+   if(e.target.closest('#pfOsBtn')){$('#osButton').click();setTimeout(renderOs,1200);return}
+   if(e.target.closest('#pfRel')){openReleases();return}
+   if(e.target.closest('#pfDiag')){closeSheet();openOsDiag();return}
+   if(e.target.closest('#pfOut')){closeSheet();signOut()}});
+  b.querySelector('#pfBioForm')?.addEventListener('submit',async e=>{e.preventDefault();const st=b.querySelector('#pfBioSt');st.textContent='Opslaan\u2026';
+   try{st.textContent=await saveProfileBio(n,b.querySelector('#pfBio').value.trim().slice(0,profileBioLimit));bioSub()}catch(er){console.warn(er);st.textContent='Opslaan mislukt. Probeer opnieuw.'}});
+  const va=b.querySelector('#pfVacA'),vb=b.querySelector('#pfVacB');
+  if(va&&vb){va.min=vb.min=todayStr();va.addEventListener('change',()=>{if(!vb.value||vb.value<va.value)vb.value=va.value})}})}
+
 /* ---------- Beheer: accounts en persoonlijke codes ---------- */
 function normPhone(raw){let v=String(raw||'').replace(/[\s().-]/g,'');if(v.startsWith('00'))v='+'+v.slice(2);if(/^06\d{8}$/.test(v))v='+31'+v.slice(1);else if(/^6\d{8}$/.test(v))v='+31'+v;return /^\+[1-9]\d{7,14}$/.test(v)?v:null}
 const fmtPhone=p=>{const m=/^\+31(6)(\d{4})(\d{4})$/.exec(p||'');return m?'06 '+m[2]+' '+m[3]:(p||'')};
 const maskPhone=p=>{const m=/^\+31(6)(\d{4})(\d{4})$/.exec(p||'');return m?'06 \u2022\u2022\u2022\u2022 '+m[3]:(p?p.slice(0,3)+' \u2022\u2022\u2022 '+p.slice(-3):'')};
 const sqlNote6=()=>`<div class="notice"><b>Database-uitbreiding ontbreekt</b><span>Voer het bestand <code>STAP-2-database.sql</code> \u00E9\u00E9n keer uit in Supabase (SQL Editor) en open de app daarna opnieuw.</span></div>`;
 const fmtDay=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
-function waMessage(name,code){return `Hoi ${name}! Je persoonlijke code voor Padel Thursday is ${code}.\n\n1. Open de app: ${location.origin+location.pathname}\n2. Tik op \u201CIk ben\u2026\u201D en daarna op je naam\n3. Vul de code in en kies je eigen wachtwoord\n\nDe code werkt \u00E9\u00E9n keer en is 7 dagen geldig. Deel hem met niemand.`}
+function waMessage(name,code){return `Hoi ${name}! Je persoonlijke code voor Padel Thursday is ${code}.\n\n1. Open de app: ${location.origin+location.pathname}\n2. Tik op je eigen foto\n3. Vul de code in en kies je eigen wachtwoord\n\nDe code werkt \u00E9\u00E9n keer en is 7 dagen geldig. Deel hem met niemand.`}
 const waUrl=(phone,msg)=>'https://wa.me/'+String(phone||'').replace(/\D/g,'')+'?text='+encodeURIComponent(msg);
 function showCode(name,phone,code,registered,expires){
  const msg=waMessage(name,code);
@@ -1867,12 +2009,12 @@ async function adminTelefoons(){
  adminShell('Accounts & codes','<div class="empty">Laden\u2026</div>');
  const [ov,st]=await Promise.all([db.rpc('padel_admin_overview'),pwCall({action:'status'})]),miss=!!ov.error,all=ov.data||[],by=Object.fromEntries(all.map(x=>[x.player_name,x])),adm=all.filter(x=>x.is_admin_user).map(x=>x.player_name);
  const names=playerRows.map(p=>p.name).filter(n=>!adm.includes(n));
- const warn=[];if(!st.ok)warn.push(['bad','De functie padel-login is niet bereikbaar. Is hij gedeployed onder precies die naam?']);else{if(!st.j.service_key)warn.push(['bad','Het secret PADEL_SERVICE_KEY ontbreekt.']);if(!st.j.anon_key)warn.push(['bad','Het secret PADEL_ANON_KEY ontbreekt.']);if(!st.j.salt)warn.push(['warn','Zet het secret PADEL_SALT (een lange willekeurige tekst).']);if(!st.j.app_url)warn.push(['warn','Zet het secret APP_URL (het webadres van de app), zodat herstelmails naar het juiste adres linken.'])}
+ const warn=[];if(!st.ok)warn.push(['bad','De inlogfunctie is niet bereikbaar. Controleer in Supabase (Edge Functions) of hij gedeployed is en of het adres in de app klopt.']);else{if(!st.j.service_key)warn.push(['bad','Het secret PADEL_SERVICE_KEY ontbreekt.']);if(!st.j.anon_key)warn.push(['bad','Het secret PADEL_ANON_KEY ontbreekt.']);if(!st.j.salt)warn.push(['warn','Zet het secret PADEL_SALT (een lange willekeurige tekst).']);if(!st.j.app_url)warn.push(['warn','Zet het secret APP_URL (het webadres van de app), zodat herstelmails naar het juiste adres linken.'])}
  const chips=warn.length?warn.map(w=>`<p><span class="sms-chip ${w[0]}"><i></i>${esc(w[1])}</span></p>`).join(''):'<p><span class="sms-chip"><i></i>Inlogfunctie bereikbaar en ingesteld</span></p>';
  const line=r=>{if(!r)return 'Geen nummer ingevuld';const b=[];if(r.registered_at){b.push('Heeft een account');if(r.email)b.push(esc(r.email))}else if(r.invite_expires_at)b.push('Code klaar tot '+fmtDay(r.invite_expires_at)+', nog niet ingelogd');else b.push('Nog geen code gemaakt');if(r.last_login_at)b.push('laatst ingelogd '+fmtDay(r.last_login_at));b.push('nummer '+esc(maskPhone(r.phone)));if(!r.active)b.push('uitgezet');return b.join(' \u00B7 ')};
  const todo=names.filter(n=>by[n]&&!by[n].registered_at&&by[n].active);
  adminShell('Accounts & codes',`${miss?sqlNote6():''}${chips}
- <p class="mut">Zo werkt het: jij maakt een persoonlijke code van 4 cijfers en stuurt die via WhatsApp. De speler kiest op het inlogscherm zijn naam, vult de code in en kiest dan zelf zijn e-mailadres en wachtwoord. Daarna logt hij in met naam en wachtwoord. Vergeten? Dan stuurt de app een mail naar zijn eigen adres.</p>
+ <p class="mut">Zo werkt het: jij maakt een persoonlijke code van 4 cijfers en stuurt die via WhatsApp. De speler tikt op het inlogscherm op zijn foto, vult de code in en kiest dan zelf zijn e-mailadres en wachtwoord. Daarna logt hij in met naam en wachtwoord. Vergeten? Dan stuurt de app een mail naar zijn eigen adres.</p>
  ${todo.length?`<button type="button" class="btn primary wide" id="acAll">Codes maken voor ${todo.length} ${todo.length===1?'speler':'spelers'} zonder account</button>`:''}
  <div class="agroup">${names.map(n=>{const r=by[n];return `<div class="arow static acc"><span class="at"><b>${esc(n)}</b><small>${line(r)}</small></span>${r?`<button type="button" class="btn small primary" data-ac="invite" data-p="${esc(n)}">${r.registered_at?'Nieuwe code':'Code maken'}</button>`:''}<button type="button" class="btn small" data-ac="phone" data-p="${esc(n)}">${r?'Nummer':'Nummer toevoegen'}</button>${r?`<button type="button" class="btn small" data-ac="toggle" data-p="${esc(n)}">${r.active?'Uitzetten':'Aanzetten'}</button>`:''}${r&&r.registered_at?`<button type="button" class="btn small danger" data-ac="delete" data-p="${esc(n)}" aria-label="Account van ${esc(n)} verwijderen">${ICON.trash}</button>`:''}</div>`}).join('')||'<div class="empty">Nog geen spelers.</div>'}</div>
  ${adm.length?`<p class="mut small">${esc(adm.join(', '))}: beheerder. Die logt in via de Admin-tegel met zijn eigen wachtwoord.</p>`:''}
@@ -1905,7 +2047,7 @@ function subscribe(){db.channel('padel-live').on('postgres_changes',{event:'*',s
 async function startApp(){
  try{await ensureSessions();archiveSig=sessions.filter(isArchived).length;await refreshSessionCounts();
   const want=new URLSearchParams(location.search).get('session_date'),pick=sessions.find(x=>x.session_date===want)||nextOpenSession();
-  await loadSession(pick.id);void pcLoadPhotos().then(()=>{if(activeSession)renderList()});await loadLeaderboard();
+  await loadSession(pick.id);void pcLoadPhotos().then(()=>{if(activeSession)renderList();updateMe()});await loadLeaderboard();
   if(!appStarted){subscribe();appStarted=true}
   $('#status').textContent=isGuest?'Live verbonden · Gastmodus (alleen lezen)':isAdmin?'Live verbonden · Adminmodus':(currentPlayer?'Live verbonden · '+currentPlayer:'Live verbonden · Groepsaccount')}
  catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis',quip('error'))}}
@@ -1913,31 +2055,29 @@ let currentPlayer=null;
 async function setAuth(session){
  if(recovery.active){showRecover();return}
  currentUser=session?.user||null;osUpdate();if(currentUser)setTimeout(()=>void padelSyncDevice(),1200);
- if(!currentUser){isAdmin=false;isGuest=false;currentPlayer=null;void loadLoginPlayers();document.body.classList.remove('is-admin','guest-mode');clearInterval(auditTodayTimer);void refreshAuditToday();$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');adminView=null;return}
- isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;currentPlayer=(!isGuest&&!isAdmin&&currentUser.app_metadata?.role==='player')?(currentUser.app_metadata.player_name||null):null;
+ if(!currentUser){isAdmin=false;isGuest=false;currentPlayer=null;adminPlayer=null;absences=[];updateMe();void loadLoginPlayers();document.body.classList.remove('is-admin','guest-mode');clearInterval(auditTodayTimer);void refreshAuditToday();$('#loginScreen').classList.remove('hidden');$('#mainApp').classList.add('hidden');adminView=null;return}
+ isGuest=currentUser.app_metadata?.role==='guest';const {data}=isGuest?{data:false}:await db.rpc('is_admin');isAdmin=!isGuest&&data===true;currentPlayer=(!isGuest&&!isAdmin&&currentUser.app_metadata?.role==='player')?(currentUser.app_metadata.player_name||null):null;await resolveAdminPlayer();
  document.body.classList.toggle('is-admin',isAdmin);document.body.classList.toggle('guest-mode',isGuest);startAuditToday();
  $('#guestBanner').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);$('#adminTab').classList.toggle('hidden',!isAdmin);$('#guestBtn').hidden=isGuest;$('#extraAdd').hidden=isGuest;
  if(!isAdmin&&archiveMode==='audit')archiveMode='future';
- $('#footerRole').textContent=isGuest?'Gast · alleen lezen':isAdmin?'Admin':(currentPlayer||'Groepsaccount');$('#pwBtn').hidden=!currentPlayer;
- $('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await loadExt();void loadSeasonBgs();await startApp()}
-$('#logoutBtn').onclick=signOut;
+ updateMe();
+ $('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await loadExt();await loadAbsences();void loadSeasonBgs();await startApp()}
 (async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}
- const {data:{session}}=await db.auth.getSession();await setAuth(session);if(session&&session.user?.app_metadata?.role!=='guest')void registerLoginIp(session);
- db.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{try{const same=!!(s&&currentUser&&s.user&&s.user.id===currentUser.id);if(same&&(ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED'||ev==='INITIAL_SESSION'||ev==='USER_UPDATED'))return;await setAuth(s);if(ev==='SIGNED_IN'&&s&&s.user?.app_metadata?.role!=='guest')void registerLoginIp(s)}catch(er){console.warn('Auth-event:',er)}},0)})})();
+ const {data:{session}}=await db.auth.getSession();await setAuth(session);
+ db.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{try{const same=!!(s&&currentUser&&s.user&&s.user.id===currentUser.id);if(same&&(ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED'||ev==='INITIAL_SESSION'||ev==='USER_UPDATED'))return;await setAuth(s)}catch(er){console.warn('Auth-event:',er)}},0)})})();
 
 
 /* ---------- iPad/desktop: menu links, agenda-pijlen ---------- */
 (function(){
- const app=$('#mainApp'),kids=[...app.children],header=kids.find(e=>e.matches('header.top')),nav=kids.find(e=>e.matches('nav.tabbar')),footer=kids.find(e=>e.matches('footer.account-footer')),main=kids.find(e=>e.matches('main')),sw=$('#themeSwitch');
- if(!header||!nav||!footer||!main||!sw)return;
- const side=document.createElement('aside');side.id='sidebar';side.setAttribute('aria-label','Menu');app.appendChild(side);
- const tw=document.createElement('div');tw.className='sb-theme';const lab=document.createElement('span');lab.textContent='Donkere modus';sw.replaceWith(tw);tw.append(lab,sw);
- function place(){
-  if(wideMQ.matches){side.append(header,nav,footer);footer.prepend(tw)}
-  else{app.insertBefore(header,app.firstChild);main.after(footer);footer.after(nav);header.append(tw)}
-  app.classList.toggle('wide',wideMQ.matches);
-  if($('#view-admin')?.classList.contains('active')&&isAdmin)renderAdmin()}
- place();wideMQ.addEventListener?wideMQ.addEventListener('change',place):wideMQ.addListener(place);
+ const app=$('#mainApp'),kids=[...app.children],header=kids.find(e=>e.matches('header.top')),nav=kids.find(e=>e.matches('nav.tabbar')),main=kids.find(e=>e.matches('main')),ta=$('#topActions');
+  if(!header||!nav||!main||!ta)return;
+  const side=document.createElement('aside');side.id='sidebar';side.setAttribute('aria-label','Menu');app.appendChild(side);
+  function place(){
+   if(wideMQ.matches){side.append(header,nav);main.prepend(ta)}
+   else{app.insertBefore(header,app.firstChild);main.after(nav);header.append(ta)}
+   app.classList.toggle('wide',wideMQ.matches);
+   if($('#view-admin')?.classList.contains('active')&&isAdmin)renderAdmin()}
+  place();wideMQ.addEventListener?wideMQ.addEventListener('change',place):wideMQ.addListener(place);
  /* agenda: pijlen en muiswiel voor wie niet kan swipen */
  const dates=$('.dates'),strip=$('#sessionTabs');
  if(dates&&strip){const dn=document.createElement('div');dn.className='dnav';
