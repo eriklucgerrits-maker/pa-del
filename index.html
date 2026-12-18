@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="1.2.0">
+<meta name="app-version" content="1.3.0">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -794,18 +794,73 @@ html,body{max-width:100%;overflow-x:hidden}
 #week .pcard .vac-line{margin:12px 0 0}
 #week .pcard .quip{margin-top:12px}
 
-/* Namens iemand aanmelden (beheerder) en Sessie wijzigen */
-.ob-box,.opts-box{margin-top:14px;border-top:.5px solid var(--line)}
-.ob-box[hidden],.opts-box[hidden]{display:none}
-.ob-box summary,.opts-box summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 2px;cursor:pointer;list-style:none;font-weight:700;font-size:calc(15px*var(--tf,1));color:var(--ink)}
-.opts-box summary{color:var(--mut);font-weight:650;font-size:calc(14px*var(--tf,1))}
-.ob-box summary::-webkit-details-marker,.opts-box summary::-webkit-details-marker{display:none}
-.ob-box summary::after,.opts-box summary::after{content:"";width:9px;height:9px;border-right:2.4px solid var(--mut);border-bottom:2.4px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .15s;flex:none}
-.ob-box[open]>summary::after,.opts-box[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+/* Namens iemand aanmelden (beheerder) */
+.ob-box{margin-top:14px;border-top:.5px solid var(--line)}
+.ob-box[hidden]{display:none}
+.ob-box summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 2px;cursor:pointer;list-style:none;font-weight:700;font-size:calc(15px*var(--tf,1));color:var(--ink)}
+.ob-box summary::-webkit-details-marker{display:none}
+.ob-box summary::after{content:"";width:9px;height:9px;border-right:2.4px solid var(--mut);border-bottom:2.4px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .15s;flex:none}
+.ob-box[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .ob-box .rwlist{margin:0 0 12px}
-.opts-in{padding:0 0 12px}
-.opts-in .mode-switch{min-height:52px}
-.opts-in .mode-switch button{min-height:48px;font-size:calc(16px*var(--tf,1))}
+
+
+/* ================= Versie 1.3: soort sessie via het label, lijsten achter je cijfers, opmerking met naam ================= */
+/* Het label TRAINING / MATCH is aan te tikken (alleen als je de sessie mag wijzigen) */
+/* transform maakt het label een ankerpunt voor de onzichtbare tikzone, zonder zijn eigen positie te veranderen */
+#sessionCard .session-type-badge.tap{transform:translateZ(0);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.session-type-badge.tap::before{content:"";position:absolute;inset:-12px -10px -10px -10px}
+.session-type-badge.tap::after{content:"";position:absolute;right:3px;top:50%;width:3px;height:3px;margin-top:-3px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .15s}   /* in de opvulling van het label: het label wordt er niet breder van */
+.session-type-badge.tap[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:-1px}
+.session-type-badge.tap:focus-visible{outline:2px solid var(--fill);outline-offset:3px}
+.type-panel{margin:14px 0 0}.type-panel[hidden]{display:none}
+.type-panel .mode-switch{min-height:56px}
+.type-panel .mode-switch button{min-height:50px;font-size:calc(16px*var(--tf,1))}
+.type-panel .st-link{margin-top:8px}
+.to-match[hidden]{display:none}
+
+/* Tegels op het dashboard zijn knoppen die een lijst openen */
+.dx-tile{position:relative;cursor:pointer;transition:background .15s,transform .1s;padding-right:30px}
+.dx-tile:hover{background:var(--row2)}
+.dx-tile:active{transform:scale(.98)}
+.dx-tile:focus-visible{outline:2px solid var(--fill);outline-offset:2px}
+.dx-go{position:absolute;right:12px;top:14px;width:18px;height:18px;font-style:normal;color:var(--mut)}
+.dx-go svg{width:18px;height:18px;display:block}
+
+/* Lijsten in de popup */
+.lr-hint{margin:0 0 10px;color:var(--mut);font-size:calc(13.5px*var(--tf,1));line-height:1.45}
+.lr-h{display:flex;align-items:baseline;gap:8px;margin:18px 2px 8px;font-size:calc(15px*var(--tf,1));font-weight:800;letter-spacing:.01em}
+.lr-h:first-child{margin-top:4px}
+.lr-h em{font-style:normal;color:var(--mut);font-weight:700}
+.lr-list{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}
+.lr-row{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px;border-radius:14px;background:var(--row);box-shadow:0 0 0 .5px var(--line)}
+.lr-d{flex:none;width:92px;font-weight:800;font-size:calc(14px*var(--tf,1));line-height:1.25}
+.lr-t{flex:1;min-width:0}
+.lr-t b{display:block;font-size:calc(16px*var(--tf,1));font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.lr-t small{display:block;margin-top:2px;color:var(--mut);font-size:calc(13px*var(--tf,1));line-height:1.35;overflow-wrap:anywhere}
+.lr-c{flex:none;padding:4px 10px;border-radius:999px;background:var(--row2);color:var(--ink);font-size:calc(13px*var(--tf,1));font-weight:800;white-space:nowrap}
+.lr-c.win{background:var(--green-soft);color:var(--green)}
+.lr-c.lose{background:rgba(220,60,60,.14);color:var(--red)}
+.lr-c.tie{background:var(--amber-soft);color:var(--amber)}
+.lr-empty{margin:4px 0 8px;padding:14px;border-radius:14px;background:var(--row);color:var(--mut);font-size:calc(14.5px*var(--tf,1));text-align:center}
+.lr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:0 0 6px}
+.lr-sum>div{padding:12px;border-radius:14px;background:var(--row)}
+.lr-sum span{display:block;color:var(--mut);font-size:calc(12.5px*var(--tf,1));font-weight:650;line-height:1.3}
+.lr-sum b{display:block;margin-top:3px;font-size:calc(24px*var(--tf,1));letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lr-eq{margin:0 0 4px;border-radius:16px;background:var(--row);box-shadow:0 0 0 .5px var(--line);overflow:hidden}
+.lr-eq-r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;font-size:calc(16px*var(--tf,1))}
+.lr-eq-r+.lr-eq-r{border-top:.5px solid var(--line)}
+.lr-eq-r span{color:var(--ink);font-weight:650}
+.lr-eq-r b{font-size:calc(19px*var(--tf,1));font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lr-eq-r.tot{background:var(--acc-soft)}.lr-eq-r.tot span{font-weight:800}.lr-eq-r.tot b{font-size:calc(26px*var(--tf,1));color:var(--acc)}.lr-eq-r.tot.neg b{color:var(--red)}
+.lr-info{margin:14px 0 10px;border-top:.5px solid var(--line)}
+.lr-info summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:calc(15px*var(--tf,1));list-style:none}
+.lr-info summary::-webkit-details-marker{display:none}
+.lr-info p{margin:0 0 10px;font-size:calc(14px*var(--tf,1));line-height:1.55;color:var(--mut)}
+.sheet-body .btn.wide{margin-top:14px}
+@media (max-width:380px){.lr-d{width:76px;font-size:calc(13px*var(--tf,1))}}
+
+/* Opmerking met naam */
+.note-by{margin:2px 2px 8px;color:var(--mut);font-size:calc(14px*var(--tf,1))}.note-by b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -857,7 +912,8 @@ html,body{max-width:100%;overflow-x:hidden}
    <div id="attn" class="attn" hidden></div>
    <div id="sessionCard" class="card scard">
     <div class="session-summary"><span id="sessionTypeBadge" class="session-type-badge">TRAINING</span><div class="session-info"><span class="session-dow">DONDERDAG</span><div id="dateTitle" class="date-title"></div><div class="time" id="timeLine"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sessionTime"></span></div></div></div>
-    <div id="extraRow" class="extra-row" hidden><div id="extraBanner" class="extra-banner"><span class="xt"></span></div><button type="button" id="extraAct" class="extra-act" hidden></button></div>
+    <div id="typePanel" class="type-panel" hidden><div class="seg mode-switch" id="modeSeg" role="group" aria-label="Soort sessie"><button id="trainingBtn" class="active" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7 7h.01M11 6h.01M9 11h.01M13 10h.01"/></svg><span>Training</span></button><button id="matchBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg><span>Match</span></button></div><button type="button" id="toMatch" class="st-link to-match" hidden>Naar Match &amp; stand onderaan ↓</button></div>
+     <div id="extraRow" class="extra-row" hidden><div id="extraBanner" class="extra-banner"><span class="xt"></span></div><button type="button" id="extraAct" class="extra-act" hidden></button></div>
     <div id="fullBanner" class="full-banner" hidden><span class="ft"></span><button type="button" id="fullAct" class="xlink" hidden></button></div>
     <div id="cancelBanner" class="cancel-banner" hidden>Deze sessie is afgelast. De baan huilt zacht.</div>
     <div class="st-box"><div id="meCard" class="st-card" hidden><span class="st-ic" aria-hidden="true"></span><div class="st-t"><b></b><small hidden></small></div><button type="button" id="meAct" class="btn wide st-act" hidden></button><button type="button" id="stNotif" class="st-link" hidden>Zet meldingen aan, dan hoor je het als je doorschuift</button></div>
@@ -875,7 +931,6 @@ html,body{max-width:100%;overflow-x:hidden}
      <div id="quip" class="quip" aria-live="polite"></div>
      <details id="obBox" class="ob-box" hidden><summary>Aanmelden namens iemand anders</summary><ul id="oblist" class="rwlist"></ul></details>
     <div class="actions note-actions"><button id="noteBtn" class="btn tint" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/></svg><span>Opmerking</span></button><button id="copyPlayers" class="btn wa" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>WhatsApp</span></button></div>
-     <details id="optsBox" class="opts-box" hidden><summary>Sessie wijzigen</summary><div class="opts-in"><div class="seg mode-switch"><button id="trainingBtn" class="active" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7 7h.01M11 6h.01M9 11h.01M13 10h.01"/></svg><span>Training</span></button><button id="matchBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg><span>Match</span></button></div></div></details>
    </div>
    <div id="matchBox" class="card match-box">
     <div class="ph"><h2>Match &amp; stand</h2><span class="pill match" id="matchFmt">2 tegen 2</span></div>
@@ -1230,6 +1285,7 @@ function renderSession(){
  renderList();renderTabs();renderNoteLine();void unifiedLoadCredits().then(()=>{if(activeSession===s)renderList()})}
 
 /* ---------- Aan- en afmelden ---------- */
+let typeOpenFor=null,typeSeenFor=null;
 const busy=new Set();
 async function afterChange(sid){invalidateCredits();await refreshSessionCounts();if(activeSession?.id===sid)await loadSession(sid)}
 async function togglePlayer(name,confirmed){
@@ -1325,19 +1381,36 @@ async function saveMatch(){
  toast('Stand opgeslagen',quip('score_saved'));await loadSession(activeSession.id)}
 /* ---------- Notities (opmerking = 1 regel, wedstrijdverslag = lang) ---------- */
 const noteCache=new Map(),noteKey=(id,k)=>String(id)+':'+k;
-async function fetchNote(id,kind){const {data,error}=await db.from('session_notes').select('content').eq('session_id',id).eq('kind',kind).maybeSingle();if(error){console.warn('Notitie laden:',error);return null}const v=data?.content||'';noteCache.set(noteKey(id,kind),v);return v}
+/* ---------- Opmerking: met de naam van wie hem plaatste (kolom author in session_notes) ---------- */
+const noteAuthor=new Map();let noteAuthorCol=null;   /* null = nog niet bekend, true = kolom bestaat, false = database-code nog niet uitgevoerd */
+const noteBy=(id,k='day')=>noteAuthor.get(noteKey(id,k))||'';
+const noteLabel=id=>{const a=noteBy(id);return a?`Opmerking van ${esc(a)}:`:'Opmerking:'};
+const authorColMissing=e=>!!e&&(e.code==='42703'||e.code==='PGRST204'||/author/i.test(String(e.message||'')));
+async function saveNoteRow(id,kind,content){
+ const me=meName()||'',row={session_id:id,kind,content};
+ if(noteAuthorCol!==false)row.author=me||null;   /* zonder eigen naam (groepsaccount) geen auteur: de naam van een ander blijft niet staan achter jouw tekst */
+ let r=await db.from('session_notes').upsert(row,{onConflict:'session_id,kind'});
+ if(r.error&&'author' in row&&authorColMissing(r.error)){noteAuthorCol=false;delete row.author;r=await db.from('session_notes').upsert(row,{onConflict:'session_id,kind'})}
+ return {error:r.error,author:r.error?'':(row.author||'')}}
+
+async function fetchNote(id,kind){
+ let r=await db.from('session_notes').select(noteAuthorCol===false?'content':'content,author').eq('session_id',id).eq('kind',kind).maybeSingle();
+ if(r.error&&noteAuthorCol!==false&&authorColMissing(r.error)){noteAuthorCol=false;r=await db.from('session_notes').select('content').eq('session_id',id).eq('kind',kind).maybeSingle()}
+ if(r.error){console.warn('Notitie laden:',r.error);return null}
+ if(noteAuthorCol===null&&r.data&&'author' in r.data)noteAuthorCol=true;
+ const v=r.data?.content||'';noteCache.set(noteKey(id,kind),v);noteAuthor.set(noteKey(id,kind),v?(r.data?.author||''):'');return v}
 function renderNoteLine(){
  const id=activeSession?.id;const t=id==null?'':(noteCache.get(noteKey(id,'day'))||'').trim();const el=$('#noteLine');
- el.hidden=!t;el.innerHTML=t?`<strong><em>Opmerking:</em></strong> <em>${esc(t)}</em>`:'';
+ el.hidden=!t;el.innerHTML=t?`<strong><em>${noteLabel(id)}</em></strong> <em>${esc(t)}</em>`:'';
  $('#noteBtn').classList.toggle('has',!!t);
  if(matchData!==undefined&&$('#matchBox').classList.contains('show'))$('#matchReportBtn span').textContent=(noteCache.get(noteKey(id,'match'))||'')?'Wedstrijdverslag lezen of aanpassen':'Wedstrijdverslag schrijven'}
 async function updateSessionNotes(){const id=activeSession?.id;if(id==null)return;renderNoteLine();await Promise.all(['day','match'].map(k=>fetchNote(id,k)));if(activeSession?.id!==id)return;renderNoteLine()}
 function openNoteSheet(id,kind,archive=false){
- const day=kind==='day',edit=!isGuest&&(isAdmin||(!archive&&activeSession?.id==id&&canEdit())),val=noteCache.get(noteKey(id,kind))||'';
- openSheet(day?'Opmerking':'Wedstrijdverslag',`${day?`<input class="fld" id="noteIn" type="text" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="Eén regel voor de groep…" ${edit?'':'readonly'}>`:`<textarea class="fld" id="noteIn" rows="6" maxlength="2000" placeholder="Hoe verliep de wedstrijd? Hoogtepunten, excuses en dubieuze lijnballen…" ${edit?'':'readonly'}></textarea>`}<div class="fhint"><span id="noteCount"></span><span>${edit?(day?'Max. 80 tekens, één regel':'Zichtbaar voor iedereen'):(isGuest?'Gastmodus: alleen lezen':'Alleen de admin past oude notities aan')}</span></div>${edit?`<div class="btnrow"><button type="button" class="btn primary grow" id="noteSave">Plaatsen</button>${val?'<button type="button" class="btn danger" id="noteDel">Verwijderen</button>':''}</div>`:''}`,b=>{
+ const day=kind==='day',edit=!isGuest&&(isAdmin||(!archive&&activeSession?.id==id&&canEdit())),val=noteCache.get(noteKey(id,kind))||'',by=val?noteBy(id,kind):'';
+ openSheet(day?'Opmerking':'Wedstrijdverslag',`${day?`<input class="fld" id="noteIn" type="text" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="Eén regel voor de groep…" ${edit?'':'readonly'}>`:`<textarea class="fld" id="noteIn" rows="6" maxlength="2000" placeholder="Hoe verliep de wedstrijd? Hoogtepunten, excuses en dubieuze lijnballen…" ${edit?'':'readonly'}></textarea>`}${by?`<p class="note-by">Geplaatst door <b>${esc(by)}</b></p>`:''}<div class="fhint"><span id="noteCount"></span><span>${edit?(day?'Max. 80 tekens, één regel':'Zichtbaar voor iedereen'):(isGuest?'Gastmodus: alleen lezen':'Alleen de admin past oude notities aan')}</span></div>${edit?`<div class="btnrow"><button type="button" class="btn primary grow" id="noteSave">Plaatsen</button>${val?'<button type="button" class="btn danger" id="noteDel">Verwijderen</button>':''}</div>`:''}`,b=>{
   const inp=b.querySelector('#noteIn'),cnt=b.querySelector('#noteCount');inp.value=val;const upd=()=>{cnt.textContent=`${inp.value.length} / ${inp.maxLength}`};upd();inp.oninput=()=>{if(day)inp.value=inp.value.replace(/[\r\n]+/g,' ');upd()};if(edit&&day)setTimeout(()=>inp.focus(),60);
-  const save=async content=>{const btns=$$('#sheetOv button');btns.forEach(x=>x.disabled=true);const {error}=await db.from('session_notes').upsert({session_id:id,kind,content},{onConflict:'session_id,kind'});btns.forEach(x=>x.disabled=false);
-   if(error){toast('Opslaan mislukt',quip('error'));console.warn(error);return}noteCache.set(noteKey(id,kind),content);closeSheet();
+  const save=async content=>{const btns=$$('#sheetOv button');btns.forEach(x=>x.disabled=true);const {error,author}=await saveNoteRow(id,kind,content);btns.forEach(x=>x.disabled=false);
+   if(error){toast('Opslaan mislukt',quip('error'));console.warn(error);return}noteCache.set(noteKey(id,kind),content);noteAuthor.set(noteKey(id,kind),content?(author||''):'');closeSheet();
    toast(content?(day?'Opmerking geplaatst':'Verslag opgeslagen'):'Opmerking verwijderd',content?quip('note_saved'):'Weg ermee.');
    if(activeSession?.id==id)renderNoteLine();if(archive)renderHistory()};
   if(edit){b.querySelector('#noteSave').onclick=()=>save(inp.value.trim());if(day)inp.onkeydown=e=>{if(e.key==='Enter')b.querySelector('#noteSave').click()};b.querySelector('#noteDel')?.addEventListener('click',()=>save(''))}})}
@@ -1354,18 +1427,19 @@ function sessionShareSnapshot(includeMatch=false){
   const photo=!guest&&ALL().includes(name)?(pcPhotoUrls[name]||''):'';const pc=!guest&&Object.hasOwn(pcCards,name)?pcCards[name]:null,ovr=pc?pcOvr(pc):null;
   const bio=!guest&&ALL().includes(name)?profileBioValue(name).replace(/\s+/g,' ').trim():'',ch=Array.from(bio),info=ch.length>100?ch.slice(0,99).join('').trimEnd()+'…':bio;
   return {name,labels,photo,ovr,info,winRate:x&&x.played>0?Math.round(100*x.wins/x.played):null}});
- const details=includeMatch&&type==='match'?matchShareDetails():null,note=(noteCache.get(noteKey(activeSession.id,'day'))||'').trim();
+ const details=includeMatch&&type==='match'?matchShareDetails():null,note=(noteCache.get(noteKey(activeSession.id,'day'))||'').trim(),by=note?noteBy(activeSession.id):'';
  const occ=$('#occ').textContent;
- return {card,rows,date,type,details,includeMatch,note,occ,key:JSON.stringify([activeSession.id,date,type,Math.round(card.getBoundingClientRect().width),rows,details,note,occ])}}
+ return {card,rows,date,type,details,includeMatch,note,by,occ,key:JSON.stringify([activeSession.id,date,type,Math.round(card.getBoundingClientRect().width),rows,details,note,by,occ])}}
 async function sessionSharePhoto(url){if(!url)return '';const c=new AbortController(),t=setTimeout(()=>c.abort(),3500);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)return '';const b=await r.blob();if(!b.type.startsWith('image/'))return '';return await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>res('');f.readAsDataURL(b)})}catch{return ''}finally{clearTimeout(t)}}
 async function makeSessionShareFile(snap){
  if(typeof window.html2canvas!=='function')throw new Error('Afbeeldingsmodule niet geladen');
- const {card,rows,date,type,details,note,occ}=snap,photos=await Promise.all(rows.map(r=>sessionSharePhoto(r.photo)));
+ const {card,rows,date,type,details,note,by,occ}=snap,photos=await Promise.all(rows.map(r=>sessionSharePhoto(r.photo)));
  const canvas=await window.html2canvas(card,{scale:2,backgroundColor:null,logging:false,onclone:async(doc,clone)=>{doc.documentElement.removeAttribute('data-ts');
   clone=clone||doc.querySelector('#sessionCard');clone.classList.add('share-export-card');clone.classList.toggle('is-match',type==='match');
-  clone.querySelectorAll('.mode-switch,.note-actions,#cancelBanner,#fullBanner,.xlink,.extra-act').forEach(e=>e.remove());
-  const nl=clone.querySelector('#noteLine');if(nl){nl.hidden=!note;nl.innerHTML=note?'<strong><em>Opmerking:</em></strong> <em>'+esc(note)+'</em>':''}
-  const head=doc.createElement('header');head.className='sx-head';const b=doc.createElement('div');b.className='sx-brand';{const bp=brandParts();b.innerHTML=esc(bp[0]||'Padel')+(bp[1]?' <span>'+esc(bp[1])+'</span>':'')+'<small>Deelnemers & spelersstats</small>'};head.append(b);const badge=clone.querySelector('#sessionTypeBadge');if(badge)head.append(badge);clone.prepend(head);
+  clone.querySelectorAll('.mode-switch,.note-actions,#cancelBanner,#fullBanner,.xlink,.extra-act,.st-box,#typePanel,#extraRow[hidden]').forEach(e=>e.remove());
+  let nl=clone.querySelector('#noteLine');if(!nl&&note){nl=doc.createElement('div');nl.id='noteLine';nl.className='note-line';const ss=clone.querySelector('.session-summary');if(ss)ss.after(nl);else clone.append(nl)}   /* sinds 1.2.0 staat de opmerking onder de lijst en niet meer in de kaart */
+   if(nl){nl.hidden=!note;nl.innerHTML=note?'<strong><em>'+(by?'Opmerking van '+esc(by)+':':'Opmerking:')+'</em></strong> <em>'+esc(note)+'</em>':''}
+  const head=doc.createElement('header');head.className='sx-head';const b=doc.createElement('div');b.className='sx-brand';{const bp=brandParts();b.innerHTML=esc(bp[0]||'Padel')+(bp[1]?' <span>'+esc(bp[1])+'</span>':'')+'<small>Deelnemers & spelersstats</small>'};head.append(b);const badge=clone.querySelector('#sessionTypeBadge');if(badge){badge.classList.remove('tap');['role','tabindex','aria-expanded','aria-controls','aria-label'].forEach(a=>badge.removeAttribute(a));head.append(badge)}clone.prepend(head);
   const add=(p,t,c,x)=>{const e=doc.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e};
   const ro=add(clone,'div','sx-roster');add(ro,'strong','',`Wie doet mee? · ${occ}`);if(!rows.length)add(ro,'p','','Nog niemand aangemeld');
   const places=placesFor(activeSession),imgs=[];
@@ -1487,7 +1561,7 @@ $('#randomTeams').onclick=()=>generateTeams(false);$('#balancedTeams').onclick=(
 $('#noteBtn').onclick=()=>activeSession&&openNoteSheet(activeSession.id,'day');$('#matchReportBtn').onclick=()=>activeSession&&openNoteSheet(activeSession.id,'match');
 
 /* ---------- Credits ---------- */
-let unifiedCredits=null,unifiedCreditsState='loading',creditAdj={},creditsGeneration=0,creditsFreshGeneration=-1,creditsPromise=null;
+let unifiedCredits=null,unifiedCreditsState='loading',creditAdj={},creditsGeneration=0,creditsFreshGeneration=-1,creditsPromise=null,unifiedLog=null,creditAdjRows=[];
 const invalidateCredits=()=>{creditsGeneration++};
 const creditUsed=n=>{const v=unifiedCredits?.[n]||{past:0,future:0};return v.past+v.future};
 const creditLeft=n=>startFor(n)+(creditAdj[n]||0)-creditUsed(n);
@@ -1503,15 +1577,17 @@ async function unifiedFetchCredits(){
   const info=new Map((ss||[]).filter(x=>!x.cancelled&&!x.is_extra).map(x=>[String(x.id),x])),ids=[...info.keys()];
   for(let i=0;i<ids.length;i+=75){let off=0;while(true){const {data,error:e}=await db.from('participants').select('id,session_id,player_name,is_guest,guest_owner,created_at').in('session_id',ids.slice(i,i+75)).order('created_at').order('id').range(off,off+999);if(e)throw e;rows.push(...(data||[]));if(!data||data.length<1000)break;off+=1000}}
   const groups=new Map();rows.forEach(p=>{const k=String(p.session_id);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
-  groups.forEach((ps,id)=>{const s=info.get(id);ps.sort(byCreated);const rel=isReleased(s,ps.length),past=s.session_date<today();ps.slice(0,placesFor(s)).forEach(p=>{const n=p.is_guest?p.guest_owner:p.player_name;if(!totals[n])return;if(rel)totals[n].rel++;else totals[n][past?'past':'future']++})});
-  const adj={};if(extReady){const r=await db.from('padel_credit_adjustments').select('player_name,delta');(r.data||[]).forEach(x=>{adj[x.player_name]=(adj[x.player_name]||0)+(+x.delta||0)})}
-  creditAdj=adj;unifiedCredits=totals;unifiedCreditsState='ready'}
- catch(e){console.warn('Credits:',e);unifiedCredits=null;unifiedCreditsState='error'}}
+  const log=Object.fromEntries(ALL().map(n=>[n,{used:[],planned:[],released:[],reserve:[]}]));
+   groups.forEach((ps,id)=>{const s=info.get(id);ps.sort(byCreated);const pl=placesFor(s),rel=isReleased(s,ps.length),past=s.session_date<today(),mk=p=>({sid:String(s.id),date:String(s.session_date).slice(0,10),type:s.session_type,guest:p.is_guest?p.player_name:null});
+    ps.forEach((p,i)=>{const n=p.is_guest?p.guest_owner:p.player_name;if(!totals[n])return;if(i<pl){if(rel){totals[n].rel++;log[n].released.push(mk(p))}else{totals[n][past?'past':'future']++;(past?log[n].used:log[n].planned).push(mk(p))}}else if(!past&&!p.is_guest)log[n].reserve.push(mk(p))})});
+  const adj={};let adjRows=[];if(extReady){const r=await db.from('padel_credit_adjustments').select('player_name,delta,reason,created_at');adjRows=r.data||[];adjRows.forEach(x=>{adj[x.player_name]=(adj[x.player_name]||0)+(+x.delta||0)})}
+  creditAdj=adj;creditAdjRows=adjRows;unifiedLog=log;unifiedCredits=totals;unifiedCreditsState='ready'}
+ catch(e){console.warn('Credits:',e);unifiedCredits=null;unifiedLog=null;unifiedCreditsState='error'}}
 /* ---------- Statistieken ---------- */
 let lbData=[];
 const zeroStats=()=>({sessions:0,played:0,wins:0,losses:0,draws:0,sets:0,setsAgainst:0,games:0,guests:0,against:0,streak:0,maxStreak:0,bagels:0});
 function lbStatsFor(flt){
-  const D=flt?lbData.filter(flt):lbData;
+  const D=typeof flt==='function'?lbData.filter(flt):lbData;
  const stats=Object.fromEntries(ALL().map(n=>[n,zeroStats()]));
  D.filter(x=>x.kind==='session').forEach(x=>{if(stats[x.name])stats[x.name].sessions++});D.filter(x=>x.kind==='guest').forEach(x=>{if(stats[x.name])stats[x.name].guests++});
  const matches=D.filter(x=>x.kind==='match').sort((a,b)=>a.date.localeCompare(b.date));
@@ -1528,16 +1604,18 @@ function lbBadges(name,stats){const x=stats[name];if(!x)return [];const all=Obje
 async function loadLeaderboard(){
  lbData=[];const {data:ss0,error:se}=await db.from('sessions').select('*').lte('session_date',today());if(se||!ss0?.length)return;
  const ss=ss0.filter(x=>!x.cancelled),ids=ss.map(x=>x.id);if(!ids.length)return;
- const {data:ps}=await fetchAllIn('participants','session_id,player_name,is_guest,guest_owner','session_id',ids);
+ const {data:ps}=await fetchAllIn('participants','id,created_at,session_id,player_name,is_guest,guest_owner','session_id',ids);
  const dates=Object.fromEntries(ss.map(x=>[x.id,x.session_date]));
- (ps||[]).forEach(x=>{if(x.is_guest){if(ALL().includes(x.guest_owner))lbData.push({kind:'guest',date:dates[x.session_id],name:x.guest_owner})}else lbData.push({kind:'session',date:dates[x.session_id],name:x.player_name})});
+ {const byS=new Map(ss.map(x=>[String(x.id),x])),grp=new Map(),td=today();(ps||[]).forEach(x=>{const k=String(x.session_id);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)});
+   grp.forEach((arr,k)=>{const s=byS.get(k);if(!s||String(s.session_date).slice(0,10)>=td)return;arr.sort(byCreated);const pl=placesFor(s),rel=isReleased(s,arr.length);
+    arr.forEach((x,i)=>{if(i>=pl)return;const base={date:s.session_date,sid:k,type:s.session_type,extra:!!s.is_extra,rel};if(x.is_guest){if(ALL().includes(x.guest_owner))lbData.push({kind:'guest',...base,name:x.guest_owner,gname:x.player_name})}else lbData.push({kind:'session',...base,name:x.player_name})})})}
  const mids=ss.filter(x=>x.session_type==='match').map(x=>x.id);
  if(mids.length){const {data:ms}=await fetchAllIn('matches','*','session_id',mids);
   if(ms?.length){const {data:allSets}=await fetchAllIn('sets','*','match_id',ms.map(m=>m.id));
    ms.forEach(m=>{const comp=(allSets||[]).filter(x=>x.match_id===m.id&&isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number);if(!comp.length)return;
     const teams=[[m.team1_player1,m.team1_player2],[m.team2_player1,m.team2_player2]],sets=[0,0],games=[0,0],bagels=[0,0];
     comp.forEach(x=>{const a=Number(x.team1_score),b=Number(x.team2_score);games[0]+=a;games[1]+=b;if(a>b){sets[0]++;if(b===0)bagels[0]++}else{sets[1]++;if(a===0)bagels[1]++}});
-    lbData.push({kind:'match',date:dates[m.session_id],teams,sets,games,bagels,scores:comp.map(x=>`${x.team1_score}-${x.team2_score}`)})})}}}
+    lbData.push({kind:'match',sid:String(m.session_id),date:dates[m.session_id],teams,sets,games,bagels,scores:comp.map(x=>`${x.team1_score}-${x.team2_score}`)})})}}}
 /* ---------- Spelerskaarten, foto's, "Over mij" ---------- */
 const pcKeys=['SPE','SMA','LOB','VOL','DEF','PHY'],pcDescriptions={SPE:'Speed',SMA:'Smash',LOB:'Lob',VOL:'Volley',DEF:'Defense',PHY:'Physical'};
 const pcCountries={NL:'🇳🇱',TR:'🇹🇷',BE:'🇧🇪',DE:'🇩🇪',ES:'🇪🇸',OTHER:'🌍'};
@@ -1638,7 +1716,10 @@ async function loadUnifiedPlayers(){$('#playersDetail').hidden=true;$('#playersH
 
 /* ---------- Archief ---------- */
 let historyRecords=[],archiveMode='future';
-async function loadAllNotes(){const {data,error}=await db.from('session_notes').select('session_id,kind,content');if(!error)(data||[]).forEach(r=>noteCache.set(noteKey(r.session_id,r.kind),r.content||''))}
+async function loadAllNotes(){
+ let r=await db.from('session_notes').select(noteAuthorCol===false?'session_id,kind,content':'session_id,kind,content,author');
+ if(r.error&&noteAuthorCol!==false&&authorColMissing(r.error)){noteAuthorCol=false;r=await db.from('session_notes').select('session_id,kind,content')}
+ if(!r.error){if(noteAuthorCol===null&&(r.data||[]).length&&'author' in r.data[0])noteAuthorCol=true;(r.data||[]).forEach(x=>{noteCache.set(noteKey(x.session_id,x.kind),x.content||'');noteAuthor.set(noteKey(x.session_id,x.kind),x.content?(x.author||''):'')})}}
 async function loadHistory(){
  const {data:ss,error}=await db.from('sessions').select('*').order('session_date',{ascending:true});if(error){toast('Archief kon niet worden geladen');return}
  if(!ss?.length){historyRecords=[];renderHistory();return}
@@ -1669,7 +1750,7 @@ function renderHistory(){
  const filter=$('#historyFilter').value,q=$('#historySearch').value.trim().toLocaleLowerCase('nl'),t=today();
  const nowMs=Date.now(),rows=historyRecords.filter(r=>(archiveMode==='past'?nowMs>=r.endMs:(nowMs<r.endMs&&(r.names.length>0||r.cancelled||r.extra)))&&(filter==='all'||r.type===filter)&&(!q||r.search.includes(q))).sort((a,b)=>archiveMode==='past'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
  $('#historyList').innerHTML=rows.length?rows.map(r=>{const d=new Date(r.iso+'T12:00:00'),dn=noteCache.get(noteKey(r.id,'day'))||'',rep=noteCache.get(noteKey(r.id,'match'))||'',playedBtn=(r.rel||r.conf)&&!isGuest?`<button type="button" class="btn small ${r.rel?'primary':'tint'}" data-played="${esc(r.id)}">${r.rel?'Toch gespeeld?':'Ongedaan maken'}</button>`:'';
-  return `<article class="hitem ${r.cancelled?'off':''}"><div class="htile ${r.type==='match'?'match':''} ${r.extra?'extra':''}"><b>${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</b><strong>${String(d.getDate()).padStart(2,'0')}</strong><span>${r.extra?'Extra':'Sessie '+r.n}</span></div><div class="hbody"><div class="hkind ${r.type==='match'?'match':''}">${r.type==='match'?'Match':'Training'}${r.extra?' · <span class="xtag">Extra</span>':''}${r.single?' · <span class="xtag">Enkel</span>':''}${r.cancelled?' · <em>afgelast</em>':''}</div><div class="hdate">${esc(r.date)}${r.court?' · Baan '+r.court:''}${r.title?' · '+esc(r.title):''}</div><div class="hpl">${esc(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>r.places?` · +${r.names.length-r.places} ${r.names.length-r.places===1?'reserve':'reserves'}`:''}</div>${r.scores.length?`<div class="hscore">Stand: ${esc(r.scores.join(' · '))}</div>`:''}${r.missing&&nowMs>=r.endMs?'<div class="hwarn">Stand nog niet ingevuld</div>':''}${r.rel?'<div class="hwarn">Niet volgeraakt · telt niet voor credits</div>':''}${r.conf?'<div class="hok">Toch gespeeld · credits afgeschreven</div>':''}${dn?`<div class="hnote"><strong><em>Opmerking:</em></strong> <em>${esc(dn)}</em></div>`:''}
+  return `<article class="hitem ${r.cancelled?'off':''}"><div class="htile ${r.type==='match'?'match':''} ${r.extra?'extra':''}"><b>${d.toLocaleDateString('nl-NL',{month:'short'}).replace('.','').toUpperCase()}</b><strong>${String(d.getDate()).padStart(2,'0')}</strong><span>${r.extra?'Extra':'Sessie '+r.n}</span></div><div class="hbody"><div class="hkind ${r.type==='match'?'match':''}">${r.type==='match'?'Match':'Training'}${r.extra?' · <span class="xtag">Extra</span>':''}${r.single?' · <span class="xtag">Enkel</span>':''}${r.cancelled?' · <em>afgelast</em>':''}</div><div class="hdate">${esc(r.date)}${r.court?' · Baan '+r.court:''}${r.title?' · '+esc(r.title):''}</div><div class="hpl">${esc(r.names.join(', ')||'Nog niemand aangemeld')}${r.names.length>r.places?` · +${r.names.length-r.places} ${r.names.length-r.places===1?'reserve':'reserves'}`:''}</div>${r.scores.length?`<div class="hscore">Stand: ${esc(r.scores.join(' · '))}</div>`:''}${r.missing&&nowMs>=r.endMs?'<div class="hwarn">Stand nog niet ingevuld</div>':''}${r.rel?'<div class="hwarn">Niet volgeraakt · telt niet voor credits</div>':''}${r.conf?'<div class="hok">Toch gespeeld · credits afgeschreven</div>':''}${dn?`<div class="hnote"><strong><em>${noteLabel(r.id)}</em></strong> <em>${esc(dn)}</em></div>`:''}
   <div class="hact">${playedBtn}${((isAdmin&&nowMs>=r.endMs)||(!isAdmin&&!isGuest&&r.type==='match'&&nowMs>=r.endMs&&r.iso>=t))&&!r.cancelled?`<button type="button" class="btn small primary" data-fix="${esc(r.id)}">${r.missing?'Stand invullen':'Aanpassen'}</button>`:''}${isAdmin||dn?`<button type="button" class="btn small" data-note="${esc(r.id)}:day">${ICON.pencil}${dn?'Opmerking':'Opmerking plaatsen'}</button>`:''}${r.type==='match'&&(rep||isAdmin)?`<button type="button" class="btn small" data-note="${esc(r.id)}:match">${rep?'Verslag':'Verslag schrijven'}</button>`:''}</div></div></article>`}).join(''):'<div class="empty">Geen sessies gevonden.</div>'}
 $('#historyList').addEventListener('click',e=>{const pl=e.target.closest('[data-played]');if(pl){openPlayedSheet(pl.dataset.played);return}const f=e.target.closest('[data-fix]');if(f)openAdminSession(f.dataset.fix);const n=e.target.closest('[data-note]');if(n){const [id,k]=n.dataset.note.split(':');openNoteSheet(id,k,true)}});
 $$('.archive-tab').forEach(b=>b.onclick=()=>{if(b.dataset.archive==='audit'&&!isAdmin)return;archiveMode=b.dataset.archive;renderHistory();if(archiveMode==='audit')loadAudit(true)});
@@ -1881,7 +1962,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.3.0';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2107,7 +2188,7 @@ function renderList(){
  rl.hidden=!showRest;rl.textContent=showRest?'Nog niet gereageerd: '+silent.join(', ')+'.':'';
  const ob=$('#obBox'),showOb=edit&&ops&&free.filter(n=>n!==me).length>0;ob.hidden=!showOb;
  if(showOb)$('#oblist').innerHTML=free.filter(n=>n!==me).map(n=>`<li class="rw ob"><span class="rw-name">${esc(n)}${away(n)?'<small>Op vakantie</small>':''}</span><button type="button" class="rm add" data-name="${esc(n)}">Aanmelden</button></li>`).join('');
- $('#optsBox').hidden=!edit;
+ syncTypeUi();
  renderStatus();renderOcc();renderVacLine();trackMyState()}
 function renderStatus(){
  const card=$('#meCard'),s=activeSession;if(!card||!s)return;
@@ -2183,8 +2264,26 @@ async function testPromo(){
  if(r.j.result==='no_device')return toast('Geen toestel gekoppeld aan '+me,'Zet meldingen aan, log opnieuw in en probeer het nog eens.');
  toast('Testmelding mislukt',String(r.j.error||'Onbekende fout').slice(0,90))}
 
+/* ---------- Soort sessie: tik op het label TRAINING / MATCH ---------- */
+function syncTypeUi(){
+ const s=activeSession,b=$('#sessionTypeBadge'),pn=$('#typePanel');if(!s||!b||!pn)return;
+ if(typeSeenFor!==s.id){typeSeenFor=s.id;typeOpenFor=null}   /* een andere sessie: de keuze begint weer dicht */
+ const can=canEdit(),open=can&&typeOpenFor===s.id;
+ b.classList.toggle('tap',can);
+ if(can){b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-controls','typePanel');b.setAttribute('aria-label','Soort sessie: '+b.textContent.trim().toLowerCase()+'. Tik om te wijzigen')}
+ else{['role','aria-expanded','aria-controls','aria-label'].forEach(a=>b.removeAttribute(a));b.removeAttribute('tabindex')}
+ pn.hidden=!open;$('#toMatch').hidden=!(open&&s.session_type==='match')}
+function toggleTypePanel(){const s=activeSession;if(!s||!canEdit())return;typeOpenFor=typeOpenFor===s.id?null:s.id;syncTypeUi()}
+$('#sessionTypeBadge').addEventListener('click',toggleTypePanel);
+$('#sessionTypeBadge').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTypePanel()}});
+$('#toMatch').addEventListener('click',()=>$('#matchBox').scrollIntoView({behavior:'smooth',block:'start'}));
+
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'1.3.0',date:'2026-12-18',title:'Training of Match, lijsten achter je cijfers en opmerkingen met naam',items:{
+  nieuw:['Tik op het label TRAINING bovenin de sessie om te kiezen tussen Training en Match. Kies je Match, dan staat Match & stand onderaan de pagina.','Onder Spelers \u203A Ik kun je op Credits, Gespeeld, Gepland en Winst tikken. Je ziet dan precies welke sessies erachter zitten, met uitslagen bij matches, en je kunt de lijst weer sluiten.','Bij je credits zie je waar ze aan zijn besteed, welke gepland staan, welke zijn teruggekomen en welke correcties de beheerder heeft gedaan.','Een opmerking toont wie hem plaatste: Opmerking van Zalmiy. Bestaande opmerkingen staan op naam van Zalmiy.'],
+  verbeterd:['Staan als reserve telt niet meer mee als gespeeld, net als bij je credits. De getallen kunnen daardoor iets lager worden.','Een sessie van vandaag telt pas morgen als gespeeld. Tot dan staat hij bij Gepland.'],
+  opgelost:['Bij tekstgrootte Groot of Extra groot deden de knoppen onder Spelers \u203A Ik niets (zoals Vakantie toevoegen, Wat is nieuw en Uitloggen).','Gebalanceerd op stand en Deel via WhatsApp gaven een foutmelding. In de gedeelde afbeelding staat je persoonlijke status niet meer.']}},
  {v:'1.2.0',date:'2026-12-18',title:'Duidelijker aanmelden, met meldingen',items:{
   nieuw:['Jouw status staat bovenaan: je ziet meteen of je meedoet, reserve staat of nog niet op de lijst, met de knop die daarbij hoort.','Schuif je van de reservelijst naar een speelplek, dan krijg je een melding op je telefoon. Zet daarvoor meldingen aan onder Spelers \u203A Ik.','Een eigen reservelijst onder de vier plekken, met je plek in de rij.','Een balk laat zien hoeveel plekken bezet zijn.'],
   verbeterd:['Het woord Af is verdwenen. Je ziet wie meedoet, wie reserve is en wie nog niet heeft gereageerd.','Afmelden is een rustige knop. Schuift er daardoor iemand door, dan vraagt de app eerst om bevestiging.','Opmerking en vakantie staan onder de lijst. Training of Match wijzigen zit achter Sessie wijzigen.','Credits per speler staan niet meer in de lijst, maar onder Spelers.']}},
@@ -2197,6 +2296,57 @@ const RELEASES=[
  verbeterd:['De app ververst zichzelf als je terugkomt en meldt wanneer er een nieuwe versie is.','Grotere knoppen en een instelbare tekstgrootte.','Beheerders kunnen een back-up downloaden.'],
  opgelost:['Statistieken kapten af bij grote aantallen aanmeldingen.','Twee mensen konden tegelijk dezelfde speler aanmelden.']}}];
 const fmtRel=d=>new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+/* ---------- Lijsten achter je cijfers: credits, gespeeld, gepland en matches ---------- */
+const dayLab=d=>{const x=new Date(String(d).slice(0,10)+'T12:00:00'),other=x.getFullYear()!==new Date().getFullYear();return x.toLocaleDateString('nl-NL',other?{weekday:'short',day:'numeric',month:'short',year:'numeric'}:{weekday:'short',day:'numeric',month:'short'})};
+const typeTitle=(t,extra)=>(extra?'Extra ':'')+(t==='match'?(extra?'match':'Match'):(extra?'training':'Training'));
+function myMatch(n,sid){
+ const m=lbData.find(x=>x.kind==='match'&&x.sid===String(sid)&&(x.teams[0].includes(n)||x.teams[1].includes(n)));if(!m)return null;
+ const side=m.teams[0].includes(n)?0:1,a=m.sets[side],b=m.sets[1-side],partner=m.teams[side].find(x=>x!==n)||'',opp=m.teams[1-side].filter(Boolean);
+ const mine=m.scores.map(sc=>{const [x,y]=sc.split('-');return side===0?`${x}-${y}`:`${y}-${x}`});
+ return {won:a>b,tied:a===b,res:a>b?'Gewonnen':a===b?'Gelijk':'Verloren',cls:a>b?'win':a===b?'tie':'lose',score:`${a}\u2013${b}`,sets:mine.join(' \u00B7 '),partner,opp,date:m.date}}
+const matchSub=m=>`Sets ${m.score}${m.sets?' ('+m.sets.replace(/ \u00B7 /g,', ')+')':''}`;
+const matchSub2=m=>[m.partner?'met '+m.partner:'',m.opp.length?'tegen '+m.opp.join(' & '):''].filter(Boolean).join(' \u00B7 ');
+const lrRow=o=>`<li class="lr-row"><span class="lr-d">${esc(dayLab(o.date))}</span><span class="lr-t"><b>${esc(o.title)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}${o.sub2?`<small>${esc(o.sub2)}</small>`:''}</span>${o.chip?`<span class="lr-c ${o.cls||''}">${esc(o.chip)}</span>`:''}</li>`;
+const lrList=(rows,empty)=>rows.length?`<ul class="lr-list">${rows.join('')}</ul>`:`<p class="lr-empty">${esc(empty)}</p>`;
+const lrHead=(t,n,hint)=>`<h4 class="lr-h">${esc(t)}${n!==undefined?` <em>${n}</em>`:''}</h4>${hint?`<p class="lr-hint">${esc(hint)}</p>`:''}`;
+const lrClose='<button type="button" class="btn wide" onclick="closeSheet()">Sluiten</button>';
+const byDate=(a,b)=>String(a.date).localeCompare(String(b.date));
+function openLog(kind,n){
+ if(!n)return;
+ if(kind==='credits')return logCredits(n);
+ if(kind==='played')return logPlayed(n);
+ if(kind==='planned')return logPlanned(n);
+ if(kind==='wins')return logWins(n)}
+function logCredits(n){
+ if(unifiedCreditsState!=='ready'||!unifiedLog||!unifiedLog[n]){openSheet('Mijn credits',`<p class="lr-empty">${unifiedCreditsState==='error'?'De credits konden niet worden geladen. Probeer het zo nog eens.':'De credits worden nog geladen\u2026'}</p>${lrClose}`);return}
+ const L=unifiedLog[n],start=startFor(n),adj=creditAdj[n]||0,used=L.used.length,plan=L.planned.length,left=creditLeft(n);
+ const credRow=(x,sign)=>lrRow({date:x.date,title:x.guest?'Gast '+x.guest:typeTitle(x.type),sub:x.guest?typeTitle(x.type)+' \u00B7 jouw gast':'',chip:sign+'1'});
+ const adjRows=creditAdjRows.filter(x=>x.player_name===n).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).map(x=>lrRow({date:x.created_at,title:x.reason||'Correctie',chip:(+x.delta>0?'+':'\u2212')+Math.abs(+x.delta),cls:+x.delta>0?'win':''}));
+ const eq=(l,v,cls='')=>`<div class="lr-eq-r ${cls}"><span>${l}</span><b>${v}</b></div>`;
+ const sum=`<div class="lr-eq" role="table" aria-label="Berekening van je credits">${eq('Startsaldo '+esc(SEASON_YEAR),start)}${adj?eq('Correcties door de beheerder',(adj>0?'+':'\u2212')+Math.abs(adj)):''}${eq('Gespeeld','\u2212'+used)}${eq('Gepland','\u2212'+plan)}${eq('Credits over',left,'tot'+(left<0?' neg':''))}</div>`;
+ openSheet('Mijn credits',sum+
+  lrHead('Verbruikt \u00B7 gespeeld',used)+lrList(L.used.slice().sort((a,b)=>byDate(b,a)).map(x=>credRow(x,'\u2212')),'Nog geen credits verbruikt.')+
+  lrHead('Gepland',plan,'Deze credits gaan eraf als je meespeelt. Meld je je af, dan krijg je ze terug.')+lrList(L.planned.slice().sort(byDate).map(x=>credRow(x,'\u2212')),'Je hebt niets gepland.')+
+  (L.released.length?lrHead('Teruggekomen',L.released.length,'De baan werd niet vol, dus deze credits zijn niet afgegaan.')+lrList(L.released.slice().sort((a,b)=>byDate(b,a)).map(x=>lrRow({date:x.date,title:x.guest?'Gast '+x.guest:typeTitle(x.type),sub:'Niet volgeraakt',chip:'Geen credit'})),''):'')+
+  (adjRows.length?lrHead('Correcties door de beheerder',adjRows.length)+lrList(adjRows,''):'')+
+  `<details class="lr-info"><summary>Zo werken de credits</summary><p>${esc(creditInfo()[1])}</p></details>`+lrClose)}
+function logPlayed(n){
+ const rows=lbData.filter(x=>x.kind==='session'&&x.name===n).sort((a,b)=>byDate(b,a));
+ const html=lrList(rows.map(x=>{const m=x.type==='match'?myMatch(n,x.sid):null;
+  const sub=m?matchSub(m):x.rel?'Niet volgeraakt \u00B7 credit terug':x.type==='match'?'Geen uitslag ingevuld':'';
+  return lrRow({date:x.date,title:typeTitle(x.type,x.extra),sub,sub2:m?matchSub2(m):'',chip:m?m.res:'',cls:m?m.cls:''})}),'Je hebt nog geen sessies gespeeld.');
+ openSheet(`Gespeeld \u00B7 ${rows.length}`,`<p class="lr-hint">Sessies waarop je een speelplek had. Reserve staan telt niet mee.</p>`+html+lrClose)}
+function logPlanned(n){
+ if(unifiedCreditsState!=='ready'||!unifiedLog||!unifiedLog[n]){openSheet('Gepland',`<p class="lr-empty">${unifiedCreditsState==='error'?'De sessies konden niet worden geladen. Probeer het zo nog eens.':'De sessies worden nog geladen\u2026'}</p>${lrClose}`);return}
+ const L=unifiedLog[n],rows=L.planned.slice().sort(byDate);
+ const res=L.reserve.slice().sort(byDate);
+ openSheet(`Gepland \u00B7 ${rows.length}`,lrList(rows.map(x=>lrRow({date:x.date,title:x.guest?'Gast '+x.guest:typeTitle(x.type),sub:x.guest?typeTitle(x.type)+' \u00B7 jouw gast':'',chip:'\u22121 credit'})),'Je hebt niets gepland. Meld je aan bij Week.')+
+  (res.length?lrHead('Op de reservelijst',res.length,'Hier heb je nog geen speelplek. Het kost je niets en je schuift door als iemand zich afmeldt.')+lrList(res.map(x=>lrRow({date:x.date,title:typeTitle(x.type),sub:'Reserve',chip:'Reserve'})),''):'')+lrClose)}
+function logWins(n){
+ const ms=lbData.filter(x=>x.kind==='match'&&(x.teams[0].includes(n)||x.teams[1].includes(n))).sort((a,b)=>byDate(b,a));
+ let w=0,l=0,t=0;const rows=ms.map(x=>{const m=myMatch(n,x.sid);if(m.won)w++;else if(m.tied)t++;else l++;return lrRow({date:x.date,title:'Match',sub:matchSub(m),sub2:matchSub2(m),chip:m.res,cls:m.cls})});
+ openSheet(`Matches \u00B7 ${ms.length}`,(ms.length?`<div class="lr-sum"><div><span>Gewonnen</span><b>${w}</b></div><div><span>Verloren</span><b>${l}</b></div>${t?`<div><span>Gelijk</span><b>${t}</b></div>`:''}</div>`:'')+lrList(rows,'Je hebt nog geen match gespeeld met een uitslag.')+lrClose)}
+
 function openReleases(){
  try{localStorage.setItem('padel_seen_version',APP_VERSION)}catch{}updateMe();
  const lab=[['nieuw','Nieuw',''],['verbeterd','Verbeterd','imp'],['opgelost','Opgelost','fix']];
@@ -2225,9 +2375,9 @@ function renderMine(force){
  const status=nowAbs?`<small class="dx-vacnow">Op vakantie t/m ${esc(dShort(nowAbs.end_date))}</small>`:nxt?`<small>Volgende vakantie: ${esc(dShort(nxt.start_date))} t/m ${esc(dShort(nxt.end_date))}</small>`:'';
  const mode=themeMode(),ts=document.documentElement.getAttribute('data-ts')||'n',unseen=seenVersion()!==APP_VERSION,canEdit=!!n&&!isGuest;
  const seg=(attr,cur,items)=>`<div class="seg" role="radiogroup">${items.map(([k,l])=>`<button type="button" data-${attr}="${k}" class="${cur===k?'active':''}" role="radio" aria-checked="${cur===k}">${l}</button>`).join('')}</div>`;
- const tile=(cls,val,lab,act)=>`<${act?'button type="button" data-act="'+act+'"':'div'} class="dx-tile ${cls}"><b>${val}</b><small>${lab}</small></${act?'button':'div'}>`;
+ const tile=(cls,val,lab,act)=>`<button type="button" data-act="${act}" class="dx-tile ${cls}" aria-label="${lab}: ${String(val).replace(/"/g,'')}. Bekijk de lijst"><b>${val}</b><small>${lab}</small><i class="dx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></i></button>`;
  const hero=`<section class="dx-card dx-hero span2"><button type="button" class="dx-av" data-act="photo" aria-label="Profielfoto wijzigen" ${canEdit?'':'disabled'}><span class="dx-avi">${n?pcPhoto(n):ICON.person}</span>${canEdit?`<span class="dx-cam">${SVGX.cam}</span>`:''}</button><div class="dx-who"><b>${esc(n||role)}</b><small>${esc(role)}${email?' \u00B7 '+esc(email):''}</small>${status}</div></section>`;
- const tiles=n&&!isGuest||n?`<section class="dx-card span2" aria-label="Mijn cijfers"><div class="dx-tiles">${tile('cr'+(left!==null&&left<0?' neg':''),left===null?'\u2013':left,'Credits over','credits')}${tile('',st.sessions,'Sessies gespeeld')}${tile('',u?u.future:'\u2013','Gepland')}${tile('',pct+'%','Winst \u00B7 '+st.wins+' van '+st.played)}</div></section>`:'';
+ const tiles=n&&!isGuest||n?`<section class="dx-card span2" aria-label="Mijn cijfers"><div class="dx-tiles">${tile('cr'+(left!==null&&left<0?' neg':''),left===null?'\u2013':left,'Credits over','credits')}${tile('',st.sessions,'Sessies gespeeld','played')}${tile('',u?u.future:'\u2013','Gepland','planned')}${tile('',pct+'%','Winst \u00B7 '+st.wins+' van '+st.played,'wins')}</div></section>`:'';
  const vac=canEdit?`<section class="dx-card"><h3>${SVGX.umb}Vakantie</h3><p class="dx-sub">Geef door wanneer je er niet bent. De groep ziet het bij de sessies.</p><div id="dxVacList">${mine.length?mine.map(a=>`<div class="dx-vac">${SVGX.umb}<span>${esc(dLong(a.start_date))} t/m ${esc(dLong(a.end_date))}</span><button type="button" data-vdel="${esc(a.id)}" aria-label="Vakantie verwijderen">${ICON.trash}</button></div>`).join(''):'<p class="dx-st">Je hebt geen vakantie doorgegeven.</p>'}</div><div class="dx-dates"><label>Van<input class="fld" type="date" id="dxVacA" min="${t}"></label><label>Tot en met<input class="fld" type="date" id="dxVacB" min="${t}"></label></div><button type="button" class="btn primary wide" data-act="vacadd">Vakantie toevoegen</button></section>`:'';
  const about=canEdit?`<section class="dx-card"><h3>Over mij</h3><p class="dx-sub">Een stukje over jezelf, zichtbaar voor de groep.</p><form id="dxBioForm"><textarea class="fld" id="dxBio" maxlength="${profileBioLimit}" aria-label="Over mij" placeholder="Vertel iets over jezelf, bijvoorbeeld je beste slag."></textarea><div class="dx-st" id="dxBioSt"></div><button type="submit" class="btn primary wide">Opslaan</button></form></section>`:'';
  const sets=`<section class="dx-card"><h3>Instellingen</h3>
@@ -2247,12 +2397,12 @@ function renderMine(force){
 $('#plMine').addEventListener('click',async e=>{
  const root=$('#plMine'),n=meName();
  const th=e.target.closest('[data-th]');if(th){setThemeMode(th.dataset.th);renderMine(true);return}
- const tsb=e.target.closest('[data-ts]');if(tsb){applyTextSize(tsb.dataset.ts);renderMine(true);return}
+ const tsb=e.target.closest('button[data-ts]');if(tsb){applyTextSize(tsb.dataset.ts);renderMine(true);return}
  const d=e.target.closest('[data-vdel]');
  if(d){const {error}=await db.from('padel_absences').delete().eq('id',d.dataset.vdel);if(error)return toast('Verwijderen mislukt',quip('error'));await loadAbsences();renderMine(true);if(activeSession)renderList();toast('Vakantie verwijderd');return}
  const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
  if(act==='photo'&&n&&!isGuest){pcSelected=n;$('#pcPhotoInput').click();return}
- if(act==='credits'){showInfo('credits');return}
+ if(act==='credits'||act==='played'||act==='planned'||act==='wins'){openLog(act,n);return}
  if(act==='vacadd'){const x=root.querySelector('#dxVacA').value,y=root.querySelector('#dxVacB').value;
   if(!x||!y)return toast('Vul beide data in','Van en tot en met.');if(y<x)return toast('De einddatum ligt voor de begindatum','Controleer de data.');if(y<todayStr())return toast('Dat is al voorbij','Kies een datum vanaf vandaag.');
   const {error}=await db.from('padel_absences').insert({player_name:n,start_date:x,end_date:y});
