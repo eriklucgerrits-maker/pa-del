@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="1.1.0">
+<meta name="app-version" content="1.2.0">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -721,6 +721,91 @@ html,body{max-width:100%;overflow-x:hidden}
 .ver-btn>span{flex:1 1 100%;white-space:nowrap}
 .ver-btn em{margin-left:0;white-space:nowrap}
 .ver-btn .vdot{order:2}.ver-btn em{order:3}
+
+/* ================= Versie 1.2: weekscherm met persoonlijke status, baan en reserve ================= */
+/* De sessiekaart bovenaan (datum, tijd, soort) blijft ongewijzigd. Eronder staat nu jouw status en de bezetting. */
+#sessionCard .sess-occ,.occline{display:none!important}
+/* iPad: de datum blijft links staan zoals voorheen; jouw status en de bezetting staan rechts (waar eerst Training/Match stond) */
+@media (min-width:800px) and (min-height:500px) and (max-width:1279px){
+ #sessionCard>.st-box{grid-column:2;grid-row:1/span 6;align-self:center}
+ #sessionCard>.st-box .st-card{margin-top:0}
+}
+
+/* Jouw status */
+.st-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:16px 0 0;padding:16px;border-radius:20px;background:var(--row)}
+.st-card[hidden]{display:none}
+.st-ic{grid-row:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--panel);color:var(--mut)}
+.st-ic svg{width:24px;height:24px}
+.st-t{grid-row:1;min-width:0}
+.st-t b{display:block;font-size:calc(19px*var(--tf,1));font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.st-t small{display:block;margin-top:3px;font-size:calc(14.5px*var(--tf,1));color:var(--mut);line-height:1.4}
+.st-t small[hidden]{display:none}
+.st-card .st-act{grid-column:1/-1;margin:12px 0 0;min-height:54px;font-size:calc(17px*var(--tf,1))}
+.st-card .st-act[hidden]{display:none}
+.st-act.out{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line2)!important}
+.st-act.out:hover{background:var(--row2)!important}
+.st-link{grid-column:1/-1;justify-self:start;margin-top:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--acc);font-weight:700;font-size:calc(14.5px*var(--tf,1));text-decoration:underline;text-align:left}
+.st-link[hidden]{display:none}
+.st-card.in{background:var(--green-soft)}
+.st-card.in .st-ic{background:var(--green);color:var(--panel)}
+.st-card.in .st-t b{color:var(--green)}
+.st-card.res{background:var(--acc-soft)}
+.st-card.res .st-ic{background:var(--panel);color:var(--acc)}
+.st-card.vac{background:var(--amber-soft)}
+.st-card.vac .st-ic{background:var(--panel);color:var(--amber)}
+.st-card.vac .st-t b{color:var(--amber)}
+
+/* Bezetting */
+.occ-box{margin:16px 2px 4px}
+.occ-box[hidden]{display:none}
+.occ-top{display:flex;align-items:center;gap:8px;font-size:calc(15.5px*var(--tf,1));font-weight:700}
+.occ-top svg{flex:none;width:20px;height:20px;color:var(--mut)}
+.occ-bar{height:8px;border-radius:99px;background:var(--row2);margin:10px 0 0;overflow:hidden}
+.occ-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--thu);transition:width .3s}
+.occ-hint{display:block;margin-top:9px;color:var(--mut);font-size:calc(13.5px*var(--tf,1));line-height:1.4}
+.occ-hint[hidden]{display:none}
+
+/* Op de baan en Reserve */
+.rwlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:680px;transition:opacity .15s}
+.rwlist.loading{opacity:.5}
+.rw{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 12px 6px 10px;background:var(--row);border-radius:16px}
+.rw-n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--thu);color:var(--on-thu);font-weight:850;font-size:calc(14px*var(--tf,1))}
+.rw-n.clk{background:var(--row2);color:var(--mut)}.rw-n.clk svg{width:18px;height:18px}
+.rw-av{display:none;flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:850;font-size:calc(15px*var(--tf,1))}
+.rw-av img{width:100%;height:100%;object-fit:cover;display:block}.rw-av.g{background:var(--row2);color:var(--mut)}
+@media (min-width:800px){.rw-av{display:grid}}
+.rw-name{flex:1;min-width:0;font-size:calc(17px*var(--tf,1));font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere;line-height:1.25}
+.rw-name small{display:block;margin-top:1px;font-size:calc(13px*var(--tf,1));font-weight:600;color:var(--mut)}
+.rw .jij{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-style:normal;font-size:calc(12px*var(--tf,1));font-weight:800;vertical-align:1px}
+.pchk{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green)}
+.pchk svg{width:16px;height:16px}
+.rw.res{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.rw-res{flex:none;font-size:calc(13.5px*var(--tf,1));font-weight:700;color:var(--mut);white-space:nowrap}
+.rw .rm{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink);font-weight:700;font-size:calc(14px*var(--tf,1))}
+.rw .rm.add{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.rw .gx{flex:none;width:44px;height:44px;margin:0;border:0;border-radius:12px;background:none;color:var(--mut);display:grid;place-items:center}
+.rw-empty{padding:16px;border-radius:16px;background:var(--row);color:var(--mut);font-size:calc(15px*var(--tf,1));text-align:center;list-style:none}
+.rwlist.readonly .rm{display:none}
+.rbox{margin-top:18px}.rbox[hidden]{display:none}
+.rh{margin:0 2px 8px;font-size:calc(15px*var(--tf,1));font-weight:800;color:var(--mut);letter-spacing:.01em}
+.rest-line{margin:14px 2px 0;color:var(--mut);font-size:calc(14px*var(--tf,1));line-height:1.5}
+.rest-line[hidden]{display:none}
+#week .pcard .note-line{margin:14px 0 0}
+#week .pcard .vac-line{margin:12px 0 0}
+#week .pcard .quip{margin-top:12px}
+
+/* Namens iemand aanmelden (beheerder) en Sessie wijzigen */
+.ob-box,.opts-box{margin-top:14px;border-top:.5px solid var(--line)}
+.ob-box[hidden],.opts-box[hidden]{display:none}
+.ob-box summary,.opts-box summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 2px;cursor:pointer;list-style:none;font-weight:700;font-size:calc(15px*var(--tf,1));color:var(--ink)}
+.opts-box summary{color:var(--mut);font-weight:650;font-size:calc(14px*var(--tf,1))}
+.ob-box summary::-webkit-details-marker,.opts-box summary::-webkit-details-marker{display:none}
+.ob-box summary::after,.opts-box summary::after{content:"";width:9px;height:9px;border-right:2.4px solid var(--mut);border-bottom:2.4px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .15s;flex:none}
+.ob-box[open]>summary::after,.opts-box[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.ob-box .rwlist{margin:0 0 12px}
+.opts-in{padding:0 0 12px}
+.opts-in .mode-switch{min-height:52px}
+.opts-in .mode-switch button{min-height:48px;font-size:calc(16px*var(--tf,1))}
 </style>
 </head>
 <body>
@@ -774,19 +859,23 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="session-summary"><span id="sessionTypeBadge" class="session-type-badge">TRAINING</span><div class="session-info"><span class="session-dow">DONDERDAG</span><div id="dateTitle" class="date-title"></div><div class="time" id="timeLine"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sessionTime"></span></div></div></div>
     <div id="extraRow" class="extra-row" hidden><div id="extraBanner" class="extra-banner"><span class="xt"></span></div><button type="button" id="extraAct" class="extra-act" hidden></button></div>
     <div id="fullBanner" class="full-banner" hidden><span class="ft"></span><button type="button" id="fullAct" class="xlink" hidden></button></div>
-    <div id="noteLine" class="note-line" hidden></div>
     <div id="cancelBanner" class="cancel-banner" hidden>Deze sessie is afgelast. De baan huilt zacht.</div>
-    <div id="sessOcc" class="sess-occ" aria-live="polite"></div>
-    <div class="seg mode-switch"><button id="trainingBtn" class="active" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7 7h.01M11 6h.01M9 11h.01M13 10h.01"/></svg><span>Training</span></button><button id="matchBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg><span>Match</span></button></div>
+    <div class="st-box"><div id="meCard" class="st-card" hidden><span class="st-ic" aria-hidden="true"></span><div class="st-t"><b></b><small hidden></small></div><button type="button" id="meAct" class="btn wide st-act" hidden></button><button type="button" id="stNotif" class="st-link" hidden>Zet meldingen aan, dan hoor je het als je doorschuift</button></div>
+     <div id="occBox" class="occ-box" aria-live="polite"><div class="occ-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M18 14.4c2.3.7 3.5 2.6 3.5 5.6"/></svg><span id="occLab"></span></div><div class="occ-bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="4" aria-label="Bezetting"><i id="occFill"></i></div><small id="occHint" class="occ-hint" hidden></small></div></div>
+     <div id="sessOcc" class="sess-occ" aria-live="polite"></div>
    </div>
    <div id="lockNote" class="locked-note" hidden>Deze gespeelde sessie staat vast. Alleen de admin kan wijzigingen maken.</div>
    <div class="card pcard">
-    <div class="ph"><div><h2>Wie doet mee?</h2><p class="occline"><span id="occ"></span><span id="pips" class="pips"></span></p></div><button id="guestBtn" class="btn small gbtn" type="button">+ Gast</button></div>
-    <div id="meCard" class="me-card" hidden><div class="me-hd"><span class="me-card-av"></span><div class="me-card-t"><b></b><small></small></div></div><button type="button" id="meAct" class="btn wide me-act" hidden></button></div>
+    <div class="ph"><div><h2>Op de baan</h2><p class="occline"><span id="occ"></span><span id="pips" class="pips"></span></p></div><button id="guestBtn" class="btn small gbtn" type="button">+ Gast</button></div>
+    <ul id="plist" class="rwlist loading" aria-label="Op de baan"></ul>
+     <div id="rbox" class="rbox" hidden><h3 class="rh">Reserve</h3><ul id="rlist" class="rwlist" aria-label="Reservelijst"></ul></div>
+     <p id="restLine" class="rest-line" hidden></p>
+     <div id="noteLine" class="note-line" hidden></div>
      <div id="vacLine" class="vac-line" hidden></div>
-    <ul id="plist" class="plist loading" aria-label="Spelers"></ul>
-    <div id="quip" class="quip" aria-live="polite"></div>
+     <div id="quip" class="quip" aria-live="polite"></div>
+     <details id="obBox" class="ob-box" hidden><summary>Aanmelden namens iemand anders</summary><ul id="oblist" class="rwlist"></ul></details>
     <div class="actions note-actions"><button id="noteBtn" class="btn tint" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/></svg><span>Opmerking</span></button><button id="copyPlayers" class="btn wa" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>WhatsApp</span></button></div>
+     <details id="optsBox" class="opts-box" hidden><summary>Sessie wijzigen</summary><div class="opts-in"><div class="seg mode-switch"><button id="trainingBtn" class="active" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7 7h.01M11 6h.01M9 11h.01M13 10h.01"/></svg><span>Training</span></button><button id="matchBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg><span>Match</span></button></div></div></details>
    </div>
    <div id="matchBox" class="card match-box">
     <div class="ph"><h2>Match &amp; stand</h2><span class="pill match" id="matchFmt">2 tegen 2</span></div>
@@ -969,7 +1058,7 @@ async function loadSeasonBgs(){
   if(changed){curSeason='';setSeason(lastSeasonIso||today())}}
  catch(e){console.warn('Achtergronden laden:',e)}}
 /* ---------- Inloggen ---------- */
-async function signOut(){try{await db.auth.signOut({scope:'local'})}catch(e){console.warn(e)}try{sessionStorage.clear()}catch{}location.replace(location.pathname)}
+async function signOut(){try{if(osReady&&osLinked)await Promise.race([osReady.logout(),new Promise(r=>setTimeout(r,1200))])}catch{}try{await db.auth.signOut({scope:'local'})}catch(e){console.warn(e)}try{sessionStorage.clear()}catch{}location.replace(location.pathname)}
 /* ---------- Registratielogs vandaag (badge bij Archief) ---------- */
 let auditTodayTimer=null,auditTodayRequest=0;
 function dutchToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -1006,7 +1095,7 @@ async function osInitialize(OneSignal){
   const reg=await navigator.serviceWorker.register(workerUrl.href,{scope:workerScope,updateViaCache:'none'});await reg.update();
   if(!reg.active){await Promise.race([new Promise((res,rej)=>{const w=reg.installing||reg.waiting;if(!w){rej(Error('Serviceworker niet actief.'));return}const on=()=>{if(w.state==='activated'){w.removeEventListener('statechange',on);res()}};w.addEventListener('statechange',on);on()}),new Promise((_,rej)=>setTimeout(()=>rej(Error('Serviceworker activering duurt te lang.')),12000))])}
   await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:workerUrl.pathname,serviceWorkerParam:{scope:workerScope},notifyButton:{enable:false}});
-  osReady=OneSignal;OneSignal.User.PushSubscription.addEventListener('change',()=>{osUpdate();void padelSyncDevice()});void padelSyncDevice()
+  osReady=OneSignal;OneSignal.User.PushSubscription.addEventListener('change',()=>{osUpdate();void padelSyncDevice();try{renderStatus()}catch{}});void padelSyncDevice();void osLinkUser()
  }catch(e){console.error('OneSignal initialisatie:',e);osInitError='OneSignal: '+(e?.message||'starten mislukt')}finally{osInitializing=false;osUpdate()}}
 window.OneSignalDeferred=window.OneSignalDeferred||[];window.OneSignalDeferred.push(osInitialize);
 $('#osButton').addEventListener('click',async()=>{
@@ -1122,14 +1211,6 @@ function renderTabs(){
 /* ---------- Week: lijst met spelers ---------- */
 const nlSort=(a,b)=>a.localeCompare(b,'nl',{sensitivity:'base'});
 function creditText(name){if(unifiedCreditsState!=='ready'||activeSession?.is_extra)return '';const v=unifiedCredits?.[name]||{past:0,future:0};const left=startFor(name)+(creditAdj[name]||0)-v.past-v.future;return `<small class="cr${left<0?' neg':''}">${left} cr</small>`}
-function renderList(){
- const s=activeSession;if(!s)return;const places=placesFor(s),ord=[...participants].sort(byCreated),edit=canEdit();
- const inSet=new Set(ord.filter(p=>!p.is_guest).map(p=>p.player_name));
- const head=ord.map((p,i)=>{const res=i>=places,badge=res?`<span class="pb res">${ICON.person}Reserve ${i-places+1}</span>`:`<span class="pb in">${ICON.check}Aan</span>`;
-  if(p.is_guest)return `<li class="prow guest ${res?'res':'in'}"><div class="pbtn static"><span class="pn">${i+1}</span><span class="pav g" aria-hidden="true">${esc(pcInitials(p.player_name))}</span><span class="pname">${esc(p.player_name)}<small>Gast${p.guest_owner?' · via '+esc(p.guest_owner):''}</small></span>${badge}</div>${edit?`<button type="button" class="gx" data-gid="${esc(p.id)}" aria-label="Gast ${esc(p.player_name)} verwijderen">${ICON.x}</button>`:''}</li>`;
-  return `<li class="prow ${res?'res':'in'}"><button type="button" class="pbtn" data-name="${esc(p.player_name)}"><span class="pn">${i+1}</span><span class="pav" aria-hidden="true">${pcPhoto(p.player_name)}</span><span class="pname">${esc(p.player_name)}${creditText(p.player_name)}${vacSub(p.player_name)}</span>${badge}</button></li>`}).join('');
- const rest=ACT().filter(n=>!inSet.has(n)).sort(nlSort).map(n=>`<li class="prow out${vacOn(n)?' vac':''}"><button type="button" class="pbtn" data-name="${esc(n)}"><span class="pn ring" aria-hidden="true"></span><span class="pav" aria-hidden="true">${pcPhoto(n)}</span><span class="pname">${esc(n)}${creditText(n)}${vacSub(n)}</span>${vacOn(n)?`<span class="pb vacp">${SVGX.umb}Weg</span>`:`<span class="pb off">${ICON.minus}Af</span>`}</button></li>`).join('');
- const l=$('#plist');l.innerHTML=head+rest;l.classList.remove('loading');l.classList.toggle('is-disabled',!edit);l.classList.toggle('readonly',isGuest);personalizeList(l,edit);renderVacLine()}
 function renderSession(){
  const s=activeSession,places=placesFor(s),n=participants.length,isMatch=s.session_type==='match',reserves=Math.max(0,n-places),open=Math.max(0,places-n);
  sessionCounts[s.id]=n;$('#week').classList.toggle('match',isMatch);$('#week').classList.toggle('is-cancelled',!!s.cancelled);
@@ -1147,19 +1228,22 @@ function renderSession(){
  renderExtraBanner(s);renderFullBanner(s);renderSessActs(s);$('#cancelBanner').hidden=!s.cancelled;$('#lockNote').hidden=!(isPast()&&!isAdmin&&!isGuest&&!s.cancelled);
  for(const id of ['#copyPlayers','#copyMatch'])$(id).disabled=sessionShareBusy;
  renderList();renderTabs();renderNoteLine();void unifiedLoadCredits().then(()=>{if(activeSession===s)renderList()})}
-$('#plist').addEventListener('click',e=>{const x=e.target.closest('.gx');if(x){removeGuest(x.dataset.gid);return}const b=e.target.closest('.pbtn[data-name]');if(b)togglePlayer(b.dataset.name)});
+
 /* ---------- Aan- en afmelden ---------- */
 const busy=new Set();
 async function afterChange(sid){invalidateCredits();await refreshSessionCounts();if(activeSession?.id===sid)await loadSession(sid)}
-async function togglePlayer(name){
+async function togglePlayer(name,confirmed){
  if(currentPlayer&&name!==currentPlayer){toast('Alleen je eigen naam','Je kunt alleen jezelf aan- en afmelden.');return}
- if(!requireEdit()||busy.has(name))return;busy.add(name);
+ if(!requireEdit()||busy.has(name))return;
+ if(!confirmed){const s0=activeSession,pl0=placesFor(s0),o0=[...participants].sort(byCreated),r0=participants.find(p=>p.player_name===name&&!p.is_guest);
+  if(r0){const i0=o0.indexOf(r0),pr0=i0<pl0&&o0.length>pl0?o0[pl0]:null;if(pr0){askUnregister(name,pr0);return}}}
+ busy.add(name);
  const s=activeSession,sid=s.id,places=placesFor(s),snap=[...participants],ord=[...participants].sort(byCreated),row=participants.find(p=>p.player_name===name&&!p.is_guest);
  try{
   if(row){
    const idx=ord.indexOf(row),wasReserve=idx>=places,promo=!wasReserve&&ord.length>places?ord[places]:null;
    participants=participants.filter(p=>p!==row);renderSession();
-   if(!String(row.id).startsWith('tmp')){const {error}=await db.from('participants').delete().eq('id',row.id);if(error)throw error}
+   if(!String(row.id).startsWith('tmp')){const {error}=await db.from('participants').delete().eq('id',row.id);if(error)throw error;void pokeNotify()}
    await afterChange(sid);
    if(promo)toast(`${name} afgemeld · ${promo.player_name} speelt nu mee`,quip('promote',{p:promo.player_name}));
    else if(wasReserve)toast(`${name} is geen reserve meer`,quip('signoff_reserve',{name},name));
@@ -1189,7 +1273,7 @@ async function addGuest(name,owner){
 async function removeGuest(id){
  if(!requireEdit())return;const g=participants.find(p=>String(p.id)===String(id));if(!g)return;if(currentPlayer&&g.guest_owner!==currentPlayer){toast('Niet jouw gast','Alleen de gastheer kan een gast verwijderen.');return}const sid=activeSession.id,snap=[...participants];
  participants=participants.filter(p=>p!==g);renderSession();
- try{if(!String(id).startsWith('tmp')){const {error}=await db.from('participants').delete().eq('id',id);if(error)throw error}await afterChange(sid);toast(`Gast ${g.player_name} verwijderd`,quip('guest_remove'))}
+ try{if(!String(id).startsWith('tmp')){const {error}=await db.from('participants').delete().eq('id',id);if(error)throw error;void pokeNotify()}await afterChange(sid);toast(`Gast ${g.player_name} verwijderd`,quip('guest_remove'))}
  catch(e){participants=snap;renderSession();toast('Verwijderen mislukt',quip('error'))}}
 async function setType(type){
  if(!requireEdit())return;if(activeSession.session_type===type)return;
@@ -1316,7 +1400,7 @@ const nfQuip=id=>nfCache[id]||(nfCache[id]=quip('not_full'));
 function renderFullBanner(s){
  const b=$('#fullBanner');if(!b)return;const n=participants.length,pl=placesFor(s);let kind='',html='',act='';
  if(!s.is_extra&&!s.cancelled&&n>0&&n<pl){
-  if(String(s.session_date)>=today()){kind='info';html=`<b>Nog niet vol (${n}/${pl})</b><small>Blijft de baan zo, dan komen de credits na afloop terug.</small>`}
+  if(String(s.session_date)>=today()){kind=''}
   else if(!s.confirmed_played){kind='warn';html=`<b>Niet volgeraakt · geen credits</b><small>${esc(nfQuip(s.id))}</small>`;act=isGuest?'':'Toch gespeeld?'}
   else{kind='ok';html=`<b>Toch gespeeld</b><small>Credits afgeschreven · bevestigd door de groep.</small>`;act=isGuest?'':'Ongedaan maken'}}
  b.className='full-banner '+kind;b.hidden=!kind;if(!kind)return;
@@ -1714,7 +1798,7 @@ async function adminAanmeldingen(){
  <label class="lbl">Gast toevoegen</label><div class="btnrow"><input class="fld grow" id="aGN" maxlength="30" placeholder="Naam gast"><select class="fld" id="aGO"><option value="">Via…</option>${ACT().sort(nlSort).map(n=>`<option>${esc(n)}</option>`).join('')}</select></div><button type="button" class="btn wide" id="aGB">${ICON.plus}Gast toevoegen</button>`);
  const after=async()=>{invalidateCredits();await refreshSessionCounts();if(activeSession?.id==adminSessId)await loadSession(adminSessId);adminAanmeldingen()};
  $('#aSess').onchange=e=>{adminSessId=e.target.value;adminAanmeldingen()};
- $('#adminBody').onclick=async e=>{const rm=e.target.closest('[data-rm]');if(rm){const {error}=await db.from('participants').delete().eq('id',rm.dataset.rm);if(error)return toast('Verwijderen mislukt',quip('error'));toast('Aanmelding verwijderd');return after()}
+ $('#adminBody').onclick=async e=>{const rm=e.target.closest('[data-rm]');if(rm){const {error}=await db.from('participants').delete().eq('id',rm.dataset.rm);if(error)return toast('Verwijderen mislukt',quip('error'));toast('Aanmelding verwijderd');void pokeNotify();return after()}
   if(e.target.closest('#aAddB')){const n=$('#aAdd').value;if(!n)return;const {error}=await db.from('participants').insert({session_id:adminSessId,player_name:n,is_guest:false});if(error)return toast('Aanmelden mislukt',quip('error'));toast(`${n} aangemeld`,'Namens de admin. De spelers zijn dankbaar.');return after()}
   if(e.target.closest('#aGB')){const n=$('#aGN').value.trim(),o=$('#aGO').value;if(!n||!ALL().includes(o))return toast('Naam en gastheer invullen graag');const {error}=await db.from('participants').insert({session_id:adminSessId,player_name:n,is_guest:true,guest_owner:o});if(error)return toast('Toevoegen mislukt',quip('error'));toast(`Gast ${n} toegevoegd`,quip('guest_add',{name:n}));return after()}}}
 /* Sarcastische teksten */
@@ -1738,14 +1822,14 @@ async function adminTeksten(){
 /* Meldingen */
 async function adminMeldingen(){
  adminShell('Meldingen','<div class="empty">Laden…</div>');
- const [dev,out]=await Promise.all([db.from('padel_push_devices').select('subscription_id,enabled,last_seen').order('last_seen',{ascending:false}).limit(50),db.from('padel_onesignal_outbox').select('id,session_date,created_at,attempts,processed_at,last_error').order('id',{ascending:false}).limit(5)]);
+ const [dev,out,pst,pov]=await Promise.all([db.from('padel_push_devices').select('subscription_id,enabled,last_seen').order('last_seen',{ascending:false}).limit(50),db.from('padel_onesignal_outbox').select('id,session_date,created_at,attempts,processed_at,last_error').order('id',{ascending:false}).limit(5),notifyCall({action:'status'}),db.rpc('padel_promotions_overview')]);
  const d=dev.data||[],on=d.filter(x=>x.enabled).length,push=osReady?.User?.PushSubscription;
  const devText=dev.error?'Tabel padel_push_devices niet leesbaar':`${on} aan · ${d.length-on} uit`+(d[0]?.last_seen?' · laatst gezien '+new Date(d[0].last_seen).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'}):'');
  adminShell('Meldingen',`<div class="agroup"><div class="arow static"><span class="at"><b>Dit toestel</b><small>${osReady?(push?.optedIn?'Meldingen staan aan':'Meldingen staan uit'):esc(osInitError||'OneSignal nog niet gestart')}</small></span><button type="button" class="btn small" id="mdTog">${push?.optedIn?'Uitzetten':'Aanzetten'}</button></div><div class="arow static"><span class="at"><b>Geregistreerde toestellen</b><small>${devText}</small></span></div></div>
  <p class="mut small">De melding “sessie is vol” wordt automatisch door de database verstuurd. Hieronder zie je de laatste meldingen in de wachtrij.</p>
- <h3 class="sec">Laatste meldingen</h3><div class="agroup">${(out.data||[]).length?out.data.map(x=>`<div class="arow static"><span class="at"><b>#${x.id} · ${esc(x.session_date||'')}</b><small>${x.processed_at?'Verstuurd '+new Date(x.processed_at).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'}):'Wacht op verzending'} · ${x.attempts||0}× geprobeerd${x.last_error?' · <span class="err">'+esc(String(x.last_error).slice(0,80))+'</span>':''}</small></span></div>`).join(''):`<div class="empty">${out.error?'Wachtrij niet leesbaar.':'Nog niets verstuurd.'}</div>`}</div>
+ ${promoSection(pst,pov)}<h3 class="sec">Laatste meldingen</h3><div class="agroup">${(out.data||[]).length?out.data.map(x=>`<div class="arow static"><span class="at"><b>#${x.id} · ${esc(x.session_date||'')}</b><small>${x.processed_at?'Verstuurd '+new Date(x.processed_at).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'}):'Wacht op verzending'} · ${x.attempts||0}× geprobeerd${x.last_error?' · <span class="err">'+esc(String(x.last_error).slice(0,80))+'</span>':''}</small></span></div>`).join(''):`<div class="empty">${out.error?'Wachtrij niet leesbaar.':'Nog niets verstuurd.'}</div>`}</div>
  <div class="btnrow"><button type="button" class="btn grow" id="mdDiag">Controle meldingen</button><button type="button" class="btn grow" id="mdBadge">Test rood bolletje</button></div>`);
- $('#adminBody').onclick=async e=>{if(e.target.closest('#mdDiag'))openOsDiag();if(e.target.closest('#mdBadge')){if(!('setAppBadge' in navigator))return toast('Niet ondersteund op dit toestel');try{await navigator.setAppBadge(3);toast('Ga naar je beginscherm','Je hoort een rode 3 te zien.')}catch(er){toast('Badge mislukt: '+(er?.message||er))}}
+ $('#adminBody').onclick=async e=>{if(e.target.closest('#pmTest')){await testPromo();return}if(e.target.closest('#mdDiag'))openOsDiag();if(e.target.closest('#mdBadge')){if(!('setAppBadge' in navigator))return toast('Niet ondersteund op dit toestel');try{await navigator.setAppBadge(3);toast('Ga naar je beginscherm','Je hoort een rode 3 te zien.')}catch(er){toast('Badge mislukt: '+(er?.message||er))}}
   if(e.target.closest('#mdTog')){$('#osButton').click();setTimeout(adminMeldingen,1200)}}}
 
 /* Uiterlijk & seizoen */
@@ -1797,7 +1881,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.2.0';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -1807,7 +1891,7 @@ function realtimeStatus(st){
 let quietBusy=false;
 async function quietRefresh(){
  if(quietBusy||!currentUser||refreshBusy)return;quietBusy=true;
- try{await loadAbsences();await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id);invalidateCredits()}catch(e){console.warn('Stil verversen:',e)}finally{quietBusy=false}}
+ try{await loadAbsences();await refreshSessionCounts();if(activeSession)await loadSession(activeSession.id);invalidateCredits();void pokeNotify()}catch(e){console.warn('Stil verversen:',e)}finally{quietBusy=false}}
 /* Nieuwe versie? Vergelijk het versienummer in de pagina met de versie op de server */
 let lastUpdCheck=0,newVersion='';
 async function checkUpdate(){
@@ -1976,7 +2060,7 @@ const seenVersion=()=>{try{return localStorage.getItem('padel_seen_version')||''
 function updateMe(){
  const unseen=!!currentUser&&seenVersion()!==APP_VERSION;
  ['tabDot','verDot'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=!unseen});
- const v=$('#verTxt');if(v)v.textContent=APP_VERSION;const vb=$('#verBtn');if(vb)vb.hidden=!currentUser;renderMine()}
+ const v=$('#verTxt');if(v)v.textContent=APP_VERSION;const vb=$('#verBtn');if(vb)vb.hidden=!currentUser;renderMine();void osLinkUser()}
 /* ---------- Vakantie ---------- */
 let absences=[];
 async function loadAbsences(){
@@ -1994,25 +2078,116 @@ function vacSummary(mine){
  if(!mine.length)return 'Geef door wanneer je er niet bent';const t=todayStr(),now=mine.find(a=>a.start_date<=t&&a.end_date>=t);
  if(now)return 'Nu op vakantie \u00B7 t/m '+dShort(now.end_date);const nx=mine.find(a=>a.start_date>t);return nx?'Volgende: '+dShort(nx.start_date)+' t/m '+dShort(nx.end_date):'Geef door wanneer je er niet bent'}
 /* ---------- Persoonlijke kaart + aanmeldlijst ---------- */
-function personalizeList(l,edit){
- const card=$('#meCard'),me=meName();
- if(!me||isGuest){if(card)card.hidden=true;return}
- const own=!!currentPlayer;
- l.querySelectorAll('.prow:not(.guest)').forEach(li=>{const btn=li.querySelector('.pbtn[data-name]');if(!btn)return;const n=btn.dataset.name;
-  if(n===me){li.classList.add('mine');return}
-  if(own){const d=document.createElement('div');d.className='pbtn static';d.innerHTML=btn.innerHTML;btn.replaceWith(d);li.classList.add('locked')}});
- if(own)l.querySelectorAll('.gx').forEach(x=>{const g=participants.find(p=>String(p.id)===String(x.dataset.gid));if(!g||g.guest_owner!==currentPlayer)x.remove()});
- const mine=l.querySelector('.prow.mine.out'),firstOut=[...l.children].find(x=>x.classList.contains('out'));
- if(mine&&firstOut&&firstOut!==mine)l.insertBefore(mine,firstOut);
- if(!card)return;
- const places=placesFor(activeSession),ord=[...participants].sort(byCreated),idx=ord.findIndex(p=>p.player_name===me&&!p.is_guest),inn=idx>=0,res=inn&&idx>=places,vac=vacOn(me),cx=isCancelled();
- const hr=new Date().getHours(),hi=hr<6?'Goedenacht':hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond';
- card.hidden=false;card.querySelector('.me-card-av').innerHTML=pcPhoto(me);card.querySelector('b').textContent=hi+', '+me;
- card.querySelector('small').textContent=cx?'Deze sessie is afgelast.':inn?(res?'Je staat als reserve (nr '+(idx-places+1)+').':'Je doet mee \u00B7 plek '+(idx+1)+' van '+places+'.'):vac?'Je staat op vakantie \u00B7 t/m '+dShort(vac.end_date)+'.':'Je staat nog niet op de lijst.';
- const b=$('#meAct');b.hidden=!edit;if(!edit)return;
- b.className='btn wide me-act '+(inn?'tint':'primary');b.textContent=!inn?(vac?'Ik doe toch mee':'Ik doe mee'):'Afmelden';b.onclick=()=>togglePlayer(me)}
+/* ---------- Week: jouw status, de baan, de reservelijst en meldingen ---------- */
+const ICX={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M18 14.4c2.3.7 3.5 2.6 3.5 5.6"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'};
+const pushOn=()=>!!(osReady&&osReady.User&&osReady.User.PushSubscription&&osReady.User.PushSubscription.optedIn);
+function renderList(){
+ const s=activeSession;if(!s)return;
+ const places=placesFor(s),ord=[...participants].sort(byCreated),edit=canEdit(),me=meName(),ops=!currentPlayer&&!isGuest,cx=isCancelled();
+ const inSet=new Set(ord.filter(p=>!p.is_guest).map(p=>p.player_name));
+ const row=(p,i)=>{
+  const res=i>=places,mine=!p.is_guest&&p.player_name===me;
+  const left=res?`<span class="rw-n clk" aria-hidden="true">${ICX.clock}</span>`:`<span class="rw-n">${i+1}</span>`;
+  const av=p.is_guest?`<span class="rw-av g" aria-hidden="true">${esc(pcInitials(p.player_name))}</span>`:`<span class="rw-av" aria-hidden="true">${pcPhoto(p.player_name)}</span>`;
+  const nm=p.is_guest?`${esc(p.player_name)}<small>Gast${p.guest_owner?' \u00B7 via '+esc(p.guest_owner):''}</small>`:`${esc(p.player_name)}${mine?' <em class="jij">Jij</em>':''}`;
+  const end=res?`<span class="rw-res">Reserve ${i-places+1}</span>`:`<span class="pchk" role="img" aria-label="Doet mee">${ICX.check}</span>`;
+  let act='';
+  if(p.is_guest){if(edit&&(ops||p.guest_owner===currentPlayer))act=`<button type="button" class="gx" data-gid="${esc(p.id)}" aria-label="Gast ${esc(p.player_name)} verwijderen">${ICON.x}</button>`}
+  else if(edit&&ops&&!mine)act=`<button type="button" class="rm" data-name="${esc(p.player_name)}" aria-label="${esc(p.player_name)} afmelden">Afmelden</button>`;
+  return `<li class="rw ${res?'res':'in'}${mine?' mine':''}${p.is_guest?' guest':''}">${left}${av}<span class="rw-name">${nm}</span>${end}${act}</li>`};
+ const court=ord.slice(0,places).map((p,i)=>row(p,i)).join(''),resv=ord.slice(places).map((p,i)=>row(p,i+places)).join('');
+ const l=$('#plist');l.innerHTML=court||`<li class="rw-empty">${cx?'Deze sessie is afgelast.':'Nog niemand aangemeld. Wees de eerste!'}</li>`;l.classList.remove('loading');l.classList.toggle('readonly',isGuest);
+ $('#rbox').hidden=!resv;$('#rlist').innerHTML=resv;$('#rlist').classList.toggle('readonly',isGuest);
+ const day=String(s.session_date).slice(0,10),future=day>=today()&&!cx,free=ACT().filter(n=>!inSet.has(n)).sort(nlSort),away=n=>!!absOn(n,day);
+ const silent=free.filter(n=>n!==me&&!away(n)),rl=$('#restLine'),showRest=future&&silent.length>0&&ord.length<places;
+ rl.hidden=!showRest;rl.textContent=showRest?'Nog niet gereageerd: '+silent.join(', ')+'.':'';
+ const ob=$('#obBox'),showOb=edit&&ops&&free.filter(n=>n!==me).length>0;ob.hidden=!showOb;
+ if(showOb)$('#oblist').innerHTML=free.filter(n=>n!==me).map(n=>`<li class="rw ob"><span class="rw-name">${esc(n)}${away(n)?'<small>Op vakantie</small>':''}</span><button type="button" class="rm add" data-name="${esc(n)}">Aanmelden</button></li>`).join('');
+ $('#optsBox').hidden=!edit;
+ renderStatus();renderOcc();renderVacLine();trackMyState()}
+function renderStatus(){
+ const card=$('#meCard'),s=activeSession;if(!card||!s)return;
+ const me=meName(),act=$('#meAct'),nt=$('#stNotif');
+ if(!me||isGuest||isCancelled()){card.hidden=true;return}
+ const places=placesFor(s),ord=[...participants].sort(byCreated),idx=ord.findIndex(p=>p.player_name===me&&!p.is_guest),inn=idx>=0&&idx<places,res=idx>=places,full=ord.length>=places,edit=canEdit(),past=isPast(),vac=vacOn(me);
+ let cls,ic,title,sub='',btn=null,kind='primary';
+ if(inn){cls='in';ic=ICX.check;title=past?'Je deed mee':'Je doet mee';sub='Plek '+(idx+1)+' van '+places;btn=edit?'Afmelden':null;kind='out'}
+ else if(res){cls='res';ic=ICX.clock;title=past?'Je stond op de reservelijst':'Je staat op de reservelijst';sub=past?'':'Reserve '+(idx-places+1)+' \u00B7 je schuift door als iemand zich afmeldt';btn=edit?'Van reservelijst af':null;kind='out'}
+ else if(past&&!edit){card.hidden=true;return}
+ else if(vac){cls='vac';ic=SVGX.umb;title='Je staat op vakantie';sub='t/m '+dShort(vac.end_date);btn=edit?(full?'Zet me op de reservelijst':'Ik doe toch mee'):null}
+ else if(full){cls='full';ic=ICX.users;title='De baan is vol';sub='Je kunt je op de reservelijst zetten';btn=edit?'Zet me op de reservelijst':null}
+ else{cls='todo';ic=ICX.user;title='Je staat nog niet op de lijst';btn=edit?'Ik doe mee':null}
+ card.hidden=false;card.className='st-card '+cls;card.querySelector('.st-ic').innerHTML=ic;card.querySelector('b').textContent=title;
+ const sm=card.querySelector('small');sm.textContent=sub;sm.hidden=!sub;
+ act.hidden=!btn;if(btn){act.textContent=btn;act.className='btn wide st-act '+(kind==='out'?'out':'primary')}
+ nt.hidden=!(res&&!past&&!pushOn())}
+function renderOcc(){
+ const s=activeSession,box=$('#occBox');if(!s||!box)return;
+ const places=placesFor(s),n=participants.length,played=Math.min(n,places),rs=Math.max(0,n-places),full=n>=places,cx=isCancelled();
+ box.hidden=cx;if(cx)return;
+ $('#occLab').textContent=full?`Vol \u00B7 ${places} van ${places} plekken bezet${rs?` \u00B7 ${rs} ${rs===1?'reserve':'reserves'}`:''}`:`${n} van ${places} ${places===1?'plek':'plekken'} bezet`;
+ $('#occFill').style.width=Math.round(played/places*100)+'%';box.classList.toggle('full',full);
+ const bar=box.querySelector('.occ-bar');bar.setAttribute('aria-valuenow',String(played));bar.setAttribute('aria-valuemax',String(places));
+ const h=$('#occHint'),show=!s.is_extra&&n>0&&n<places&&String(s.session_date).slice(0,10)>=today();
+ h.hidden=!show;h.textContent=show?'Wordt de baan niet vol, dan komen de credits na afloop terug.':''}
+$('#meAct').addEventListener('click',()=>{const me=meName();if(me)togglePlayer(me)});
+$('#stNotif').addEventListener('click',()=>{$('#osButton').click();setTimeout(()=>{try{renderStatus()}catch{}},1500)});
+$('#week .pcard').addEventListener('click',e=>{const x=e.target.closest('.gx');if(x){removeGuest(x.dataset.gid);return}const b=e.target.closest('[data-name]');if(b)togglePlayer(b.dataset.name)});
+/* Afmelden terwijl daardoor iemand doorschuift: eerst even vragen */
+function askUnregister(name,promo){
+ const s=activeSession,self=name===meName(),who=promo.is_guest?`${promo.player_name} (gast van ${promo.guest_owner||'?'})`:promo.player_name;
+ openSheet('Afmelden?',`<p class="info-text" style="margin-top:4px">${self?'Als je je afmeldt':esc(name)+' afmelden'} voor <b>${esc(longDate(s.session_date))}</b>: <b>${esc(who)}</b> schuift door naar een speelplek en krijgt daar een melding van.</p><button type="button" class="btn danger-solid wide" id="unGo">Ja, afmelden</button><button type="button" class="btn wide" id="unNo">Nee, laat staan</button>`,b=>{
+  b.querySelector('#unNo').onclick=closeSheet;b.querySelector('#unGo').onclick=()=>{closeSheet();togglePlayer(name,true)}})}
+/* Zie je dat je doorschuift terwijl de app open staat? Dan een melding in beeld */
+const myStates={};
+function trackMyState(){
+ const me=meName(),s=activeSession;if(!me||!s)return;
+ const ord=[...participants].sort(byCreated),places=placesFor(s),idx=ord.findIndex(p=>p.player_name===me&&!p.is_guest);
+ const st=idx<0?'out':idx<places?'in':'res',prev=myStates[s.id];myStates[s.id]=st;
+ if(prev==='res'&&st==='in')toast('Je speelt mee!','Er is een plek vrijgekomen op '+longDate(s.session_date)+'.')}
+/* Pushmeldingen aan een speler koppelen (OneSignal external id) en de wachtrij laten leegmaken */
+const padelSlug=n=>String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+let osLinked='';
+async function osLinkUser(){
+ if(!osReady)return;const n=currentUser?meName():null,want=n?'padel-'+padelSlug(n):'';if(want===osLinked)return;
+ try{if(want)await osReady.login(want);else if(osLinked)await osReady.logout();osLinked=want}catch(e){console.warn('OneSignal koppelen mislukt:',e)}}
+/* Het adres van de meldingsfunctie. Kiest Supabase bij het deployen een ander adres, pas dan alleen dit woord aan (het deel achter /functions/v1/). */
+const NOTIFY_FN='padel-notify';
+async function notifyCall(body){
+ try{const {data:{session}}=await db.auth.getSession();if(!session)return {ok:false,status:401,j:{error:'unauthorized'}};
+  const r=await fetch(SUPABASE_URL+'/functions/v1/'+NOTIFY_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify(body)});
+  return {ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}}
+ catch{return {ok:false,status:0,j:{error:'offline'}}}}
+async function pokeNotify(){if(!currentUser||isGuest)return;const r=await notifyCall({action:'flush'});if(!r.ok)console.warn('padel-notify:',r.status,r.j&&r.j.error)}
+const PROMO_ST={queued:'Wacht op verzending',sent:'Verstuurd',no_device:'Geen toestel gekoppeld',stale:'Niet meer nodig',failed:'Mislukt'};
+const fmtMeld=d=>new Date(d).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+function promoSection(pst,pov){
+ let stTxt,ok=false;
+ if(!pst.ok)stTxt='De functie '+NOTIFY_FN+' is niet bereikbaar. Is hij gedeployed, en klopt het adres? (zie de handleiding, stap 2)';
+ else if(pst.j.table===false)stTxt='De database-code van versie 1.2.0 is nog niet uitgevoerd.';
+ else if(!pst.j.key)stTxt='De OneSignal-sleutel ontbreekt. Voeg het secret ONESIGNAL_REST_API_KEY toe.';
+ else{ok=true;stTxt=`Ingesteld (sleutel: ${esc(pst.j.key)}) \u00B7 ${pst.j.pending} wachtend${pst.j.app_url?'':' \u00B7 let op: het secret APP_URL ontbreekt'}`}
+ const rows=pov.error?'<div class="empty">Overzicht niet beschikbaar (voer de database-code van versie 1.2.0 uit).</div>':(pov.data||[]).length?(pov.data).map(x=>`<div class="arow static"><span class="at"><b>${esc(x.player_name)}${x.subject?' (gast '+esc(x.subject)+')':''} \u00B7 ${esc(dShort(x.session_date))}</b><small>${esc(PROMO_ST[x.status]||x.status)} \u00B7 ${esc(fmtMeld(x.created_at))}${x.last_error?' \u00B7 <span class="err">'+esc(String(x.last_error).slice(0,80))+'</span>':''}</small></span></div>`).join(''):'<div class="empty">Nog geen doorschuivers.</div>';
+ return `<h3 class="sec">Doorschuifmeldingen</h3><p class="mut small">Schuift iemand van de reservelijst naar een speelplek, dan krijgt die speler een melding. Dat werkt voor wie meldingen aan heeft staan en met een eigen account is ingelogd.</p><div class="agroup"><div class="arow static"><span class="at"><b>${ok?'Klaar voor gebruik':'Nog niet klaar'}</b><small>${stTxt}</small></span><button type="button" class="btn small" id="pmTest" ${meName()?'':'disabled'}>Testmelding naar mij</button></div>${rows}</div>`}
+async function testPromo(){
+ const me=meName();if(!me)return toast('Geen speler gekoppeld','Log in met je eigen account.');
+ if(!pushOn())toast('Meldingen staan uit op dit toestel','Zet ze eerst aan en probeer het dan opnieuw.');
+ const r=await notifyCall({action:'test',player_name:me});
+ if(!r.j.result)return toast('Testmelding mislukt',r.status===0?'Geen verbinding met de meldingsfunctie.':r.status===404?'De meldingsfunctie is niet gedeployed (of het adres klopt niet).':String(r.j.error||r.status));
+ if(r.j.result==='sent')return toast('Testmelding verstuurd','Je ziet hem zo op dit toestel.');
+ if(r.j.result==='no_device')return toast('Geen toestel gekoppeld aan '+me,'Zet meldingen aan, log opnieuw in en probeer het nog eens.');
+ toast('Testmelding mislukt',String(r.j.error||'Onbekende fout').slice(0,90))}
+
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'1.2.0',date:'2026-12-18',title:'Duidelijker aanmelden, met meldingen',items:{
+  nieuw:['Jouw status staat bovenaan: je ziet meteen of je meedoet, reserve staat of nog niet op de lijst, met de knop die daarbij hoort.','Schuif je van de reservelijst naar een speelplek, dan krijg je een melding op je telefoon. Zet daarvoor meldingen aan onder Spelers \u203A Ik.','Een eigen reservelijst onder de vier plekken, met je plek in de rij.','Een balk laat zien hoeveel plekken bezet zijn.'],
+  verbeterd:['Het woord Af is verdwenen. Je ziet wie meedoet, wie reserve is en wie nog niet heeft gereageerd.','Afmelden is een rustige knop. Schuift er daardoor iemand door, dan vraagt de app eerst om bevestiging.','Opmerking en vakantie staan onder de lijst. Training of Match wijzigen zit achter Sessie wijzigen.','Credits per speler staan niet meer in de lijst, maar onder Spelers.']}},
  {v:'1.1.0',date:'2026-12-17',title:'Jouw dashboard',items:{
   nieuw:['Onder Spelers vind je nu jouw dashboard: je foto, je credits, je gespeelde en geplande sessies en je winstpercentage.','Vakantie doorgeven, je Over mij en je instellingen staan op dezelfde pagina. Je hoeft nergens meer te zoeken.','Weergave kiezen: Automatisch (volgt je telefoon), Licht of Donker.','De teamstand heeft filters voor Alles, Deze maand en Dit kwartaal, met credits en cijfers per speler.','Het oranje vakantieblok toont per persoon tot wanneer: Op vakantie: Erik (t/m 28 feb), Jaap (t/m 4 mrt).','Wat is nieuw staat onder het menu (iPad en computer) of onder Spelers › Ik (telefoon). Een rood puntje laat zien dat er iets nieuws is.'],
   verbeterd:['Rechtsboven staat alleen nog de donkere modus.','Bij vakantie staat in de lijst alleen nog het oranje Weg. De uitleg staat in het blok erboven.','De spelerskaart is weggehaald. Credits en cijfers zijn gebleven.'],
@@ -2187,7 +2362,7 @@ async function setAuth(session){
  $('#guestBanner').hidden=!isGuest;$('#auditTab').classList.toggle('hidden',!isAdmin);$('#adminTab').classList.toggle('hidden',!isAdmin);$('#guestBtn').hidden=isGuest;$('#extraAdd').hidden=isGuest;
  if(!isAdmin&&archiveMode==='audit')archiveMode='future';
  updateMe();
- $('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await loadExt();await loadAbsences();void loadSeasonBgs();await startApp()}
+ $('#loginScreen').classList.add('hidden');$('#mainApp').classList.remove('hidden');await loadExt();await loadAbsences();void loadSeasonBgs();await startApp();setTimeout(()=>void pokeNotify(),2500)}
 (async()=>{if(!configured){$('#loginError').textContent='Supabase is nog niet ingesteld.';return}
  const {data:{session}}=await db.auth.getSession();await setAuth(session);
  db.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{try{const same=!!(s&&currentUser&&s.user&&s.user.id===currentUser.id);if(same&&(ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED'||ev==='INITIAL_SESSION'||ev==='USER_UPDATED'))return;await setAuth(s)}catch(er){console.warn('Auth-event:',er)}},0)})})();
