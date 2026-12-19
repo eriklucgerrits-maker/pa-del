@@ -878,6 +878,10 @@ html.sess-open,html.sess-open body{overflow:hidden}
 .h-pr .h-tl{margin-top:0;min-width:0}
 .h-pr .h-none{font-size:12.5px}
 .h-card .h-eb{padding-right:20px}
+/* 2.0.3 · menu blijft vast onderaan op iPhone: overflow-x:hidden maakt van body een eigen scrollvlak, clip niet */
+html,body{overflow-x:clip!important}
+@supports not (overflow:clip){html{overflow-x:visible!important}body{overflow-x:hidden!important}}
+#mainApp:not(.wide) .tabbar,#mainApp:not(.wide) .ver-btn:not([hidden]){-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0);will-change:transform}
 
 </style>
 </head>
@@ -1985,7 +1989,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.0.2';
+const APP_VERSION='2.0.3';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2365,6 +2369,7 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.0.3',date:'2026-12-19',title:'Menu blijft onderaan staan',items:{nieuw:[],verbeterd:[],opgelost:['Op de iPhone schoof het menu mee tijdens het scrollen. Het blijft nu vast onderaan staan.']}},
  {v:'2.0.2',date:'2026-12-19',title:'Nieuwe WhatsApp-kaart en slimmer Gepland',items:{
   nieuw:['De sessiekaart voor WhatsApp heeft het nieuwe 2.0-ontwerp: donker, met logo, VOL-label, bezetting en spelers met hun winstpercentage.'],
   verbeterd:['Bij Gepland staat het aantal net zo groot als je credits, met de datums ernaast.','Het filter heet nu Mijn sessies.'],
