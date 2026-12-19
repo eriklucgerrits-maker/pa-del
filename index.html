@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="2.0.2">
+<meta name="app-version" content="2.0.5">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -895,6 +895,11 @@ html,body{overflow-x:clip!important}
 .h-live{font-size:0;gap:0}
 @media (min-width:431px){.h-live{font-size:calc(11.5px*var(--tf,1));gap:5px}}
 html[data-ts] .h-brand .pt-word{font-size:12.5px}
+
+/* 2.0.5 · menu lager, versie eronder */
+#mainApp:not(.wide) .tabbar{bottom:calc(env(safe-area-inset-bottom,0px)*.5 + 26px)}
+#mainApp:not(.wide) .ver-btn:not([hidden]){bottom:calc(env(safe-area-inset-bottom,0px)*.2 + 1px);min-height:18px}
+#mainApp:not(.wide){padding-bottom:calc(112px + env(safe-area-inset-bottom,0px)*.5)}
 
 </style>
 </head>
@@ -2002,7 +2007,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.0.4';
+const APP_VERSION='2.0.5';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2382,6 +2387,7 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.0.5',date:'2026-12-19',title:'Melding bijwerken opgelost en menu lager',items:{nieuw:[],verbeterd:['Het menu staat lager, dichter bij de onderkant. Het versienummer staat er klein onder.'],opgelost:['De melding Nieuwe versie beschikbaar bleef staan, ook na bijwerken. Het versienummer in de pagina klopte niet.','Credits bleef op het startscherm soms op Credits laden staan.']}},
  {v:'2.0.4',date:'2026-12-19',title:'Nachtmodus en tekstgrootte op het startscherm',items:{nieuw:['Rechtsboven op het startscherm, naast je foto, staan nu een icoon voor licht of donker en een icoon voor de tekstgrootte.'],verbeterd:[],opgelost:[]}},
  {v:'2.0.3',date:'2026-12-19',title:'Menu blijft onderaan staan',items:{nieuw:[],verbeterd:[],opgelost:['Op de iPhone schoof het menu mee tijdens het scrollen. Het blijft nu vast onderaan staan.']}},
  {v:'2.0.2',date:'2026-12-19',title:'Nieuwe WhatsApp-kaart en slimmer Gepland',items:{
@@ -2699,7 +2705,7 @@ async function refreshAll(){
 
 /* ====================== Padel Thursday 2.0 · startscherm ====================== */
 const PT_MARK='<svg class="pt-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F1E38"/><g transform="rotate(-35 16 15)"><rect x="10.5" y="4.5" width="11" height="14" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 18.5v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="9.5" r="1" fill="#fff"/><circle cx="18" cy="9.5" r="1" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></g><circle cx="24.5" cy="22.5" r="3.8" fill="#B9F43D"/></svg>';
-let sessionRoster={},homeFilter='all',homeT=null,homePending={};
+let homeCrBusy=false,sessionRoster={},homeFilter='all',homeT=null,homePending={};
 const H_IC={go:'<svg class="h-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
  auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
@@ -2735,6 +2741,7 @@ function renderHome(){
   const bl=[];for(let i=0;i<tot;i++)bl.push(i<v.past?'u':i<v.past+v.future?(i<start?'p':'x'):'l');
   cr=`<button type="button" class="h-card" data-log="credits" aria-label="Credits: ${left} over. Bekijk de lijst"><span class="h-eb">Credits</span><span class="h-num"><b class="${left<0?'neg':''}">${left}</b><span>van ${start} over</span></span><span class="h-blocks" aria-hidden="true">${bl.map(c=>`<i class="${c}"></i>`).join('')}</span><span class="h-leg"><span><i class="u"></i>${v.past} gespeeld</span><span><i class="p"></i>${v.future} gepland</span><span><i class="l"></i>${Math.max(0,left)} vrij</span></span>${H_IC.go}</button>`}
  else if(!me)cr='';
+ else if(!homeCrBusy){homeCrBusy=true;Promise.resolve().then(()=>unifiedLoadCredits()).catch(()=>{}).finally(()=>{homeCrBusy=false;if(unifiedCreditsState==='ready')homeSoon();else setTimeout(homeSoon,4000)})}
  /* gepland: tijdlijn (optie C) */
  let pl='';if(me){const list=mine,more=list.length-3;
   pl=`<button type="button" class="h-card" data-log="planned" aria-label="Gepland: ${list.length}. Bekijk de lijst"><span class="h-eb">Gepland</span><span class="h-pr"><b>${list.length}</b>${list.length?`<span class="h-tl">${list.slice(0,3).map(s=>`<span><i></i>${esc(dShort(s.session_date))}</span>`).join('')}</span>`:'<span class="h-none">Niets gepland</span>'}</span>${more>0?`<span class="h-more">+${more} meer</span>`:''}${H_IC.go}</button>`}
