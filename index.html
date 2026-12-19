@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="1.4.0">
+<meta name="app-version" content="2.0.2">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -700,13 +700,192 @@ html,body{max-width:100%;overflow-x:hidden}
 .cm-form .fhint{margin:6px 2px 0;display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:calc(13px*var(--tf,1))}
 .cm-form .btn{margin-top:10px;min-height:52px}
 .cm-read{margin:12px 2px 0;color:var(--mut);font-size:calc(14px*var(--tf,1));text-align:center;line-height:1.45}
+
+/* ====================== 2.0 ====================== */
+:root{--h-blue:#0A6BE8;--h-ok:#34C759;--h-okt:#248A3D;--h-or:#FF9F0A;--h-card:#fff;--h-glass:rgba(255,255,255,.72);--h-gbd:rgba(255,255,255,.85);--h-vol:#6B2FA8;--h-vols:rgba(124,58,190,.14)}
+html[data-theme=dark]{--h-blue:#4D95FF;--h-okt:#30D158;--h-card:#16191F;--h-glass:rgba(28,31,38,.72);--h-gbd:rgba(255,255,255,.1);--h-vol:#C9A2FF;--h-vols:rgba(185,140,255,.2)}
+.pt-mark{width:28px;height:28px;flex:none;border-radius:8px;box-shadow:0 2px 8px rgba(15,30,56,.25)}
+.login-brand .pt-mark{width:40px;height:40px;border-radius:11px}
+#mainApp>header.top .pt-mark,#sidebar .pt-mark{display:block;width:34px;height:34px;margin:0 auto 10px}
+@media (min-width:1000px) and (min-height:500px){#sidebar .pt-mark{margin:0 0 14px}}
+.pt-word{font-size:calc(12.5px*var(--tf,1));font-weight:850;letter-spacing:.1em;white-space:nowrap;color:var(--ink)}
+.pt-word b{color:var(--thu)}
+#mainApp:not(.wide)>header.top{display:none}
+#adminTab{display:none!important}
+#plTabs{display:none!important}
+/* iPhone: een paar pixels extra onder de vervaagde statusbalk */
+#mainApp:not(.wide) main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+#mainApp:not(.wide){padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+#mainApp:not(.wide) .tabbar{bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:calc(100% - 28px);max-width:440px;padding:5px;gap:2px;border-radius:34px;border:1px solid var(--h-gbd);background:var(--h-glass);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:0 12px 34px rgba(0,0,0,.16)}
+#mainApp:not(.wide) .tabbar button{border-radius:28px;min-height:54px;font-size:calc(10.5px*var(--tf,1));gap:1px}
+#mainApp:not(.wide) .tabbar button svg{width:24px;height:24px}
+#mainApp:not(.wide) .ver-btn:not([hidden]){display:flex!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px)*.55 + 3px);z-index:101;width:auto;min-height:20px;padding:0 10px;gap:5px;flex-wrap:nowrap;border-radius:10px;background:none;color:var(--mut);font-size:calc(10.5px*var(--tf,1));font-weight:600;opacity:.8;white-space:nowrap}
+#mainApp:not(.wide) .ver-btn>span{flex:none}
+#mainApp:not(.wide)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 30px);background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 70%);pointer-events:none;z-index:99}
+#mainApp:not(.wide) .ver-btn b,#mainApp:not(.wide) .ver-btn em{color:var(--mut);font-weight:600}
+#mainApp:not(.wide) .ver-btn em::before{content:'· '}
+#mainApp:not(.wide) .ver-btn .vdot{width:7px;height:7px;order:4}
+#sidebar .ver-btn{font-size:12px;opacity:.85}
+.toast{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;transform:translate(-50%,-14px) scale(.96);width:calc(100% - 24px);max-width:380px;padding:12px 18px;border-radius:26px;background:#000;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:left}
+.toast.show{transform:translate(-50%,0) scale(1)}
+@media (min-width:800px) and (min-height:500px){.toast{top:18px;bottom:auto}}
+#week.view.active{display:block!important}
+#week .dates{display:none!important}
+#mainApp.wide #homeTop,#mainApp.wide #homeBody,#mainApp.wide #week>#attn,#mainApp.wide #week>#status{max-width:720px;margin-left:auto;margin-right:auto}
+.h-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 0;min-height:48px}
+#mainApp.wide .h-brand .pt-mark,#mainApp.wide .h-brand .pt-word{display:none}
+.h-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.h-live{display:inline-flex;align-items:center;gap:5px;margin-left:2px;font-size:calc(11.5px*var(--tf,1));font-weight:700;color:var(--mut)}
+.h-live i{width:7px;height:7px;border-radius:50%;background:var(--h-ok);animation:hlive 2.2s infinite}
+.h-live.off i{background:var(--h-or);animation:none}
+@keyframes hlive{0%{box-shadow:0 0 0 0 rgba(52,199,89,.55)}70%{box-shadow:0 0 0 7px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+.h-me{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--h-card);box-shadow:var(--shadow);display:grid;place-items:center}
+.h-me .av{width:38px;height:38px;font-size:15px}
+.h-date{margin:10px 2px 0;font-size:calc(12.5px*var(--tf,1));font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.h-hi{margin:2px 2px 0;font-size:calc(30px*var(--tf,1));font-weight:800;letter-spacing:-.035em;line-height:1.1;overflow-wrap:anywhere}
+.h-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:18px;border:0;border-radius:28px;text-align:left;color:#fff;background:radial-gradient(circle at 100% 0%,rgba(185,244,61,.38),transparent 48%),radial-gradient(circle at 0% 100%,rgba(10,132,255,.35),transparent 52%),linear-gradient(150deg,#0B1222,#14284A);box-shadow:0 16px 34px rgba(11,18,34,.28)}
+.h-hero.empty{cursor:default}
+.h-hl{flex:1;min-width:0;display:flex;flex-direction:column}
+.h-hl i{font-style:normal;font-size:calc(11px*var(--tf,1));font-weight:800;letter-spacing:.14em;color:#B9F43D}
+.h-hl b{margin-top:4px;font-size:calc(23px*var(--tf,1));font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.h-hl small{margin-top:2px;font-size:calc(13.5px*var(--tf,1));color:#C9D4E8}
+.h-stack{display:flex;align-items:center;min-width:0;margin-top:14px;padding-left:8px}
+.h-stack .av{width:32px;height:32px;margin-left:-8px;font-size:12px;background:#EAF3FF;color:#165CA8;box-shadow:0 0 0 2px #10203D}
+.h-stack .av.h-g{background:#8E8E93;color:#fff}
+.h-stack em{min-width:0;margin-left:10px;font-style:normal;font-size:calc(13px*var(--tf,1));font-weight:600;line-height:1.3;color:#E4EBF7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.h-cd{flex:none;width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid rgba(185,244,61,.9);box-shadow:0 0 24px rgba(185,244,61,.32),inset 0 0 18px rgba(185,244,61,.14)}
+.h-cd b{font-size:30px;font-weight:800;line-height:1;color:#B9F43D}
+.h-cd b.w{font-size:15px}
+.h-cd small{font-size:11px;font-weight:650;color:#C9D4E8}
+.h-nudge{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 10px 12px 14px;border-radius:22px;background:var(--h-card);box-shadow:inset 0 0 0 1.5px rgba(255,159,10,.55),var(--shadow)}
+.h-nf{font-size:24px}
+.h-nt{flex:1;min-width:0;display:flex;flex-direction:column}
+.h-nt b{font-size:calc(15px*var(--tf,1))}
+.h-nt small{font-size:calc(12.5px*var(--tf,1));color:var(--mut)}
+.h-nudge button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--h-or);color:#fff;font-weight:750;font-size:calc(14px*var(--tf,1))}
+#week>#attn{margin:12px 0 0}
+.h-stats{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:10px;margin:12px 0 0}
+.h-card{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;border:0;border-radius:22px;background:var(--h-card);box-shadow:var(--shadow);color:var(--ink);text-align:left}
+.h-eb{font-size:calc(11px*var(--tf,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.h-num{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.h-num b{font-size:calc(34px*var(--tf,1));font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-num b.neg{color:var(--red)}
+.h-num span{font-size:calc(13px*var(--tf,1));font-weight:650;color:var(--mut)}
+.h-blocks{display:flex;gap:2.5px;height:24px;margin-top:4px}
+.h-blocks i{flex:1;min-width:2px;border-radius:3px;background:var(--row2)}
+.h-blocks i.u,.h-leg i.u{background:color-mix(in srgb,var(--mut) 55%,transparent)}
+.h-blocks i.p,.h-leg i.p{background:var(--h-blue)}
+.h-blocks i.l,.h-leg i.l{background:var(--h-ok)}
+.h-blocks i.x{background:var(--red)}
+.h-leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:calc(11.5px*var(--tf,1));font-weight:650;color:var(--mut)}
+.h-leg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.h-leg i{width:8px;height:8px;border-radius:2px}
+.h-go{position:absolute;right:12px;top:14px;width:16px;height:16px;color:var(--mut)}
+.h-sk{min-height:118px;justify-content:center;color:var(--mut);font-size:13px}
+.h-pn{font-size:calc(17px*var(--tf,1));font-weight:800;letter-spacing:-.02em}
+.h-pn b{font-size:calc(17px*var(--tf,1))}
+.h-tl{position:relative;display:flex;flex-direction:column;gap:4px;margin-top:2px;padding-left:2px}
+.h-tl::before{content:'';position:absolute;left:5.5px;top:8px;bottom:8px;width:2px;border-radius:1px;background:color-mix(in srgb,var(--h-blue) 30%,transparent)}
+.h-tl span{position:relative;display:flex;align-items:center;gap:8px;font-size:calc(12.5px*var(--tf,1));font-weight:600;color:var(--ink);white-space:nowrap}
+.h-tl i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--h-blue);box-shadow:0 0 0 2px var(--h-card)}
+.h-more{margin-top:auto;font-size:calc(12.5px*var(--tf,1));font-weight:700;color:var(--h-blue)}
+.h-none{font-size:13px;color:var(--mut)}
+.h-seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:18px 0 0;padding:2px;border-radius:11px;background:var(--row2)}
+.h-seg button{min-height:38px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:calc(14px*var(--tf,1));font-weight:600}
+.h-seg button[aria-pressed=true]{background:var(--h-card);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+html[data-theme=dark] .h-seg button[aria-pressed=true]{background:#4A4F5A}
+.tl-mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 4px 8px}
+.tl-mh h2{font-size:calc(21px*var(--tf,1));font-weight:800;letter-spacing:-.025em}
+.xadd{position:relative;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px 0 9px;border:0;border-radius:999px;background:var(--ex-soft);color:var(--ex);font-size:calc(13px*var(--tf,1));font-weight:700}
+.xadd::after{content:'';position:absolute;inset:-6px -2px}
+.xadd svg{width:16px;height:16px}
+.tl-g{border-radius:22px;background:var(--h-card);box-shadow:var(--shadow);overflow:hidden}
+.tl-r{position:relative;display:flex;align-items:center;gap:6px;padding-right:12px;transition:background .3s}
+.tl-r+.tl-r::before{content:'';position:absolute;top:0;left:72px;right:0;height:.5px;background:var(--line)}
+.tl-r.in{background:linear-gradient(90deg,rgba(52,199,89,.14),transparent 75%)}
+.tl-r.res{background:linear-gradient(90deg,var(--amber-soft),transparent 75%)}
+.tl-r.cx{opacity:.55}
+.tl-r.flash{animation:tlflash 2.2s ease-out}
+@keyframes tlflash{0%,45%{background:var(--ex-soft)}}
+.tl-m{flex:1;display:flex;align-items:center;gap:12px;min-width:0;min-height:76px;padding:10px 0 10px 12px;border:0;background:none;color:var(--ink);text-align:left}
+.tl-d{flex:none;width:48px;height:54px;border-radius:14px;background:var(--row);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .3s,color .3s}
+.tl-d i{font-style:normal;font-size:calc(10.5px*var(--tf,1));font-weight:800;letter-spacing:.04em;color:var(--mut)}
+.tl-d b{font-size:calc(20px*var(--tf,1));font-weight:800;line-height:1.05}
+.tl-r.in .tl-d{background:var(--h-ok);color:#fff}
+.tl-r.res .tl-d{background:var(--h-or);color:#fff}
+.tl-r.in .tl-d i,.tl-r.res .tl-d i{color:rgba(255,255,255,.9)}
+.tl-r.ex.out .tl-d{background:var(--ex-soft);color:var(--ex)}
+.tl-r.ex.out .tl-d i{color:var(--ex)}
+.tl-t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.tl-t b{display:flex;align-items:center;gap:6px;min-width:0;font-size:calc(16px*var(--tf,1));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-t small{display:flex;align-items:center;gap:7px;min-width:0;font-size:calc(12.5px*var(--tf,1));color:var(--mut);white-space:nowrap;overflow:hidden}
+.tl-xt{flex:none;padding:2px 6px;border-radius:6px;background:var(--ex-soft);color:var(--ex);font-size:calc(10.5px*var(--tf,1));font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tl-vol{flex:none;padding:2px 8px;border-radius:7px;background:var(--h-vols);color:var(--h-vol);font-size:calc(11px*var(--tf,1));font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.tl-mt{color:var(--red)}
+.tl-pips{flex:none;display:inline-flex;gap:3px}
+.tl-pips i{width:8px;height:8px;border-radius:50%;background:var(--row2)}
+.tl-pips i.on{background:color-mix(in srgb,var(--mut) 80%,transparent)}
+.tl-pips i.me{background:var(--h-ok)}
+.tl-cm{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--h-blue);color:#fff;font-size:11px;font-weight:800}
+.tl-lbl{flex:none;padding:4px 8px;border-radius:8px;background:var(--row);color:var(--mut);font-size:12px;font-weight:700}
+.tl-empty{margin:6px 4px 0;padding:22px 16px;border-radius:22px;background:var(--h-card);color:var(--mut);text-align:center;font-size:calc(15px*var(--tf,1))}
+.hsw{position:relative;flex:none;width:51px;height:31px;padding:0;border:0;border-radius:16px;background:var(--row2);transition:background .25s}
+.hsw::after{content:'';position:absolute;inset:-7px -4px}
+.hsw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.hsw.in{background:var(--h-ok)}.hsw.res{background:var(--h-or)}
+.hsw.in i,.hsw.res i{transform:translateX(20px)}
+.hsw:disabled{opacity:.4}
+button.hsw:active:not(:disabled){opacity:1}
+.h-foot{margin:18px 4px 0;text-align:center;font-size:calc(12px*var(--tf,1));color:var(--mut)}
+#week>#status{margin:6px 0 0;font-size:calc(12px*var(--tf,1))}
+.sess-ov{position:fixed;inset:0;z-index:250;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);opacity:0;transition:opacity .2s}
+.sess-ov[hidden]{display:none}
+.sess-ov.show{opacity:1}
+.sess-sheet{position:relative;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 14px calc(26px + env(safe-area-inset-bottom,0px));border-radius:34px 34px 0 0;background:var(--bg);transform:translateY(48px);transition:transform .34s cubic-bezier(.2,.9,.3,1)}
+.sess-ov.show .sess-sheet{transform:none}
+.sess-bar{position:sticky;top:0;z-index:6;display:flex;justify-content:center;margin:0 -14px;padding:8px 14px 6px;background:linear-gradient(var(--bg) 72%,color-mix(in srgb,var(--bg) 0%,transparent));touch-action:none}
+.sess-grab{width:38px;height:5px;border-radius:3px;background:var(--line2)}
+.sess-x{position:absolute;top:8px;right:12px;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--row2);color:var(--mut);display:grid;place-items:center}
+.sess-x::after{content:'';position:absolute;inset:-4px}
+.sess-x svg{width:15px;height:15px}
+html.sess-open,html.sess-open body{overflow:hidden}
+.sess-sheet .card{border-radius:22px;background:var(--h-card);box-shadow:none}
+.sess-sheet .session-summary{padding-right:40px}
+.sess-sheet .actions.note-actions{grid-template-columns:1fr}
+@media (min-width:800px) and (min-height:500px){
+ .sess-ov{align-items:center;padding:24px 24px 24px calc(var(--sb) + 24px)}
+ .sess-sheet{max-width:600px;max-height:min(90dvh,920px);padding-bottom:20px;border-radius:28px}
+ #week .sess-sheet #sessionCard,#week .sess-sheet .pcard{display:block!important}
+ .sess-sheet #sessionCard .session-summary{display:block!important}
+ .sess-sheet #sessionCard>*{grid-column:auto!important;grid-row:auto!important}
+ .sess-sheet #sessionCard .sess-occ{display:none!important}
+}
+/* Ik: weergave als iconen rechtsboven */
+.me-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 2px 12px}
+.me-head .pg{margin:0}
+.me-icons{display:flex;gap:8px}
+.me-ic{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--h-card);box-shadow:var(--shadow);color:var(--ink);display:grid;place-items:center}
+.me-ic svg{width:22px;height:22px}
+.me-ic .aa{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.me-ic .aa small{font-size:12px;font-weight:800}
+.me-ic em{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.me-ic em i{width:3px;height:3px;border-radius:50%;background:color-mix(in srgb,var(--mut) 45%,transparent)}
+.me-ic em i.on{background:var(--h-blue)}
+.tl-t small b.tl-oc{display:inline;font-size:inherit;font-weight:800;color:var(--h-vol);overflow:visible}
+
+.h-pr{display:flex;align-items:center;gap:12px;min-width:0}
+.h-pr>b{font-size:calc(34px*var(--tf,1));font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-pr .h-tl{margin-top:0;min-width:0}
+.h-pr .h-none{font-size:12.5px}
+.h-card .h-eb{padding-right:20px}
+
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"><div id="bgA" class="bgi"></div><div id="bgB" class="bgi"></div><div class="bgw"></div></div>
 <div id="loginScreen" class="login-screen">
  <div class="login-card">
-  <div class="login-brand"><svg class="login-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="9" stroke="currentColor" stroke-width="2.6"/><path d="M14 8v24M20 6v28M26 8v24M8 15h24M7 22h26M10 29h20" stroke="currentColor" stroke-width="1.4"/><circle cx="32" cy="31" r="5" fill="#B9F43D" stroke="white" stroke-width="1.5"/></svg><span><span id="lbA">PADEL</span> <b id="lbB">THURSDAY</b></span></div>
+  <div class="login-brand"><svg class="pt-mark login-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F1E38"/><g transform="rotate(-35 16 15)"><rect x="10.5" y="4.5" width="11" height="14" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 18.5v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="9.5" r="1" fill="#fff"/><circle cx="18" cy="9.5" r="1" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></g><circle cx="24.5" cy="22.5" r="3.8" fill="#B9F43D"/></svg><span><span id="lbA">PADEL</span> <b id="lbB">THURSDAY</b></span></div>
   <h1>Wie ben jij?</h1><p>Tik op je foto om in te loggen.</p>
    <div id="pwFlow">
     <div id="pwStepName"><div id="pwNames" class="lg-grid"></div><p class="mut small pw-note">Voor het eerst hier? Je krijgt je persoonlijke code van Erik.</p></div>
@@ -742,13 +921,16 @@ html,body{max-width:100%;overflow-x:hidden}
  </div>
 </div>
 <div id="mainApp" class="app hidden">
- <header class="top"><div class="brand"><div class="logo"><span id="brandA">PADEL</span> <span id="brandB">THURSDAY</span></div><div class="sublogo" id="brandTag">Serieuze sport. Twijfelachtige techniek.</div></div>
+ <header class="top"><div class="brand"><svg class="pt-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F1E38"/><g transform="rotate(-35 16 15)"><rect x="10.5" y="4.5" width="11" height="14" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 18.5v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="9.5" r="1" fill="#fff"/><circle cx="18" cy="9.5" r="1" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></g><circle cx="24.5" cy="22.5" r="3.8" fill="#B9F43D"/></svg><div class="logo"><span id="brandA">PADEL</span> <span id="brandB">THURSDAY</span></div><div class="sublogo" id="brandTag">Serieuze sport. Twijfelachtige techniek.</div></div>
   <div class="top-actions" id="topActions"><button type="button" id="themeSwitch" class="theme-switch" role="switch" aria-checked="false" aria-label="Donkere modus"><span class="ts-knob"><svg class="ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ts-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></span></button></div></header>
  <div id="guestBanner" class="guest-banner" hidden><b>Gastmodus</b> · Je kunt datums, spelers en het archief bekijken. Aanmelden of wijzigen is niet mogelijk.</div>
  <main>
   <section id="week" class="view active">
+   <div id="homeTop" class="home-top"></div>
    <div class="dates" aria-label="Kies een donderdag"><button type="button" class="dtab add" id="extraAdd" aria-label="Extra sessie plannen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b class="ax">Extra</b><em>sessie</em></button><div id="sessionTabs" class="dtabs"></div></div>
    <div id="attn" class="attn" hidden></div>
+   <div id="homeBody" class="home-body"></div>
+   <div id="sessOv" class="sess-ov" hidden><div class="sess-sheet" role="dialog" aria-modal="true" aria-label="Sessie"><div class="sess-bar"><span class="sess-grab" aria-hidden="true"></span><button type="button" class="sess-x" id="sessX" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
    <div id="sessionCard" class="card scard">
     <div class="session-summary"><span id="sessionTypeBadge" class="session-type-badge">TRAINING</span><div class="session-info"><span class="session-dow">DONDERDAG</span><div id="dateTitle" class="date-title"></div><div class="time" id="timeLine"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sessionTime"></span></div></div></div>
     <button type="button" id="typeBtn" class="type-btn" aria-expanded="false" aria-controls="typePanel"><span class="tb-ic" aria-hidden="true"></span><span class="tb-t"><b>Training</b><small></small></span><svg class="tb-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -781,18 +963,19 @@ html,body{max-width:100%;overflow-x:hidden}
     <button id="matchReportBtn" class="btn tint wide" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/></svg><span>Wedstrijdverslag schrijven</span></button>
     <button id="copyMatch" class="btn wa wide" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Deel via WhatsApp</span></button>
    </div>
+   </div></div>
    <p id="status" class="status"></p>
   </section>
   <section id="view-players" class="view">
     <div id="playersHome">
      <div class="pg-head"><h1 class="pg">Spelers</h1><div class="seg" id="plTabs" role="tablist" aria-label="Spelers"><button type="button" role="tab" data-pt="mine" class="active" aria-selected="true">Ik</button><button type="button" role="tab" data-pt="team" aria-selected="false">Team</button></div></div>
-     <div id="plMine" class="dash"></div>
      <div id="plTeam" hidden><div id="playersHero" class="phero">Statistieken laden…</div>
       <div class="seg" id="plFilter" role="radiogroup" aria-label="Periode"><button type="button" data-tf="all" role="radio" class="active" aria-checked="true">Alles</button><button type="button" data-tf="month" role="radio" aria-checked="false">Deze maand</button><button type="button" data-tf="quarter" role="radio" aria-checked="false">Dit kwartaal</button></div>
       <div id="playersList" class="pl-list"></div></div>
     </div>
     <div id="playersDetail" hidden></div>
   </section>
+  <section id="view-me" class="view"><div class="me-head"><h1 class="pg">Ik</h1><div class="me-icons" id="meIcons" role="group" aria-label="Weergave"></div></div><div id="plMine" class="dash"></div></section>
   <section id="view-history" class="view">
    <h1 class="pg">Archief</h1>
    <div class="seg archive-tabs" role="tablist" aria-label="Archiefweergave"><button type="button" class="archive-tab active" data-archive="future" role="tab" aria-selected="true">Gepland</button><button type="button" class="archive-tab" data-archive="past" role="tab" aria-selected="false">Geschiedenis</button><button type="button" id="auditTab" class="archive-tab hidden" data-archive="audit" role="tab" aria-selected="false">Log</button></div>
@@ -807,9 +990,10 @@ html,body{max-width:100%;overflow-x:hidden}
  </main>
  <div id="osHost" hidden><span id="osPanel" class="os-panel hidden"><button type="button" id="osButton" disabled>Meldingen</button><small id="osStatus" role="status"></small></span><button id="osDiagnoseOpen" type="button" hidden>Controle meldingen</button></div>
  <nav class="tabbar" aria-label="Hoofdnavigatie">
-  <button type="button" class="active" data-view="week" aria-label="Week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg><span>Week</span></button>
+  <button type="button" class="active" data-view="week" aria-label="Spelen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="9" rx="6" ry="6.6" transform="rotate(-20 10 9)"/><path d="m14 15 6 6M7.5 7h.01M11 6h.01M9.5 11h.01M13 10h.01"/></svg><span>Spelen</span></button>
   <button type="button" data-view="view-players" aria-label="Spelers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.8 3.2-5.6 6.2-5.6s5.5 1.8 6.2 5.6M16 4.8a3.2 3.2 0 0 1 0 6.2M18 14.8c1.8.6 3 2.2 3.4 5"/></svg><span>Spelers</span></button>
   <button type="button" data-view="view-history" aria-label="Archief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 7.5V12l3 2"/></svg><span>Archief</span><span id="auditTodayBadge" class="audit-today-badge hidden" aria-live="polite"></span></button>
+  <button type="button" id="tabMe" data-view="view-me" aria-label="Ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg><span>Ik</span></button>
   <button type="button" id="adminTab" class="hidden" data-view="view-admin" aria-label="Beheer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></svg><span>Beheer</span></button>
  </nav>
  <button type="button" id="verBtn" class="ver-btn" hidden><span>Versie <b id="verTxt"></b></span><i class="vdot" id="verDot" hidden></i><em>Wat is nieuw</em></button>
@@ -1088,8 +1272,9 @@ async function loadSession(id){
  renderSession();void updateSessionNotes()}
 const badgeClass=(n,s)=>{const p=placesFor(s);return n===0?'zero':n<p?'low':n===p?'ready':'over'};
 async function fetchAllIn(table,cols,col,ids,order){const out=[];order=order||'id';for(let i=0;i<ids.length;i+=60){let off=0;while(true){const {data,error}=await db.from(table).select(cols).in(col,ids.slice(i,i+60)).order(order).range(off,off+999);if(error)return {data:out,error};out.push(...(data||[]));if(!data||data.length<1000)break;off+=1000}}return {data:out,error:null}}
-async function refreshSessionCounts(){sessionCounts={};sessions.forEach(s=>sessionCounts[s.id]=0);
- if(sessions.length){const {data,error}=await fetchAllIn('participants','session_id','session_id',sessions.map(s=>s.id));if(!error)(data||[]).forEach(p=>sessionCounts[p.session_id]=(sessionCounts[p.session_id]||0)+1)}renderTabs()}
+async function refreshSessionCounts(){const cnt={},ros={};sessions.forEach(s=>{cnt[s.id]=0;ros[String(s.id)]=[]});
+ if(sessions.length){const {data,error}=await fetchAllIn('participants','id,session_id,player_name,is_guest,guest_owner,created_at','session_id',sessions.map(s=>s.id));if(!error){(data||[]).forEach(p=>{cnt[p.session_id]=(cnt[p.session_id]||0)+1;const k=String(p.session_id);(ros[k]||(ros[k]=[])).push(p)});sessionRoster=ros}}
+ sessionCounts=cnt;renderTabs();homeSoon();if(sessions.length)void loadComments(sessions.map(s=>s.id)).then(()=>homeSoon())}
 function renderTabs(){
  const strip=$('#sessionTabs'),list=tabSessions();
  let items=[...strip.querySelectorAll('.dtab[data-id]')];
@@ -1269,7 +1454,7 @@ function sessionShareSnapshot(includeMatch=false){
  const occ=$('#occ').textContent;
  return {card,rows,date,type,details,includeMatch,note,by,occ,key:JSON.stringify([activeSession.id,date,type,Math.round(card.getBoundingClientRect().width),rows,details,note,by,occ])}}
 async function sessionSharePhoto(url){if(!url)return '';const c=new AbortController(),t=setTimeout(()=>c.abort(),3500);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)return '';const b=await r.blob();if(!b.type.startsWith('image/'))return '';return await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>res('');f.readAsDataURL(b)})}catch{return ''}finally{clearTimeout(t)}}
-async function makeSessionShareFile(snap){
+async function makeSessionShareFileV1(snap){
  if(typeof window.html2canvas!=='function')throw new Error('Afbeeldingsmodule niet geladen');
  const {card,rows,date,type,details,note,by,occ}=snap,photos=await Promise.all(rows.map(r=>sessionSharePhoto(r.photo)));
  const canvas=await window.html2canvas(card,{scale:2,backgroundColor:null,logging:false,onclone:async(doc,clone)=>{doc.documentElement.removeAttribute('data-ts');
@@ -1374,7 +1559,7 @@ async function createExtra(b){
   if(error&&isMissing(error))toast((payload.court||payload.format)?'Eerst baan_en_enkelspel.sql uitvoeren':'Eerst extra_sessies.sql uitvoeren','Daarna kun je dit plannen.');
   else if(error&&(error.code==='23505'||/duplicate|unique/i.test(error.message||'')))toast('Op deze datum bestaat al een sessie','Voer extra_sessies.sql uit, dan mogen er meerdere per dag.');
   else toast('Plannen mislukt',quip('error'));return}
- closeSheet();sessions=await loadSessions();if(!sessions.some(x=>String(x.id)===String(data.id)))sessions=sortSessions([...sessions,data]);await refreshSessionCounts();await loadSession(data.id);toast('Extra sessie gepland',quip('extra_new'))}
+ closeSheet();sessions=await loadSessions();if(!sessions.some(x=>String(x.id)===String(data.id)))sessions=sortSessions([...sessions,data]);await refreshSessionCounts();await loadSession(data.id);toast('Extra sessie gepland',quip('extra_new'));homeFlashTo(String(data.id))}
 const canCancelExtra=s=>!!s&&!!s.is_extra&&!isGuest&&(isAdmin||String(s.session_date)>=today());
 function renderSessActs(s){
  const btn=$('#extraAct'),row=$('#extraRow');if(!btn||!row)return;const can=canCancelExtra(s);btn.hidden=!can;row.classList.toggle('has-act',can);if(!can)return;
@@ -1550,7 +1735,7 @@ function unifiedOpen(name){
  const on=$('#chips .on');if(on)requestAnimationFrame(()=>on.scrollIntoView({block:'nearest',inline:'center'}));window.scrollTo({top:0,behavior:'smooth'})}
 $('#playersHero').addEventListener('click',e=>{const k=e.target.closest('[data-info]');if(k)showInfo(k.dataset.info);if(e.target.id==='retryCredits'){e.target.disabled=true;unifiedLoadCredits(true).then(unifiedRender)}});
 $('#playersList').addEventListener('click',e=>{const b=e.target.closest('[data-player]');if(b)unifiedOpen(b.dataset.player)});
-async function loadUnifiedPlayers(){$('#playersDetail').hidden=true;$('#playersHome').hidden=false;if(!window.__plInit){plTab=meName()?'mine':'team';window.__plInit=true}syncPlTabs();await Promise.all([loadLeaderboard(),unifiedLoadCredits(),pcLoad()]);unifiedRender()}
+async function loadUnifiedPlayers(){$('#playersDetail').hidden=true;$('#playersHome').hidden=false;if(!window.__plInit){plTab='team';window.__plInit=true}syncPlTabs();await Promise.all([loadLeaderboard(),unifiedLoadCredits(),pcLoad()]);unifiedRender()}
 
 /* ---------- Archief ---------- */
 let historyRecords=[],archiveMode='future';
@@ -1596,7 +1781,7 @@ $('#historyFilter').onchange=renderHistory;$('#historySearch').oninput=renderHis
 async function openAdminSession(id){
  if(isGuest)return;let s=sessions.find(x=>x.id==id);if(!s){const r=await db.from('sessions').select('*').eq('id',id).single();s=r.data;if(s)sessions.push(s)}
  if(!s||(!isAdmin&&String(s.session_date)<today()))return;
- showView('week');await loadSession(id);window.scrollTo({top:0,behavior:'smooth'});
+ showView('week');await loadSession(id);openSessUI();window.scrollTo({top:0,behavior:'smooth'});
  if(isAdmin)toast('Adminmodus: oude sessie geopend','Voorzichtig, dit is historisch bewijsmateriaal.');else toast('Sessie geopend','Vul de stand in; tot middernacht kan dat nog.')}
 /* Elke minuut: is er een sessie gespeeld? Dan verdwijnt hij uit de agenda en staat hij in Geschiedenis */
 let archiveSig=-1;
@@ -1651,8 +1836,8 @@ function adminShell(title,html){
 function renderAdmin(){
  const root=$('#adminBody');if(!isAdmin){root.innerHTML='';return}
  if(!adminView&&wideMQ.matches)adminView='sessies';
- if(!adminView){root.innerHTML=`<div class="a-head"><h2>Beheer</h2><p class="mut">Hier bepaal je de inhoud en invulling van de app.</p></div>${extReady?'':sqlNote()}<div class="agroup">${A_HOME.map(([k,t,s,ic])=>`<button type="button" class="arow" data-view="${k}"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${s}</small></span>${ICON.chev}</button>`).join('')}</div>`;
-  root.onclick=e=>{const b=e.target.closest('[data-view]');if(b){adminView=b.dataset.view;renderAdmin()}};return}
+ if(!adminView){root.innerHTML=`<div class="a-head"><button type="button" class="back" id="aHomeBack">${ICON.back}Ik</button><h2>Beheer</h2><p class="mut">Hier bepaal je de inhoud en invulling van de app.</p></div>${extReady?'':sqlNote()}<div class="agroup">${A_HOME.map(([k,t,s,ic])=>`<button type="button" class="arow" data-view="${k}"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${s}</small></span>${ICON.chev}</button>`).join('')}</div>`;
+  root.onclick=e=>{if(e.target.closest('#aHomeBack')){showView('view-me');void loadMe();return}const b=e.target.closest('[data-view]');if(b){adminView=b.dataset.view;renderAdmin()}};return}
  root.onclick=null;({sessies:adminSessies,spelers:adminSpelers,credits:adminCredits,aanmeldingen:adminAanmeldingen,teksten:adminTeksten,meldingen:adminMeldingen,uiterlijk:adminUiterlijk,instellingen:adminInstellingen,backup:adminBackup,telefoons:adminTelefoons})[adminView]()}
 const isMissing=e=>e&&(['PGRST204','42703','PGRST205','42P01'].includes(e.code)||/column|relation|schema cache/i.test(e.message||''));
 /* Sessies */
@@ -1800,7 +1985,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='1.4.0';
+const APP_VERSION='2.0.2';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2180,6 +2365,18 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.0.2',date:'2026-12-19',title:'Nieuwe WhatsApp-kaart en slimmer Gepland',items:{
+  nieuw:['De sessiekaart voor WhatsApp heeft het nieuwe 2.0-ontwerp: donker, met logo, VOL-label, bezetting en spelers met hun winstpercentage.'],
+  verbeterd:['Bij Gepland staat het aantal net zo groot als je credits, met de datums ernaast.','Het filter heet nu Mijn sessies.'],
+  opgelost:[]}},
+ {v:'2.0.1',date:'2026-12-19',title:'Rustiger startscherm en volle sessies in één oogopslag',items:{
+  nieuw:['Een volle sessie krijgt een paars label VOL achter de naam.','Gepland toont je komende sessies als kleine tijdlijn.','Weergave en tekstgrootte zitten als twee iconen rechtsboven op Ik.'],
+  verbeterd:['De begroeting staat op één regel en alles schuift wat omhoog.','Het eurobedrag bij de credits is weg.','Op de iPhone staat de bovenkant iets lager, zodat niets onder de statusbalk verdwijnt.'],
+  opgelost:[]}},
+ {v:'2.0.0',date:'2026-12-19',title:'De grote update: Padel Thursday 2.0',items:{
+  nieuw:['Een nieuw startscherm met alle komende weken onder elkaar. Per week zet je met één schakelaar jezelf aan of uit. Groen is meedoen, oranje is reserve.','Bovenaan staat je volgende potje, met een aftelling en met wie je speelt.','Je credits als infographic: wat je hebt gespeeld, wat gepland staat en wat je over hebt. Tik erop en je ziet de lijst.','Een tip als jij een week vol kunt maken.','Tik op een week en alles staat in één scherm: spelers, bank, Training of Match, opmerkingen, Match & stand, gast en WhatsApp.','Een eigen tab Ik met je profiel, vakantie en instellingen. De beheerder vindt daar ook Beheer.','Een vernieuwd logo.'],
+  verbeterd:['Een extra sessie plan je met de knop naast de maand, rechts boven de lijst.','Meldingen in de app verschijnen bovenaan, zoals op de iPhone.','Het versienummer staat klein onder het menu. Tik erop voor Wat is nieuw.'],
+  opgelost:[]}},
  {v:'1.4.0',date:'2026-12-18',title:'Duidelijkere Training-knop en opmerkingen voor iedereen',items:{
   nieuw:['Iedereen met een eigen account kan nu opmerkingen plaatsen, onder zijn eigen naam. Er kunnen er meerdere per sessie zijn.','Onder de lijst staat een rij Opmerkingen. Zijn er opmerkingen, dan staat er een blauw getal bij. Zijn er geen, dan staat er niets. Tik op de rij om ze te lezen of er zelf een te plaatsen.','Je kunt je eigen opmerking verwijderen. De beheerder kan alle opmerkingen verwijderen.'],
   verbeterd:['Het soort sessie (Training of Match) is nu een duidelijke knop onder de datum, met een tekst die zegt wat er gebeurt als je tikt.','Een opmerking mag 140 tekens zijn (was 80).','De app laadt sneller: de achtergrondfoto\'s staan niet meer in de pagina zelf.'],
@@ -2263,7 +2460,7 @@ const themeMode=()=>{try{const t=localStorage.getItem('padel_theme');return t===
 function setThemeMode(m){try{if(m==='auto')localStorage.removeItem('padel_theme');else localStorage.setItem('padel_theme',m)}catch{}
  const dark=m==='dark'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(window.__applyTheme)window.__applyTheme(dark?'dark':'light',false)}
 function syncPlTabs(){const named=!!meName();$$('#plTabs [data-pt]').forEach(x=>{const on=x.dataset.pt===plTab;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});
- const m=$('#plTabs [data-pt="mine"]');if(m)m.textContent=named?'Ik':'Instellingen';$('#plMine').hidden=plTab!=='mine';$('#plTeam').hidden=plTab!=='team'}
+ const m=$('#plTabs [data-pt="mine"]');if(m)m.textContent=named?'Ik':'Instellingen';$('#plMine').hidden=false;$('#plTeam').hidden=false}
 const PRIVACY_TXT=`<p>De app bewaart namen, aanmeldingen, scores, opmerkingen en profielfoto's van de groep in een Supabase-database.</p><p>Als je een eigen account maakt, bewaart de app je e-mailadres en een wachtwoord (versleuteld bij Supabase). Je e-mailadres is alleen zichtbaar voor de beheerder en wordt alleen gebruikt als je een nieuw wachtwoord aanvraagt. De beheerder bewaart ook je mobiele nummer, om je persoonlijke code te kunnen sturen.</p><p>Je vakantie is zichtbaar voor de groep, zodat iedereen weet wie er niet is.</p><p>Meldingen lopen via OneSignal en gaan alleen naar toestellen waarop je ze zelf hebt aangezet. De app laadt hulpbibliotheken van jsDelivr en OneSignal.</p><p>Vragen of iets laten verwijderen? Vraag het de beheerder.</p>`;
 function renderMine(force){
  const root=$('#plMine');if(!root)return;const ae=document.activeElement;
@@ -2285,12 +2482,10 @@ function renderMine(force){
  const vac=canEdit?`<section class="dx-card"><h3>${SVGX.umb}Vakantie</h3><p class="dx-sub">Geef door wanneer je er niet bent. De groep ziet het bij de sessies.</p><div id="dxVacList">${mine.length?mine.map(a=>`<div class="dx-vac">${SVGX.umb}<span>${esc(dLong(a.start_date))} t/m ${esc(dLong(a.end_date))}</span><button type="button" data-vdel="${esc(a.id)}" aria-label="Vakantie verwijderen">${ICON.trash}</button></div>`).join(''):'<p class="dx-st">Je hebt geen vakantie doorgegeven.</p>'}</div><div class="dx-dates"><label>Van<input class="fld" type="date" id="dxVacA" min="${t}"></label><label>Tot en met<input class="fld" type="date" id="dxVacB" min="${t}"></label></div><button type="button" class="btn primary wide" data-act="vacadd">Vakantie toevoegen</button></section>`:'';
  const about=canEdit?`<section class="dx-card"><h3>Over mij</h3><p class="dx-sub">Een stukje over jezelf, zichtbaar voor de groep.</p><form id="dxBioForm"><textarea class="fld" id="dxBio" maxlength="${profileBioLimit}" aria-label="Over mij" placeholder="Vertel iets over jezelf, bijvoorbeeld je beste slag."></textarea><div class="dx-st" id="dxBioSt"></div><button type="submit" class="btn primary wide">Opslaan</button></form></section>`:'';
  const sets=`<section class="dx-card"><h3>Instellingen</h3>
-  <div class="dx-row dx-stack"><span class="t"><b>Weergave</b><small>Automatisch volgt je telefoon of computer</small></span>${seg('th',mode,[['auto','Automatisch'],['light','Licht'],['dark','Donker']])}</div>
-  <div class="dx-row dx-stack"><span class="t"><b>Tekstgrootte</b><small>Alleen op dit toestel</small></span>${seg('ts',ts,[['n','Normaal'],['l','Groot'],['xl','Extra groot']])}</div>
   <div class="dx-row"><span class="t"><b>Meldingen</b><small id="dxOsSt">${esc($('#osStatus').textContent||'Zet meldingen aan om op de hoogte te blijven.')}</small></span><button type="button" class="btn small" data-act="os" id="dxOsBtn" ${$('#osButton').disabled?'disabled':''}>${esc($('#osButton').textContent||'Meldingen')}</button></div>
   ${currentPlayer?`<details id="dxPwBox"><summary>Wachtwoord wijzigen</summary><div class="in"><label class="lbl" for="cwA">Nieuw wachtwoord (minstens 8 tekens)</label><div class="pw-wrap"><input id="cwA" class="fld" type="password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="cwA" aria-label="Wachtwoord tonen">Toon</button></div><label class="lbl" for="cwB">Nog een keer</label><input id="cwB" class="fld" type="password" autocomplete="new-password"><button type="button" class="btn primary wide" data-act="pw">Wachtwoord opslaan</button><p class="dx-st">Je e-mailadres wijzigen? Vraag Erik om een nieuwe code.</p></div></details>`:''}
  </section>`;
- const app=`<section class="dx-card"><h3>App</h3>
+ const app=(isAdmin?`<section class="dx-card"><h3>${SVGX.gear}Beheer</h3><div class="dx-row"><span class="t"><b>Beheer</b><small>Sessies, spelers, credits, codes en back-up</small></span><button type="button" class="btn small primary" data-act="beheer">Openen</button></div></section>`:'')+`<section class="dx-card"><h3>App</h3>
   <div class="dx-row"><span class="t"><b>Wat is nieuw</b><small>Versie ${esc(APP_VERSION)}</small></span>${unseen?'<span class="dx-chip">Nieuw</span>':''}<button type="button" class="btn small" data-act="rel">Bekijken</button></div>
   <details><summary>Privacy</summary><div class="in">${PRIVACY_TXT}</div></details>
   ${isAdmin?'<div class="dx-row"><span class="t"><b>Controle meldingen</b><small>Is dit toestel geregistreerd?</small></span><button type="button" class="btn small" data-act="diag">Open</button></div>':''}
@@ -2318,6 +2513,7 @@ $('#plMine').addEventListener('click',async e=>{
   if(error)return toast(/different|same/i.test(error.message)?'Kies een ander wachtwoord':'Wijzigen mislukt',/different|same/i.test(error.message)?'Het moet anders zijn dan je oude.':quip('error'));
   root.querySelector('#cwA').value='';root.querySelector('#cwB').value='';toast('Wachtwoord gewijzigd','Gebruik het voortaan om in te loggen.');return}
  if(act==='os'){$('#osButton').click();setTimeout(()=>{const s=$('#dxOsSt'),b=$('#dxOsBtn');if(s)s.textContent=$('#osStatus').textContent;if(b)b.textContent=$('#osButton').textContent},1200);return}
+ if(act==='beheer'){adminView=null;showView('view-admin');renderAdmin();return}
  if(act==='rel'){openReleases();return}
  if(act==='diag'){openOsDiag();return}
  if(act==='out')signOut()});
@@ -2342,7 +2538,7 @@ function unifiedRender(){
   return `<button class="tm-card" type="button" data-player="${esc(n)}"><span class="tm-rk">${i+1}</span><span class="av">${pcPhoto(n)}</span><span class="tm-n"><strong>${esc(n)}${playerRows.find(p=>p.name===n)?.active===false?' <em>(inactief)</em>':''}${n===me?' <em>\u00B7 jij</em>':''}</strong><small>${x.sessions} sessies \u00B7 ${x.guests} gasten${vac?' \u00B7 op vakantie':''}</small></span><span class="tm-cr${ready&&left<0?' neg':''}"><b>${ready?left:'\u2013'}</b><small>credits</small></span><span class="tm-m"><span><b>${x.wins}</b><small>Matches</small></span><span><b>${x.sets}</b><small>Sets</small></span><span><b>${x.games}</b><small>Games</small></span><span><b>${w}%</b><small>Winrate</small></span></span>${ready?`<span class="tm-bar track thin"><i style="width:${bar}%"></i></span>`:''}</button>`}).join('');
  renderMine()}
 
-(function(){const tb=document.querySelector('.tabbar button[data-view="view-players"]');if(tb&&!document.getElementById('tabDot')){const i=document.createElement('i');i.className='tdot';i.id='tabDot';i.hidden=true;tb.appendChild(i)}})();
+(function(){const tb=document.querySelector('.tabbar button[data-view="view-me"]');if(tb&&!document.getElementById('tabDot')){const i=document.createElement('i');i.className='tdot';i.id='tabDot';i.hidden=true;tb.appendChild(i)}})();
 $('#verBtn').addEventListener('click',()=>openReleases());
 
 /* ---------- Beheer: accounts en persoonlijke codes ---------- */
@@ -2390,9 +2586,9 @@ async function adminTelefoons(){
     closeSheet();toast('Nummer opgeslagen');adminTelefoons()}})}}
 
 /* ---------- Navigatie, realtime en opstarten ---------- */
-function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.tabbar button').forEach(b=>{const on=b.dataset.view===id;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});window.scrollTo({top:0})}
+function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.tabbar button').forEach(b=>{const on=b.dataset.view===id||(id==='view-admin'&&b.dataset.view==='view-me');b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});window.scrollTo({top:0})}
 $$('.tabbar button').forEach(b=>b.onclick=()=>{const id=b.dataset.view;showView(id);
- if(id==='view-players')loadUnifiedPlayers();if(id==='view-history'){if(archiveMode==='audit'&&isAdmin){renderHistory();loadAudit(true)}else loadHistory()}if(id==='view-admin'){adminView=null;renderAdmin()}});
+ if(id==='view-players')loadUnifiedPlayers();if(id==='view-history'){if(archiveMode==='audit'&&isAdmin){renderHistory();loadAudit(true)}else loadHistory()}if(id==='view-admin'){adminView=null;renderAdmin()}if(id==='view-me')void loadMe();if(id==='week')homeSoon()});
 let realtimeTimer=null,realtimeSince=0,realtimeCounts=false;
 function scheduleRealtimeReload(counts){
  if(counts)realtimeCounts=true;if(!realtimeTimer)realtimeSince=Date.now();clearTimeout(realtimeTimer);
@@ -2402,7 +2598,7 @@ function subscribe(){db.channel('padel-live').on('postgres_changes',{event:'*',s
 async function startApp(){
  try{await ensureSessions();archiveSig=sessions.filter(isArchived).length;await refreshSessionCounts();
   const want=new URLSearchParams(location.search).get('session_date'),pick=sessions.find(x=>x.session_date===want)||nextOpenSession();
-  await loadSession(pick.id);void pcLoadPhotos().then(()=>{if(activeSession)renderList();updateMe()});await loadLeaderboard();
+  await loadSession(pick.id);if(want&&pick.session_date===want)openSessUI();void pcLoadPhotos().then(()=>{if(activeSession)renderList();updateMe()});await loadLeaderboard();homeSoon();
   if(!appStarted){subscribe();appStarted=true}
   $('#status').textContent=isGuest?'Live verbonden · Gastmodus (alleen lezen)':isAdmin?'Live verbonden · Adminmodus':(currentPlayer?'Live verbonden · '+currentPlayer:'Live verbonden · Groepsaccount')}
  catch(e){console.error(e);$('#status').textContent='Verbinding mislukt. Controleer Supabase Auth, tabellen en RLS.';toast('De database geeft niet thuis',quip('error'))}}
@@ -2452,6 +2648,7 @@ async function refreshAll(){
   if(v==='view-players'){if(!$('#playersDetail').hidden){await Promise.all([unifiedLoadCredits(true),pcLoad()]);unifiedOpen(pcSelected)}else await loadUnifiedPlayers()}
   else if(v==='view-history'){if(archiveMode==='audit'&&isAdmin){renderHistory();await loadAudit(true)}else await loadHistory()}
   else if(v==='view-admin'){renderAdmin()}
+  else if(v==='view-me'){await loadMe()}
   void refreshAuditToday();toast('Ververst','Alles is weer up-to-date.')}
  catch(e){console.warn('Verversen:',e);toast('Verversen mislukt',quip('error'))}}
 (function(){
@@ -2460,7 +2657,7 @@ async function refreshAll(){
  const apply=(v,anim)=>{const tr=anim?'transform .28s cubic-bezier(.2,.9,.3,1)':'none';els().forEach(e=>{e.style.transition=tr;e.style.transform=v?'translateY('+v+'px)':''});
   ptr.style.transition=anim?'transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s':'none';ptr.style.opacity=String(Math.min(1,v/30));ptr.style.transform='translateY('+(Math.min(v,TH+10)-44)+'px)'};
  addEventListener('touchstart',e=>{on=false;locked=false;
-  if(refreshBusy||!currentUser||e.touches.length!==1||window.scrollY>0||$('#mainApp').classList.contains('hidden')||document.getElementById('sheetOv'))return;
+  if(refreshBusy||!currentUser||e.touches.length!==1||window.scrollY>0||$('#mainApp').classList.contains('hidden')||document.getElementById('sheetOv')||!document.getElementById('sessOv').hidden)return;
   if(e.target.closest&&e.target.closest('input,textarea,select,.dtabs,.court,.chips'))return;
   y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0;on=true},{passive:true});
  addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;
@@ -2479,6 +2676,174 @@ async function refreshAll(){
  function apply(t,save){root.setAttribute('data-theme',t);b.setAttribute('aria-checked',String(t==='dark'));b.setAttribute('aria-label',t==='dark'?'Donkere modus uitzetten':'Donkere modus aanzetten');const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0A0C10':'#F2F3F7');if(save){try{localStorage.setItem('padel_theme',t)}catch{}}}
  window.__applyTheme=apply;apply(root.getAttribute('data-theme')==='dark'?'dark':'light',false);b.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark',true));
    try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{try{if(localStorage.getItem('padel_theme'))return}catch{}apply(e.matches?'dark':'light',false)})}catch{}})();
+
+
+/* ====================== Padel Thursday 2.0 · startscherm ====================== */
+const PT_MARK='<svg class="pt-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F1E38"/><g transform="rotate(-35 16 15)"><rect x="10.5" y="4.5" width="11" height="14" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 18.5v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="9.5" r="1" fill="#fff"/><circle cx="18" cy="9.5" r="1" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></g><circle cx="24.5" cy="22.5" r="3.8" fill="#B9F43D"/></svg>';
+let sessionRoster={},homeFilter='all',homeT=null,homePending={};
+const H_IC={go:'<svg class="h-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+ light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+ dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+const hDow=d=>new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','').toUpperCase();
+const hDay=d=>+String(d).slice(8,10);
+const hMonth=d=>new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{month:'long',year:String(d).slice(0,4)!==today().slice(0,4)?'numeric':undefined});
+const hTime=s=>String(s.time_label||settings.time_label||'').split(/\s*[–-]\s*/)[0].replace(/\s*uur$/,'');
+const hGreet=()=>{const h=new Date().getHours();return h<6?'Goedenacht':h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond'};
+const hDays=d=>Math.round((new Date(d+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
+function hRoster(s){const r=(sessionRoster[String(s.id)]||[]).slice().sort(byCreated);return r}
+function hState(s){const me=meName(),r=hRoster(s),places=placesFor(s);if(!me)return '';const i=r.findIndex(p=>p.player_name===me&&!p.is_guest);return i<0?'':i<places?'in':'res'}
+function hAv(p){const g=p.is_guest,n=p.player_name;return `<span class="av${g?' h-g':''}">${g?esc(pcInitials(n)):pcPhoto(n)}</span>`}
+function homeSoon(){clearTimeout(homeT);homeT=setTimeout(()=>{try{renderHome()}catch(e){console.warn('home',e)}},60)}
+function homeUpcoming(){return tabSessions().filter(s=>!isArchived(s))}
+function renderHome(){
+ const top=$('#homeTop'),body=$('#homeBody');if(!top||!body||!currentUser)return;
+ const me=meName(),up=homeUpcoming(),mine=up.filter(s=>!s.cancelled&&hState(s));
+ const nowD=new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+ /* hero: volgende sessie waar ik bij ben, anders de eerstvolgende */
+ const nx=mine[0]||up.find(s=>!s.cancelled);let hero='';
+ if(nx){const r=hRoster(nx),pl=placesFor(nx),d=hDays(nx.session_date),st=hState(nx),court=courtFor(nx);
+  const names=r.slice(0,pl).map(p=>p.player_name).filter(n=>n!==me),who=st?(names.length?'Met '+names.join(', '):'Nog niemand anders'):`${Math.min(r.length,pl)}/${pl} aangemeld`;
+  hero=`<button type="button" class="h-hero" data-open="${esc(nx.id)}"><span class="h-hl"><i>${st==='in'?'JIJ SPEELT':st==='res'?'JIJ STAAT RESERVE':'VOLGENDE SESSIE'}</i><b>${esc(new Date(nx.session_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</b><small>${esc(hTime(nx))}${court?' · Baan '+court:''}${nx.session_type==='match'?' · Match':''}</small><span class="h-stack">${r.slice(0,pl).map(hAv).join('')}<em>${esc(who)}</em></span></span><span class="h-cd">${d<=0?'<b class="w">Vandaag</b>':d===1?'<b class="w">Morgen</b>':`<b>${d}</b><small>dagen</small>`}</span></button>`}
+ else hero=`<div class="h-hero empty"><span class="h-hl"><i>VOLGENDE SESSIE</i><b>Nog niets gepland</b><small>Plan een extra sessie met de knop bij de maand.</small></span></div>`;
+ /* nudge: jij maakt een sessie vol */
+ let nudge='';if(me&&!isGuest){const t=up.find(s=>!s.cancelled&&!hState(s)&&hDays(s.session_date)<=21&&hRoster(s).length===placesFor(s)-1);
+  if(t)nudge=`<div class="h-nudge"><span class="h-nf" aria-hidden="true">🎾</span><span class="h-nt"><b>Jij maakt ${esc(dShort(t.session_date))} vol</b><small>Nog 1 plek vrij</small></span><button type="button" data-tog="${esc(t.id)}">Doe mee</button></div>`}
+ /* credits infographic */
+ let cr='<div class="h-card h-sk">Credits laden…</div>';
+ if(me&&unifiedCreditsState==='ready'){const v=unifiedCredits?.[me]||{past:0,future:0},start=startFor(me)+(creditAdj[me]||0),left=start-v.past-v.future,tot=Math.max(start,v.past+v.future,1);
+  const bl=[];for(let i=0;i<tot;i++)bl.push(i<v.past?'u':i<v.past+v.future?(i<start?'p':'x'):'l');
+  cr=`<button type="button" class="h-card" data-log="credits" aria-label="Credits: ${left} over. Bekijk de lijst"><span class="h-eb">Credits</span><span class="h-num"><b class="${left<0?'neg':''}">${left}</b><span>van ${start} over</span></span><span class="h-blocks" aria-hidden="true">${bl.map(c=>`<i class="${c}"></i>`).join('')}</span><span class="h-leg"><span><i class="u"></i>${v.past} gespeeld</span><span><i class="p"></i>${v.future} gepland</span><span><i class="l"></i>${Math.max(0,left)} vrij</span></span>${H_IC.go}</button>`}
+ else if(!me)cr='';
+ /* gepland: tijdlijn (optie C) */
+ let pl='';if(me){const list=mine,more=list.length-3;
+  pl=`<button type="button" class="h-card" data-log="planned" aria-label="Gepland: ${list.length}. Bekijk de lijst"><span class="h-eb">Gepland</span><span class="h-pr"><b>${list.length}</b>${list.length?`<span class="h-tl">${list.slice(0,3).map(s=>`<span><i></i>${esc(dShort(s.session_date))}</span>`).join('')}</span>`:'<span class="h-none">Niets gepland</span>'}</span>${more>0?`<span class="h-more">+${more} meer</span>`:''}${H_IC.go}</button>`}
+ top.innerHTML=`<div class="h-top"><div class="h-brand">${PT_MARK}<span class="pt-word">PADEL <b>THURSDAY</b></span><span class="h-live${navigator.onLine?'':' off'}"><i></i>${navigator.onLine?'Live':'Offline'}</span></div><button type="button" class="h-me" data-me aria-label="Ik">${me?`<span class="av">${pcPhoto(me)}</span>`:ICON.person}</button></div>
+ <p class="h-date">${esc(nowD)}</p><h1 class="h-hi">${esc(hGreet())}${me?' '+esc(me):''}</h1>${hero}${nudge}${cr||pl?`<div class="h-stats">${cr}${pl}</div>`:''}`;
+ /* tijdlijn */
+ const list=homeFilter==='mine'?up.filter(s=>hState(s)):up;let html=`<div class="h-seg" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="${homeFilter==='all'}">Alle sessies</button><button type="button" data-f="mine" aria-pressed="${homeFilter==='mine'}">Mijn sessies</button></div>`;
+ let curM=null,first=true;
+ const add=`<button type="button" class="xadd" data-xadd aria-label="Extra sessie plannen">${H_IC.plus}Extra sessie</button>`;
+ if(!list.length)html+=`<div class="tl-mh"><h2>${esc(hMonth(today()))}</h2>${isGuest?'':add}</div><div class="tl-empty">${homeFilter==='mine'?'Je staat nog nergens op. Zet een schakelaar aan.':'Geen sessies gepland.'}</div>`;
+ list.forEach((s,i)=>{const m=String(s.session_date).slice(0,7);
+  if(m!==curM){if(curM)html+='</div>';html+=`<div class="tl-mh"><h2>${esc(hMonth(s.session_date))}</h2>${first&&!isGuest?add:''}</div><div class="tl-g">`;curM=m;first=false}
+  const r=hRoster(s),places=placesFor(s),n=r.length,st=homePending[s.id]??hState(s),full=n>=places,bank=Math.max(0,n-places),open=Math.max(0,places-n),cm=cmList(s.id).length;
+  const kind=s.is_extra?'Extra':s.session_type==='match'?'Match':'Training';
+  const occ=s.cancelled?'Afgelast':full?`<b class="tl-oc">${places}/${places}${bank?` · +${bank} bank`:''}</b>`:`${n}/${places} · nog ${open} ${open===1?'plek':'plekken'}`;
+  const pips=`<span class="tl-pips" aria-hidden="true">${Array.from({length:places},(_,k)=>`<i class="${k<n?(r[k]&&r[k].player_name===me&&!r[k].is_guest?'me':'on'):''}"></i>`).join('')}</span>`;
+  const ctl=s.cancelled?'<span class="tl-lbl">Afgelast</span>':`<button type="button" class="hsw ${st}" role="switch" aria-checked="${!!st}" data-tog="${esc(s.id)}" aria-label="${st?'Afmelden':'Aanmelden'} ${esc(dShort(s.session_date))}" ${isGuest||!me||homePending[s.id]!==undefined?'disabled':''}><i></i></button>`;
+  html+=`<div class="tl-r ${st}${s.is_extra?' ex':''}${st?'':' out'}${s.cancelled?' cx':''}" data-row="${esc(s.id)}"><button type="button" class="tl-m" data-open="${esc(s.id)}"><span class="tl-d"><i>${esc(hDow(s.session_date))}</i><b>${hDay(s.session_date)}</b></span><span class="tl-t"><b>${s.is_extra?'<span class="tl-xt">Extra</span>':''}${s.is_extra?'Sessie':esc(kind)}${full&&!s.cancelled?'<span class="tl-vol">VOL</span>':''}</b><small>${esc(hTime(s))} · ${pips}${occ}${cm?` <span class="tl-cm" aria-label="${cm} opmerkingen">${cm}</span>`:''}</small></span></button>${ctl}</div>`});
+ if(curM)html+='</div>';
+ html+=`<p class="h-foot">${st0()}</p>`;
+ body.innerHTML=html}
+function st0(){const me=meName();if(!me)return '';const n=homeUpcoming().filter(s=>!s.cancelled&&hState(s)==='in').length;return n?`Je speelt nog ${n} keer dit seizoen`:''}
+async function homeToggle(id){
+ const me=meName();if(!me){toast('Kies eerst wie je bent','Log in met je eigen account.');return}
+ const s=sessions.find(x=>String(x.id)===String(id));if(!s)return;
+ const was=hState(s);homePending[s.id]=was?'':(hRoster(s).length>=placesFor(s)?'res':'in');renderHome();
+ try{if(activeSession?.id!==s.id)await loadSession(s.id);await togglePlayer(me)}catch(e){console.warn(e)}
+ finally{delete homePending[s.id];await refreshSessionCounts().catch(()=>{});homeSoon()}}
+function homeFlashTo(id){setTimeout(()=>{renderHome();const r=document.querySelector(`#homeBody [data-row="${CSS.escape(id)}"]`);if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),2300)}},250)}
+function openSessUI(){const o=$('#sessOv');if(!o||!o.hidden)return;o.hidden=false;document.documentElement.classList.add('sess-open');requestAnimationFrame(()=>o.classList.add('show'));o.querySelector('.sess-sheet').scrollTop=0}
+function closeSessUI(){const o=$('#sessOv');if(!o||o.hidden)return;o.classList.remove('show');document.documentElement.classList.remove('sess-open');setTimeout(()=>{o.hidden=true;homeSoon()},220)}
+(function(){
+ const top=$('#homeTop'),body=$('#homeBody'),ov=$('#sessOv');
+ const click=async e=>{const t=e.target;
+  const tg=t.closest('[data-tog]');if(tg){e.preventDefault();if(!tg.disabled)homeToggle(tg.dataset.tog);return}
+  const op=t.closest('[data-open]');if(op){await loadSession(op.dataset.open);openSessUI();return}
+  const lg=t.closest('[data-log]');if(lg){openLog(lg.dataset.log,meName());return}
+  if(t.closest('[data-xadd]')){openExtraSheet();return}
+  if(t.closest('[data-me]')){showView('view-me');void loadMe();return}
+  const f=t.closest('[data-f]');if(f){homeFilter=f.dataset.f;renderHome()}};
+ top&&top.addEventListener('click',click);body&&body.addEventListener('click',click);
+ if(ov){$('#sessX').addEventListener('click',closeSessUI);ov.addEventListener('click',e=>{if(e.target===ov)closeSessUI()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden&&!document.getElementById('sheetOv'))closeSessUI()});
+  const bar=ov.querySelector('.sess-bar'),sh=ov.querySelector('.sess-sheet');let y0=null,dy=0;
+  bar.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},{passive:true});
+  bar.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translateY(${dy}px)`},{passive:true});
+  bar.addEventListener('touchend',()=>{sh.style.transition='';sh.style.transform='';if(dy>90)closeSessUI();y0=null})}
+ addEventListener('online',homeSoon);addEventListener('offline',homeSoon);
+ setInterval(()=>{if($('#week')?.classList.contains('active')&&!document.hidden)homeSoon()},60000);
+})();
+/* Ik: weergave-iconen rechtsboven */
+const TH_NEXT={auto:'light',light:'dark',dark:'auto'},TH_LBL={auto:'Automatisch',light:'Licht',dark:'Donker'},TS_NEXT={n:'l',l:'xl',xl:'n'},TS_LBL={n:'Normaal',l:'Groot',xl:'Extra groot'};
+function renderMeIcons(){const r=$('#meIcons');if(!r)return;const m=themeMode(),ts=document.documentElement.getAttribute('data-ts')||'n',dots=(k,o)=>`<em aria-hidden="true">${o.map(x=>`<i class="${x===k?'on':''}"></i>`).join('')}</em>`;
+ r.innerHTML=`<button type="button" class="me-ic" data-ic="th" aria-label="Weergave: ${TH_LBL[m]}. Tik om te wisselen" title="Weergave: ${TH_LBL[m]}">${H_IC[m]}${dots(m,['auto','light','dark'])}</button><button type="button" class="me-ic" data-ic="ts" aria-label="Tekstgrootte: ${TS_LBL[ts]}. Tik om te wisselen" title="Tekstgrootte: ${TS_LBL[ts]}"><span class="aa">A<small>a</small></span>${dots(ts,['n','l','xl'])}</button>`}
+$('#meIcons')?.addEventListener('click',e=>{const b=e.target.closest('[data-ic]');if(!b)return;
+ if(b.dataset.ic==='th'){const n=TH_NEXT[themeMode()];setThemeMode(n);toast('Weergave: '+TH_LBL[n])}
+ else{const n=TS_NEXT[document.documentElement.getAttribute('data-ts')||'n'];applyTextSize(n);toast('Tekstgrootte: '+TS_LBL[n])}
+ renderMeIcons();homeSoon()});
+async function loadMe(){renderMeIcons();try{renderMine(true)}catch{}try{await unifiedLoadCredits()}catch{}try{renderMine(true)}catch{}}
+renderMeIcons();
+/* ====================== 2.0 · WhatsApp-sessiekaart (eigen tekening, geen html2canvas nodig) ====================== */
+function shLoadImg(src){return new Promise(res=>{if(!src)return res(null);const im=new Image();const t=setTimeout(()=>res(null),3500);im.onload=()=>{clearTimeout(t);res(im)};im.onerror=()=>{clearTimeout(t);res(null)};im.src=src})}
+async function makeSessionShareFile(snap){
+ try{return await makeSessionShareFile2(snap)}catch(e){console.warn('2.0-kaart mislukt, val terug:',e);return await makeSessionShareFileV1(snap)}}
+async function makeSessionShareFile2(snap){
+ const s=activeSession,{rows,date,type,details,note,by}=snap,places=placesFor(s),n=rows.length,full=n>=places,bank=Math.max(0,n-places),isMatch=type==='match';
+ const ACC=isMatch?'#FF6B6B':'#B9F43D',F='-apple-system,"SF Pro Display","Segoe UI",system-ui,Roboto,sans-serif',W=540,S=2,P=28;
+ const [photos,logo]=await Promise.all([Promise.all(rows.map(r=>sessionSharePhoto(r.photo).then(shLoadImg))),shLoadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PT_MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" ')))]);
+ const meas=document.createElement('canvas').getContext('2d');
+ const fit=(ctx,t,mw)=>{t=String(t);if(ctx.measureText(t).width<=mw)return t;while(t.length>1&&ctx.measureText(t+'…').width>mw)t=t.slice(0,-1);return t.trimEnd()+'…'};
+ const wrap=(ctx,t,mw,max)=>{const w=String(t).split(/\s+/),out=[];let l='';w.forEach(x=>{const k=l?l+' '+x:x;if(ctx.measureText(k).width>mw&&l){out.push(l);l=x}else l=k});if(l)out.push(l);if(out.length>max){out.length=max;out[max-1]=fit(ctx,out[max-1]+' …',mw)}return out};
+ meas.font=`italic 500 15px ${F}`;const noteLines=note?wrap(meas,note,W-2*P-36,3):[];
+ const rowH=64,hasScores=!!(details&&(details.scores.length||details.teams.length));
+ let H=P+44+26+108+52+16+(n?n*(rowH+8):60)+(bank?34:0)+(note?40+noteLines.length*21+20:0)+(hasScores?96:0)+56;
+ const cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const c=cv.getContext('2d');c.scale(S,S);
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};
+ /* achtergrond */
+ c.save();
+ let g=c.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#0B1222');g.addColorStop(1,'#14284A');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(W,0,0,W,0,W*.75);g.addColorStop(0,isMatch?'rgba(255,107,107,.42)':'rgba(185,244,61,.36)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(0,H,0,0,H,W*.8);g.addColorStop(0,'rgba(10,132,255,.32)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let y=P;
+ /* kop: logo + woordmerk + label */
+ if(logo)c.drawImage(logo,P,y,40,40);
+ c.textBaseline='middle';c.font=`850 15px ${F}`;c.fillStyle='#fff';const bp=brandParts();const w1=(bp[0]||'PADEL').toUpperCase()+' ';
+ if(c.letterSpacing!==undefined)c.letterSpacing='1.6px';c.fillText(w1,P+52,y+20);const ww=c.measureText(w1).width;c.fillStyle='#B9F43D';c.fillText((bp[1]||'THURSDAY').toUpperCase(),P+52+ww,y+20);
+ const pills=[];pills.push(s.cancelled?['AFGELAST','rgba(255,255,255,.16)','#fff']:[s.is_extra?'EXTRA':isMatch?'MATCH':'TRAINING',ACC,'#0B1222']);if(full&&!s.cancelled)pills.push(['VOL','#7C3ABE','#fff']);
+ c.font=`850 12px ${F}`;let px=W-P;pills.reverse().forEach(([t,bg,fg])=>{const pw=c.measureText(t).width+22;px-=pw;rr(px,y+7,pw,26,13);c.fillStyle=bg;c.fill();c.fillStyle=fg;c.textAlign='center';c.fillText(t,px+pw/2,y+20.5);c.textAlign='left';px-=8});
+ if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ y+=44+26;
+ /* datum */
+ const dt=new Date(date+'T12:00:00');c.fillStyle=ACC;c.font=`800 13px ${F}`;if(c.letterSpacing!==undefined)c.letterSpacing='2px';c.fillText(dt.toLocaleDateString('nl-NL',{weekday:'long'}).toUpperCase(),P,y+8);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ c.fillStyle='#fff';c.font=`800 40px ${F}`;c.fillText(fit(c,dt.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}),W-2*P),P,y+48);
+ const court=courtFor(s);c.fillStyle='#C9D4E8';c.font=`600 17px ${F}`;c.fillText([String(s.time_label||settings.time_label||'').replace(/\s*uur$/,''),court?'Baan '+court:''].filter(Boolean).join('  ·  '),P,y+86);
+ y+=108;
+ /* bezetting */
+ const pw0=14,gap=6;for(let i=0;i<places;i++){c.beginPath();c.arc(P+pw0/2+i*(pw0+gap),y+14,pw0/2,0,7);c.fillStyle=i<n?(full?'#B98CFF':ACC):'rgba(255,255,255,.18)';c.fill()}
+ const ox=P+places*(pw0+gap)+8;c.font=`800 17px ${F}`;c.fillStyle=full?'#D6B8FF':'#fff';const occT=s.cancelled?'Afgelast':`${Math.min(n,places)}/${places} op de baan`;c.fillText(occT,ox,y+14);
+ const ow=c.measureText(occT).width;c.font=`600 15px ${F}`;c.fillStyle='#C9D4E8';c.fillText(s.cancelled?'':bank?`  ·  +${bank} bank`:n<places?`  ·  nog ${places-n} ${places-n===1?'plek':'plekken'}`:'',ox+ow,y+14);
+ y+=52;
+ /* spelers */
+ if(!n){c.fillStyle='rgba(255,255,255,.08)';rr(P,y,W-2*P,52,18);c.fill();c.fillStyle='#C9D4E8';c.font=`600 16px ${F}`;c.fillText('Nog niemand aangemeld',P+18,y+26);y+=60}
+ rows.forEach((r,i)=>{
+  if(i===places){c.fillStyle='#C9D4E8';c.font=`800 12px ${F}`;if(c.letterSpacing!==undefined)c.letterSpacing='2px';c.fillText('BANK',P+4,y+14);if(c.letterSpacing!==undefined)c.letterSpacing='0px';y+=34}
+  const res=i>=places;rr(P,y,W-2*P,rowH,20);c.fillStyle=res?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=1;c.stroke();
+  const ax=P+12+22,ay=y+rowH/2;c.save();c.beginPath();c.arc(ax,ay,22,0,7);c.closePath();c.fillStyle=res?'#3A4560':'#EAF3FF';c.fill();c.clip();
+  if(photos[i]){const im=photos[i],sc=Math.max(44/im.width,44/im.height);c.drawImage(im,ax-im.width*sc/2,ay-im.height*sc/2,im.width*sc,im.height*sc)}
+  else{c.fillStyle=res?'#C9D4E8':'#165CA8';c.font=`800 16px ${F}`;c.textAlign='center';c.fillText(pcInitials(r.name.trim())||'?',ax,ay+1);c.textAlign='left'}c.restore();
+  if(!res&&i<places){c.beginPath();c.arc(ax+16,ay+16,6,0,7);c.fillStyle=ACC;c.fill();c.lineWidth=2.5;c.strokeStyle='#10203D';c.stroke()}
+  const tx=P+70,tm=details?.teams?.findIndex(t=>t.includes(r.name));let right=W-P-14;
+  if(Number.isFinite(r.winRate)){c.font=`800 20px ${F}`;c.textAlign='right';c.fillStyle=res?'#C9D4E8':'#fff';c.fillText(r.winRate+'%',right,ay-6);c.font=`600 11px ${F}`;c.fillStyle='#8FA0BC';c.fillText('winst',right,ay+13);c.textAlign='left';right-=64}
+  c.fillStyle='#fff';c.font=`750 18px ${F}`;let nm=fit(c,r.name,right-tx-(tm>=0?70:0));c.fillText(nm,tx,ay-9);
+  if(tm>=0){const nx=tx+c.measureText(nm).width+8;c.font=`800 11px ${F}`;const t='TEAM '+(tm+1),tw=c.measureText(t).width+14;rr(nx,ay-19,tw,20,10);c.fillStyle=tm===0?'rgba(77,149,255,.35)':'rgba(255,159,10,.35)';c.fill();c.fillStyle='#fff';c.fillText(t,nx+7,ay-8.5)}
+  const sub=r.name&&r.labels[0]==='Gast'?'Gast':[r.labels[0]?r.labels[0].replace(' · ',' · ').replace(/ gewonnen$/,' gewonnen'):'',Number.isFinite(r.ovr)?r.ovr+' OVR':''].filter(Boolean).join('  ·  ');
+  c.font=`550 13px ${F}`;c.fillStyle='#A9B6CC';c.fillText(fit(c,sub||'Nieuw in de groep',right-tx),tx,ay+12);
+  y+=rowH+8});
+ /* opmerking */
+ if(note){y+=12;const bh=28+noteLines.length*21;rr(P,y,W-2*P,bh,18);c.fillStyle='rgba(255,255,255,.07)';c.fill();c.fillStyle=ACC;rr(P,y,4,bh,2);c.fill();
+  c.font=`800 12px ${F}`;c.fillStyle='#C9D4E8';c.fillText(by?'OPMERKING VAN '+by.toUpperCase():'OPMERKING',P+18,y+16);c.font=`italic 500 15px ${F}`;c.fillStyle='#fff';noteLines.forEach((l,k)=>c.fillText(l,P+18,y+38+k*21));y+=bh+8}
+ /* match-stand */
+ if(hasScores){y+=12;rr(P,y,W-2*P,76,18);c.fillStyle='rgba(255,255,255,.07)';c.fill();c.font=`800 12px ${F}`;c.fillStyle='#C9D4E8';c.fillText('SETSTANDEN',P+18,y+18);
+  if(details.scores.length){let sx=P+18;details.scores.forEach(({n:k,a,b})=>{c.font=`800 24px ${F}`;c.fillStyle='#fff';const t=`${a}–${b}`;c.fillText(t,sx,y+50);const tw=c.measureText(t).width;c.font=`600 11px ${F}`;c.fillStyle='#8FA0BC';c.fillText('set '+k,sx,y+68);sx+=tw+34})}
+  else{c.font=`600 15px ${F}`;c.fillStyle='#fff';c.fillText('Teams staan klaar, nog geen sets',P+18,y+48)}y+=84}
+ /* voet */
+ c.font=`600 12px ${F}`;c.fillStyle='rgba(201,212,232,.7)';c.textAlign='center';c.fillText('Aanmelden met één tik in de app',W/2,H-26);c.textAlign='left';
+ c.restore();
+ const blob=await new Promise((res,rej)=>cv.toBlob(x=>x?res(x):rej(new Error('Afbeelding maken mislukt')),'image/png'));
+ return new File([blob],`padel-thursday-${isMatch?'match':'training'}-${date}.png`,{type:'image/png'})}
 
 </script>
 <script src="./padel-badge.js" defer></script>
