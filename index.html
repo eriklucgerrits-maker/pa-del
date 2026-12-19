@@ -883,6 +883,19 @@ html,body{overflow-x:clip!important}
 @supports not (overflow:clip){html{overflow-x:visible!important}body{overflow-x:hidden!important}}
 #mainApp:not(.wide) .tabbar,#mainApp:not(.wide) .ver-btn:not([hidden]){-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0);will-change:transform}
 
+.h-act{display:flex;align-items:center;gap:8px;flex:none}
+.h-icons{gap:6px}
+.h-icons .me-ic{width:36px;height:36px}
+.h-icons .me-ic svg{width:18px;height:18px}
+.h-icons .me-ic .aa{font-size:14px}.h-icons .me-ic .aa small{font-size:10px}
+.h-icons .me-ic em{bottom:3px}
+.h-icons .me-ic em i{width:2.5px;height:2.5px}
+@media (max-width:360px){.h-live{display:none}}
+.h-brand{overflow:hidden}
+.h-live{font-size:0;gap:0}
+@media (min-width:431px){.h-live{font-size:calc(11.5px*var(--tf,1));gap:5px}}
+html[data-ts] .h-brand .pt-word{font-size:12.5px}
+
 </style>
 </head>
 <body>
@@ -1989,7 +2002,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.0.3';
+const APP_VERSION='2.0.4';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2369,6 +2382,7 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.0.4',date:'2026-12-19',title:'Nachtmodus en tekstgrootte op het startscherm',items:{nieuw:['Rechtsboven op het startscherm, naast je foto, staan nu een icoon voor licht of donker en een icoon voor de tekstgrootte.'],verbeterd:[],opgelost:[]}},
  {v:'2.0.3',date:'2026-12-19',title:'Menu blijft onderaan staan',items:{nieuw:[],verbeterd:[],opgelost:['Op de iPhone schoof het menu mee tijdens het scrollen. Het blijft nu vast onderaan staan.']}},
  {v:'2.0.2',date:'2026-12-19',title:'Nieuwe WhatsApp-kaart en slimmer Gepland',items:{
   nieuw:['De sessiekaart voor WhatsApp heeft het nieuwe 2.0-ontwerp: donker, met logo, VOL-label, bezetting en spelers met hun winstpercentage.'],
@@ -2724,7 +2738,7 @@ function renderHome(){
  /* gepland: tijdlijn (optie C) */
  let pl='';if(me){const list=mine,more=list.length-3;
   pl=`<button type="button" class="h-card" data-log="planned" aria-label="Gepland: ${list.length}. Bekijk de lijst"><span class="h-eb">Gepland</span><span class="h-pr"><b>${list.length}</b>${list.length?`<span class="h-tl">${list.slice(0,3).map(s=>`<span><i></i>${esc(dShort(s.session_date))}</span>`).join('')}</span>`:'<span class="h-none">Niets gepland</span>'}</span>${more>0?`<span class="h-more">+${more} meer</span>`:''}${H_IC.go}</button>`}
- top.innerHTML=`<div class="h-top"><div class="h-brand">${PT_MARK}<span class="pt-word">PADEL <b>THURSDAY</b></span><span class="h-live${navigator.onLine?'':' off'}"><i></i>${navigator.onLine?'Live':'Offline'}</span></div><button type="button" class="h-me" data-me aria-label="Ik">${me?`<span class="av">${pcPhoto(me)}</span>`:ICON.person}</button></div>
+ top.innerHTML=`<div class="h-top"><div class="h-brand">${PT_MARK}<span class="pt-word">PADEL <b>THURSDAY</b></span><span class="h-live${navigator.onLine?'':' off'}"><i></i>${navigator.onLine?'Live':'Offline'}</span></div><div class="h-act"><div class="me-icons h-icons" id="homeIcons" role="group" aria-label="Weergave">${meIconsHtml()}</div><button type="button" class="h-me" data-me aria-label="Ik">${me?`<span class="av">${pcPhoto(me)}</span>`:ICON.person}</button></div></div>
  <p class="h-date">${esc(nowD)}</p><h1 class="h-hi">${esc(hGreet())}${me?' '+esc(me):''}</h1>${hero}${nudge}${cr||pl?`<div class="h-stats">${cr}${pl}</div>`:''}`;
  /* tijdlijn */
  const list=homeFilter==='mine'?up.filter(s=>hState(s)):up;let html=`<div class="h-seg" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="${homeFilter==='all'}">Alle sessies</button><button type="button" data-f="mine" aria-pressed="${homeFilter==='mine'}">Mijn sessies</button></div>`;
@@ -2773,9 +2787,10 @@ function closeSessUI(){const o=$('#sessOv');if(!o||o.hidden)return;o.classList.r
 })();
 /* Ik: weergave-iconen rechtsboven */
 const TH_NEXT={auto:'light',light:'dark',dark:'auto'},TH_LBL={auto:'Automatisch',light:'Licht',dark:'Donker'},TS_NEXT={n:'l',l:'xl',xl:'n'},TS_LBL={n:'Normaal',l:'Groot',xl:'Extra groot'};
-function renderMeIcons(){const r=$('#meIcons');if(!r)return;const m=themeMode(),ts=document.documentElement.getAttribute('data-ts')||'n',dots=(k,o)=>`<em aria-hidden="true">${o.map(x=>`<i class="${x===k?'on':''}"></i>`).join('')}</em>`;
- r.innerHTML=`<button type="button" class="me-ic" data-ic="th" aria-label="Weergave: ${TH_LBL[m]}. Tik om te wisselen" title="Weergave: ${TH_LBL[m]}">${H_IC[m]}${dots(m,['auto','light','dark'])}</button><button type="button" class="me-ic" data-ic="ts" aria-label="Tekstgrootte: ${TS_LBL[ts]}. Tik om te wisselen" title="Tekstgrootte: ${TS_LBL[ts]}"><span class="aa">A<small>a</small></span>${dots(ts,['n','l','xl'])}</button>`}
-$('#meIcons')?.addEventListener('click',e=>{const b=e.target.closest('[data-ic]');if(!b)return;
+function renderMeIcons(){const r=$('#meIcons');if(r)r.innerHTML=meIconsHtml();const h=$('#homeIcons');if(h)h.innerHTML=meIconsHtml()}
+function meIconsHtml(){const m=themeMode(),ts=document.documentElement.getAttribute('data-ts')||'n',dots=(k,o)=>`<em aria-hidden="true">${o.map(x=>`<i class="${x===k?'on':''}"></i>`).join('')}</em>`;
+ return `<button type="button" class="me-ic" data-ic="th" aria-label="Weergave: ${TH_LBL[m]}. Tik om te wisselen" title="Weergave: ${TH_LBL[m]}">${H_IC[m]}${dots(m,['auto','light','dark'])}</button><button type="button" class="me-ic" data-ic="ts" aria-label="Tekstgrootte: ${TS_LBL[ts]}. Tik om te wisselen" title="Tekstgrootte: ${TS_LBL[ts]}"><span class="aa">A<small>a</small></span>${dots(ts,['n','l','xl'])}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#meIcons [data-ic],#homeIcons [data-ic]');if(!b)return;
  if(b.dataset.ic==='th'){const n=TH_NEXT[themeMode()];setThemeMode(n);toast('Weergave: '+TH_LBL[n])}
  else{const n=TS_NEXT[document.documentElement.getAttribute('data-ts')||'n'];applyTextSize(n);toast('Tekstgrootte: '+TS_LBL[n])}
  renderMeIcons();homeSoon()});
