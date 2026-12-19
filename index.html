@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="2.0.5">
+<meta name="app-version" content="2.0.6">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -900,6 +900,10 @@ html[data-ts] .h-brand .pt-word{font-size:12.5px}
 #mainApp:not(.wide) .tabbar{bottom:calc(env(safe-area-inset-bottom,0px)*.5 + 26px)}
 #mainApp:not(.wide) .ver-btn:not([hidden]){bottom:calc(env(safe-area-inset-bottom,0px)*.2 + 1px);min-height:18px}
 #mainApp:not(.wide){padding-bottom:calc(112px + env(safe-area-inset-bottom,0px)*.5)}
+
+/* 2.0.6 · menu nog iets lager */
+#mainApp:not(.wide) .tabbar{bottom:calc(env(safe-area-inset-bottom,0px)*.45 + 18px)}
+#mainApp:not(.wide) .ver-btn:not([hidden]){bottom:calc(env(safe-area-inset-bottom,0px)*.15)}
 
 </style>
 </head>
@@ -2007,7 +2011,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.0.5';
+const APP_VERSION='2.0.6';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2387,6 +2391,7 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.0.6',date:'2026-12-19',title:'Dag of nacht met één tik',items:{nieuw:[],verbeterd:['Het weergave-icoon wisselt nu alleen tussen dag en nacht.','Wisselen van weergave of tekstgrootte geeft geen melding meer.','Het menu staat nog iets lager.'],opgelost:[]}},
  {v:'2.0.5',date:'2026-12-19',title:'Melding bijwerken opgelost en menu lager',items:{nieuw:[],verbeterd:['Het menu staat lager, dichter bij de onderkant. Het versienummer staat er klein onder.'],opgelost:['De melding Nieuwe versie beschikbaar bleef staan, ook na bijwerken. Het versienummer in de pagina klopte niet.','Credits bleef op het startscherm soms op Credits laden staan.']}},
  {v:'2.0.4',date:'2026-12-19',title:'Nachtmodus en tekstgrootte op het startscherm',items:{nieuw:['Rechtsboven op het startscherm, naast je foto, staan nu een icoon voor licht of donker en een icoon voor de tekstgrootte.'],verbeterd:[],opgelost:[]}},
  {v:'2.0.3',date:'2026-12-19',title:'Menu blijft onderaan staan',items:{nieuw:[],verbeterd:[],opgelost:['Op de iPhone schoof het menu mee tijdens het scrollen. Het blijft nu vast onderaan staan.']}},
@@ -2795,11 +2800,11 @@ function closeSessUI(){const o=$('#sessOv');if(!o||o.hidden)return;o.classList.r
 /* Ik: weergave-iconen rechtsboven */
 const TH_NEXT={auto:'light',light:'dark',dark:'auto'},TH_LBL={auto:'Automatisch',light:'Licht',dark:'Donker'},TS_NEXT={n:'l',l:'xl',xl:'n'},TS_LBL={n:'Normaal',l:'Groot',xl:'Extra groot'};
 function renderMeIcons(){const r=$('#meIcons');if(r)r.innerHTML=meIconsHtml();const h=$('#homeIcons');if(h)h.innerHTML=meIconsHtml()}
-function meIconsHtml(){const m=themeMode(),ts=document.documentElement.getAttribute('data-ts')||'n',dots=(k,o)=>`<em aria-hidden="true">${o.map(x=>`<i class="${x===k?'on':''}"></i>`).join('')}</em>`;
- return `<button type="button" class="me-ic" data-ic="th" aria-label="Weergave: ${TH_LBL[m]}. Tik om te wisselen" title="Weergave: ${TH_LBL[m]}">${H_IC[m]}${dots(m,['auto','light','dark'])}</button><button type="button" class="me-ic" data-ic="ts" aria-label="Tekstgrootte: ${TS_LBL[ts]}. Tik om te wisselen" title="Tekstgrootte: ${TS_LBL[ts]}"><span class="aa">A<small>a</small></span>${dots(ts,['n','l','xl'])}</button>`}
+function meIconsHtml(){const m=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light',ts=document.documentElement.getAttribute('data-ts')||'n',dots=(k,o)=>`<em aria-hidden="true">${o.map(x=>`<i class="${x===k?'on':''}"></i>`).join('')}</em>`;
+ return `<button type="button" class="me-ic" data-ic="th" aria-label="${m==='dark'?'Nacht aan. Tik voor dag':'Dag aan. Tik voor nacht'}" title="${m==='dark'?'Nacht':'Dag'}">${H_IC[m]}</button><button type="button" class="me-ic" data-ic="ts" aria-label="Tekstgrootte: ${TS_LBL[ts]}. Tik om te wisselen" title="Tekstgrootte: ${TS_LBL[ts]}"><span class="aa">A<small>a</small></span>${dots(ts,['n','l','xl'])}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('#meIcons [data-ic],#homeIcons [data-ic]');if(!b)return;
- if(b.dataset.ic==='th'){const n=TH_NEXT[themeMode()];setThemeMode(n);toast('Weergave: '+TH_LBL[n])}
- else{const n=TS_NEXT[document.documentElement.getAttribute('data-ts')||'n'];applyTextSize(n);toast('Tekstgrootte: '+TS_LBL[n])}
+ if(b.dataset.ic==='th'){setThemeMode(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')}
+ else{applyTextSize(TS_NEXT[document.documentElement.getAttribute('data-ts')||'n'])}
  renderMeIcons();homeSoon()});
 async function loadMe(){renderMeIcons();try{renderMine(true)}catch{}try{await unifiedLoadCredits()}catch{}try{renderMine(true)}catch{}}
 renderMeIcons();
