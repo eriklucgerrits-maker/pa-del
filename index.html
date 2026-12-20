@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="2.1.0">
+<meta name="app-version" content="2.1.1">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -1123,6 +1123,58 @@ html[data-theme=dark] .tl-vol{background:#8B5CF6;color:#fff}
 .sq-type{margin-top:10px}
 .sess-sheet .extra-row{border-radius:18px;overflow:hidden}
 
+/* 2.1.1 · A · Compact */
+.ca{gap:10px}
+.ca-head{padding:0 44px 0 4px}
+.ca-ey{font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.14em;color:var(--mut)}
+.ca-head h2{margin:2px 0 0;font-size:calc(30px*var(--tf,1));font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.ca-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px -40px 0 0}
+.ca-type{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px 0 10px;border:0;border-radius:999px;background:var(--row2);color:var(--ink);font-size:calc(13.5px*var(--tf,1));font-weight:750}
+.ca-type i{width:9px;height:9px;border-radius:50%;background:var(--sx-acc)}
+.ca-type svg{width:14px;height:14px;color:var(--mut)}
+.ca-type:disabled{opacity:1}
+.ca-b{flex:none;padding:6px 11px;border-radius:10px;background:var(--row2);color:var(--mut);font-size:calc(13px*var(--tf,1));font-weight:800}
+.ca-b.vol{background:#6D28D9;color:#fff;letter-spacing:.04em}
+.ca-b.done{background:var(--row2);color:var(--ink)}
+.ca-b.off{background:rgba(229,72,77,.16);color:var(--red)}
+.ca-card{border-radius:20px;background:var(--h-card);box-shadow:var(--shadow)}
+.ca-me{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px}
+.ca-me.in{box-shadow:inset 0 0 0 1.5px rgba(52,199,89,.45),var(--shadow)}
+.ca-me.res{box-shadow:inset 0 0 0 1.5px rgba(255,159,10,.5),var(--shadow)}
+.ca-me .av{flex:none;width:42px;height:42px;font-size:16px}
+.ca-me.in .av{box-shadow:0 0 0 2.5px #B9F43D}
+.ca-mt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ca-mt b{font-size:calc(17px*var(--tf,1));font-weight:800}
+.ca-mt small{font-size:calc(13px*var(--tf,1));color:var(--mut)}
+.ca-go{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--h-ok);color:#fff;font-weight:750;font-size:calc(14.5px*var(--tf,1))}
+.ca-go.bank{background:var(--h-or)}.ca-go.out{background:var(--row2);color:var(--ink)}
+.ca-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:10px}
+.ca-p{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;padding:4px 6px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left}
+.ca-p .av{flex:none;width:34px;height:34px;font-size:13px}
+.ca-p.me .av{box-shadow:0 0 0 2.5px #B9F43D}
+.ca-p b{min-width:0;font-size:calc(15.5px*var(--tf,1));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca-p b em{font-style:normal;color:var(--mut);font-weight:600}
+.ca-p.empty .av{background:transparent;border:2px dashed var(--line2);color:var(--mut);font-size:18px}
+.ca-p.empty b{color:var(--mut);font-weight:600}
+.ca-bank{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;font-size:calc(14px*var(--tf,1))}
+.ca-bank>span{color:var(--mut);font-weight:650}
+.ca-bank button{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;color:var(--ink);font-weight:700}
+.ca-bank .av{width:28px;height:28px;font-size:11px}
+.ca-score{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 16px}
+.ca-score strong{font-size:calc(34px*var(--tf,1));font-weight:850;letter-spacing:-.02em;line-height:1}
+.ca-res{padding:5px 10px;border-radius:9px;background:var(--row2);font-size:13px;font-weight:800}
+.ca-res.w{background:rgba(52,199,89,.18);color:var(--h-okt)}.ca-res.l{background:rgba(229,72,77,.16);color:var(--red)}
+.ca-sets{margin-left:auto;padding-left:12px;border-left:1px solid var(--line);font-size:calc(14px*var(--tf,1));font-weight:650;color:var(--mut);font-variant-numeric:tabular-nums}
+.ca-teams{overflow:hidden}
+.ca-team{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 12px 18px}
+.ca-team+.ca-team{border-top:.5px solid var(--line)}
+.ca-team.mine::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:var(--h-blue)}
+.ca-team b{font-size:calc(17px*var(--tf,1));font-weight:750}
+.ca-team.win b{color:var(--ink)}
+.ca-avs{display:flex}
+.ca-avs .av{width:32px;height:32px;font-size:12px;margin-left:-6px;box-shadow:0 0 0 2px var(--h-card)}
+.sq-acts.two{grid-template-columns:1fr 1fr}
+
 </style>
 </head>
 <body>
@@ -2232,7 +2284,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.1.1';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2612,6 +2664,7 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.1.1',date:'2026-12-20',title:'Rustiger sessiescherm',items:{nieuw:[],verbeterd:['Het sessiescherm is compacter: je status in één regel, de spelers in een overzichtelijk lijstje en VOL als paars label.','Bij een gespeelde match zie je bovenaan de uitslag met de sets en de teams, zonder Afmelden-knop.'],opgelost:[]}},
  {v:'2.1.0',date:'2026-12-20',title:'Sessie, match en spelers in het nieuwe jasje',items:{
   nieuw:['Het sessiescherm is opnieuw ontworpen: je ziet de baan met wie er staat, wie op de bank zit en met één knop doe je mee of meld je af.','Bij een match staat de uitslag als scorebord bovenaan.','Spelers heeft een podium, een ranglijst met vorm en winstpercentage, en een filter per seizoen.','Elk spelersprofiel toont je vorm, je beste maatje, je lastigste tegenstander, credits en je laatste matches.','Beheer › Seizoen: start een nieuw seizoen met een andere speeldag, een ander ritme, andere tijden en andere spelers. Het oude seizoen blijft bewaard.'],
   verbeterd:['Een volle sessie is nog duidelijker: een paarse balk in het sessiescherm en een paarse streep in de lijst.'],
@@ -3242,6 +3295,35 @@ async function adminSeizoen(){
  try{const {data}=await db.from('sessions').select('session_date,is_extra,cancelled').lt('session_date',`${SEASON_YEAR}-01-01`).range(0,4999);const by={};(data||[]).forEach(s=>{const yy=String(s.session_date).slice(0,4);by[yy]=by[yy]||{n:0,x:0};if(!s.cancelled){by[yy].n++;if(s.is_extra)by[yy].x++}});
   const ys=Object.keys(by).sort().reverse();$('#nsOld').innerHTML=ys.length?`<div class="agroup">${ys.map(yy=>`<button type="button" class="arow" data-old="${yy}"><span class="at"><b>Seizoen ${yy}</b><small>${by[yy].n} sessies${by[yy].x?` · waarvan ${by[yy].x} extra`:''} · bewaard in het archief</small></span>${ICON.chev}</button>`).join('')}</div>`:'<p class="mut small">Nog geen eerdere seizoenen.</p>';
   $('#nsOld').onclick=e=>{if(e.target.closest('[data-old]'))showView('view-history')}}catch{$('#nsOld').innerHTML='<p class="mut small">Kon eerdere seizoenen niet laden.</p>'}}
+
+
+/* ====================== 2.1.1 · sessiescherm A · Compact ====================== */
+function renderSheet2(){
+ const s=activeSession,root=$('#sx2');if(!s||!root)return;
+ const me=meName(),places=placesFor(s),ord=[...participants].sort(byCreated),n=ord.length,full=n>=places,bank=ord.slice(places),court=ord.slice(0,places),isMatch=s.session_type==='match',past=isPast();
+ const myIdx=me?ord.findIndex(p=>p.player_name===me&&!p.is_guest):-1,st=myIdx<0?'':myIdx<places?'in':'res',edit=canEdit()&&!isGuest&&!past;
+ const dt=new Date(s.session_date+'T12:00:00'),c0=courtFor(s);
+ const sc=isMatch&&matchData?setData.filter(x=>isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number):[];
+ root.className='sq ca'+(isMatch?' match':'');
+ const badge=s.cancelled?'<span class="ca-b off">Afgelast</span>':past?'<span class="ca-b done">Gespeeld</span>':full?`<span class="ca-b vol">VOL · ${places}/${places}</span>`:`<span class="ca-b">${n}/${places}</span>`;
+ let h=`<div class="ca-head"><span class="ca-ey">${esc(dt.toLocaleDateString('nl-NL',{weekday:'long'}).toUpperCase())}${s.is_extra?' · EXTRA':''}</span><h2>${esc(dt.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))}</h2><div class="sq-meta"><span>${SX_IC.clock}${esc(String(s.time_label||settings.time_label||'').replace(/\s*uur$/,''))}</span>${c0?`<span>${SX_IC.pin}Baan ${c0}</span>`:''}</div>
+ <div class="ca-row"><button type="button" class="ca-type" data-sx="type" ${canEdit()&&!isGuest?'':'disabled'}><i></i>${isMatch?'Match':'Training'}${canEdit()&&!isGuest?SX_IC.chev:''}</button>${badge}</div></div>`;
+ if(sc.length){const a=sc.filter(x=>+x.team1_score>+x.team2_score).length,b=sc.length-a,t1=[matchData.team1_player1,matchData.team1_player2].filter(Boolean),t2=[matchData.team2_player1,matchData.team2_player2].filter(Boolean),mySide=t1.includes(me)?0:t2.includes(me)?1:-1;
+  const res=mySide<0?'':(mySide===0?a>b:b>a)?'<span class="ca-res w">Gewonnen</span>':a===b?'<span class="ca-res">Gelijk</span>':'<span class="ca-res l">Verloren</span>';
+  const row=(t,i,w)=>`<div class="ca-team${i===mySide?' mine':''}${w?' win':''}"><b>${esc(t.join(' & '))}</b><span class="ca-avs">${t.map(x=>sxAv(x)).join('')}</span></div>`;
+  h+=`<div class="ca-card"><div class="ca-score"><strong>${a} – ${b}</strong>${res}<span class="ca-sets">${esc(sc.map(x=>x.team1_score+'–'+x.team2_score).join(' / '))}</span></div></div><div class="ca-card ca-teams">${row(t1,0,a>b)}${row(t2,1,b>a)}</div>`}
+ else{
+  if(me&&!s.cancelled){let t,sub,btn='';
+   if(st==='in'){t=past?'Je speelde mee':'Jij speelt';sub=`Plek ${myIdx+1} van ${places}`;if(edit)btn='<button type="button" class="ca-go out" data-sx="me">Afmelden</button>'}
+   else if(st==='res'){t='Jij zit op de bank';sub=`${myIdx-places+1}e reserve`;if(edit)btn='<button type="button" class="ca-go out" data-sx="me">Afmelden</button>'}
+   else{t=past?'Je deed niet mee':full?'Deze sessie is vol':'Doe je mee?';sub=past?'':full?'Op de bank schuif je door als er iemand afvalt':`Nog ${places-n} ${places-n===1?'plek':'plekken'} vrij`;if(edit)btn=full?'<button type="button" class="ca-go bank" data-sx="me">Op de bank</button>':'<button type="button" class="ca-go" data-sx="me">Doe mee</button>'}
+   h+=`<div class="ca-card ca-me ${st}">${sxAv(me)}<div class="ca-mt"><b>${t}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${btn}</div>`}
+  const cells=[...court];while(cells.length<places)cells.push(null);
+  h+=`<div class="ca-card ca-grid">${cells.map(p=>p?`<button type="button" class="ca-p${p.player_name===me&&!p.is_guest?' me':''}" data-sxp="${esc(p.id)}">${sxAv(p.player_name,p.is_guest)}<b>${esc(p.player_name)}${p.player_name===me&&!p.is_guest?' <em>· Jij</em>':''}${p.is_guest?' <em>· gast</em>':''}</b></button>`:`<button type="button" class="ca-p empty" data-sx="${edit&&!st&&me?'me':'none'}"><span class="av">+</span><b>Vrij</b></button>`).join('')}</div>`}
+ if(bank.length)h+=`<div class="ca-card ca-bank"><span>Reserve:</span>${bank.map(p=>`<button type="button" data-sxp="${esc(p.id)}">${sxAv(p.player_name,p.is_guest)}${esc(p.player_name)}</button>`).join('')}</div>`;
+ const cm=cmList(s.id).length,showGuest=!past&&!s.cancelled;
+ h+=`<div class="sq-acts${showGuest?'':' two'}">${showGuest?`<button type="button" class="sq-act" data-sx="guest" ${edit?'':'disabled'}>${SX_IC.guest}Gast</button>`:''}<button type="button" class="sq-act" data-sx="cm">${SX_IC.chat}Opmerkingen${cm?`<span class="cn">${cm}</span>`:''}</button><button type="button" class="sq-act wa" data-sx="wa">${SX_IC.wa}WhatsApp</button></div>`;
+ root.innerHTML=h}
 
 </script>
 <script src="./padel-badge.js" defer></script>
