@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="2.0.6">
+<meta name="app-version" content="2.1.0">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -905,6 +905,224 @@ html[data-ts] .h-brand .pt-word{font-size:12.5px}
 #mainApp:not(.wide) .tabbar{bottom:calc(env(safe-area-inset-bottom,0px)*.45 + 18px)}
 #mainApp:not(.wide) .ver-btn:not([hidden]){bottom:calc(env(safe-area-inset-bottom,0px)*.15)}
 
+
+/* ====================== 2.1 · sessie, match, spelers ====================== */
+/* sessiescherm: oude blokken verbergen, functies blijven bestaan */
+.sess-sheet .session-summary,.sess-sheet #typeBtn,.sess-sheet #typePanel,.sess-sheet .st-box,.sess-sheet #sessOcc,.sess-sheet #cancelBanner,
+.sess-sheet .pcard>.ph,.sess-sheet #plist,.sess-sheet #rbox,.sess-sheet #cmRow,.sess-sheet .note-actions,.sess-sheet #quip{display:none!important}
+.sess-sheet #sessionCard{background:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;min-height:0}
+.sess-sheet #sessionCard>*:not([hidden]){margin-top:10px}
+.sess-sheet .pcard{background:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important}
+.sess-sheet .pcard>*:not([hidden]){margin-top:10px}
+.sess-sheet .pcard #obBox{padding:12px 14px;border-radius:20px;background:var(--h-card)}
+.sq{display:flex;flex-direction:column;gap:12px;padding-top:2px}
+.sq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 40px 0 4px}
+.sq-dow{display:block;font-size:calc(12px*var(--tf,1));font-weight:800;letter-spacing:.14em;color:var(--sx-acc)}
+.sq-head h2{margin:2px 0 0;font-size:calc(32px*var(--tf,1));font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.sq-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:calc(14px*var(--tf,1));font-weight:600;color:var(--mut)}
+.sq-meta span{display:inline-flex;align-items:center;gap:5px}
+.sq-meta svg{width:15px;height:15px}
+.sq{--sx-acc:#7FB800}
+html[data-theme=dark] .sq{--sx-acc:#B9F43D}
+.sq.match{--sx-acc:#E5484D}
+html[data-theme=dark] .sq.match{--sx-acc:#FF6B6B}
+.sq-type{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--sx-acc) 16%,transparent);color:var(--ink);font-size:calc(13.5px*var(--tf,1));font-weight:750}
+.sq-type i{width:10px;height:10px;border-radius:50%;background:var(--sx-acc)}
+.sq-type svg{width:14px;height:14px;color:var(--mut)}
+.sq-type:disabled{opacity:1}
+.sq-type:disabled svg{display:none}
+/* VOL: onmiskenbaar */
+.sq-full{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#5B21B6,#7C3AED);color:#fff;box-shadow:0 10px 24px rgba(91,33,182,.28)}
+.sq-full b{flex:none;padding:5px 10px;border-radius:10px;background:#fff;color:#5B21B6;font-size:calc(14px*var(--tf,1));font-weight:900;letter-spacing:.08em}
+.sq-full span{min-width:0;font-size:calc(14px*var(--tf,1));font-weight:650;line-height:1.3}
+.sq-full span em{font-style:normal;opacity:.8;font-weight:550}
+.sq-off{padding:12px 14px;border-radius:20px;background:var(--row2);color:var(--mut);font-weight:700;text-align:center}
+/* mijn status */
+.sq-me{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;background:var(--h-card);box-shadow:var(--shadow)}
+.sq-me .av{flex:none;width:46px;height:46px;font-size:17px}
+.sq-me.in{background:linear-gradient(90deg,rgba(52,199,89,.18),var(--h-card) 80%);box-shadow:inset 0 0 0 1.5px rgba(52,199,89,.5)}
+.sq-me.res{background:linear-gradient(90deg,rgba(255,159,10,.18),var(--h-card) 80%);box-shadow:inset 0 0 0 1.5px rgba(255,159,10,.5)}
+.sq-mt{flex:1;min-width:0;display:flex;flex-direction:column}
+.sq-mt b{font-size:calc(17px*var(--tf,1));font-weight:800;letter-spacing:-.01em}
+.sq-mt small{font-size:calc(13px*var(--tf,1));color:var(--mut)}
+.sq-go{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;font-size:calc(15px*var(--tf,1));font-weight:750;background:var(--h-ok);color:#fff}
+.sq-go.bank{background:var(--h-or)}
+.sq-go.out{background:var(--row2);color:var(--ink)}
+.sq-go:disabled{opacity:.5}
+/* baan */
+.sq-court{position:relative;padding:14px;border-radius:24px;background:linear-gradient(160deg,#1F6FD1,#1557B0);box-shadow:0 12px 26px rgba(21,87,176,.25);overflow:hidden}
+.sq.match .sq-court{background:linear-gradient(160deg,#C2410C,#9A3412);box-shadow:0 12px 26px rgba(154,52,18,.25)}
+.sq-court::before{content:'';position:absolute;inset:10px;border:2px solid rgba(255,255,255,.55);border-radius:10px;pointer-events:none}
+.sq-court::after{content:'';position:absolute;left:10px;right:10px;top:50%;height:3px;margin-top:-1.5px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+.sq-half{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;padding:10px 6px}
+.sq-half+.sq-half{margin-top:12px}
+.sq-half::after{content:'';position:absolute;left:50%;top:12px;bottom:12px;width:2px;margin-left:-1px;background:rgba(255,255,255,.35)}
+.sq-half.one::after{display:none}
+.sq-tlab{position:absolute;z-index:2;right:16px;font-size:10.5px;font-weight:850;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.sq-tlab.t1{top:14px}.sq-tlab.t2{bottom:14px}
+.sq-slot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 4px;border:0;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sq-slot .av{width:54px;height:54px;font-size:19px;background:#EAF3FF;color:#165CA8;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.sq-slot.me .av{box-shadow:0 0 0 3px #B9F43D,0 0 18px rgba(185,244,61,.6)}
+.sq-slot b{max-width:100%;font-size:calc(14px*var(--tf,1));font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-slot small{margin-top:-5px;font-size:11px;font-weight:700;opacity:.8}
+.sq-slot.empty{background:transparent;border:2px dashed rgba(255,255,255,.45)}
+.sq-slot.empty .av{background:transparent;box-shadow:none;color:rgba(255,255,255,.85);font-size:26px;font-weight:400}
+.sq-slot.empty b{opacity:.85;font-weight:650}
+/* bank */
+.sq-bank{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:20px;background:var(--h-card);box-shadow:var(--shadow);overflow-x:auto}
+.sq-bank>span{flex:none;font-size:calc(11px*var(--tf,1));font-weight:850;letter-spacing:.1em;color:var(--mut)}
+.sq-bank button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:3px 12px 3px 3px;border:0;border-radius:999px;background:var(--row);color:var(--ink);font-weight:700;font-size:calc(14px*var(--tf,1))}
+.sq-bank button.me{background:rgba(255,159,10,.18)}
+.sq-bank .av{width:32px;height:32px;font-size:12px}
+.sq-bank em{font-style:normal;font-size:11px;font-weight:800;color:var(--mut)}
+/* acties */
+.sq-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sq-act{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;padding:8px 4px;border:0;border-radius:18px;background:var(--h-card);box-shadow:var(--shadow);color:var(--ink);font-size:calc(12.5px*var(--tf,1));font-weight:700}
+.sq-act svg{width:22px;height:22px;color:var(--h-blue)}
+.sq-act.wa svg{color:#25D366}
+.sq-act .cn{position:absolute;top:7px;right:calc(50% - 26px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--h-blue);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.sq-act:disabled{opacity:.45}
+.sq-score{display:flex;align-items:center;gap:10px;padding:14px;border-radius:22px;background:linear-gradient(150deg,#0B1222,#14284A);color:#fff}
+.sq-score .tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sq-score .tm:last-child{text-align:right;align-items:flex-end}
+.sq-score .tm b{font-size:calc(14px*var(--tf,1));font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sq-score .tm small{font-size:11px;font-weight:800;letter-spacing:.1em;color:#8FA0BC}
+.sq-score .tm.win b{color:#B9F43D}
+.sq-score .res{flex:none;display:flex;flex-direction:column;align-items:center}
+.sq-score .res strong{font-size:34px;font-weight:850;letter-spacing:-.02em;line-height:1}
+.sq-score .res span{margin-top:4px;font-size:12px;font-weight:650;color:#C9D4E8;white-space:nowrap}
+/* match-blok */
+.sess-sheet #matchBox{margin-top:12px;padding:16px;border-radius:24px;background:var(--h-card);box-shadow:var(--shadow);border:0}
+.sess-sheet #matchBox .ph h2{font-size:calc(20px*var(--tf,1));font-weight:800;letter-spacing:-.02em}
+.sess-sheet #matchBox .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sess-sheet #matchBox .btnrow .btn{min-height:44px;border-radius:14px;font-size:calc(13.5px*var(--tf,1))}
+.sess-sheet .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sess-sheet .team-col{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;background:var(--row)}
+.sess-sheet .team-col h4{display:flex;align-items:center;gap:7px;font-size:calc(12px*var(--tf,1));font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.sess-sheet .team-col h4::before{content:'';width:10px;height:10px;border-radius:50%;background:#2F7CEB}
+.sess-sheet .team-col+.team-col h4::before{background:#FF9F0A}
+.sess-sheet .team-col select.fld{min-height:44px;border-radius:12px;font-weight:700}
+.sess-sheet .team-col .tsl{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.sess-sheet .team-col .tset{grid-template-columns:46px 1fr}
+.sess-sheet .team-col .tset input.fld{min-height:48px;font-size:22px!important;font-weight:850;text-align:center;border-radius:12px}
+.sess-sheet #saveMatch{min-height:50px;border-radius:16px}
+/* tijdlijn: VOL duidelijker */
+.tl-vol{background:#6D28D9;color:#fff;letter-spacing:.08em}
+html[data-theme=dark] .tl-vol{background:#8B5CF6;color:#fff}
+.tl-r.full:not(.in):not(.res) .tl-d{background:var(--h-vols);color:var(--h-vol)}
+.tl-r.full:not(.in):not(.res) .tl-d i{color:var(--h-vol)}
+.tl-r.full .tl-pips i.on{background:#8B5CF6}
+.tl-r.full::after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:#7C3AED}
+/* spelers */
+#view-players .pg-head{margin-bottom:6px}
+.pl-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;padding:18px 12px 14px;border-radius:28px;background:radial-gradient(circle at 50% 0%,rgba(185,244,61,.3),transparent 55%),linear-gradient(150deg,#0B1222,#14284A);color:#fff;box-shadow:0 16px 34px rgba(11,18,34,.28)}
+.pl-pod button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:0;border:0;background:none;color:#fff}
+.pl-pod .av{width:58px;height:58px;font-size:20px;background:#EAF3FF;color:#165CA8;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.pl-pod .p1 .av{width:76px;height:76px;font-size:26px;box-shadow:0 0 0 3px #FFD60A,0 0 26px rgba(255,214,10,.45)}
+.pl-pod .p2 .av{box-shadow:0 0 0 3px #D1D5DB}
+.pl-pod .p3 .av{box-shadow:0 0 0 3px #D97745}
+.pl-pod b{max-width:100%;font-size:calc(14px*var(--tf,1));font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-pod small{font-size:12px;color:#C9D4E8;font-weight:600}
+.pl-pod .md{font-size:20px;line-height:1}
+.pl-pod .st{width:100%;margin-top:4px;border-radius:12px 12px 4px 4px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:22px;font-weight:850}
+.pl-pod .p1 .st{height:64px;background:rgba(255,214,10,.2);color:#FFD60A}
+.pl-pod .p2 .st{height:46px}.pl-pod .p3 .st{height:34px}
+.pl-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.pl-kp button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border:0;border-radius:18px;background:var(--h-card);box-shadow:var(--shadow);color:var(--ink);text-align:left}
+.pl-kp b{font-size:calc(22px*var(--tf,1));font-weight:850;letter-spacing:-.03em}
+.pl-kp small{font-size:calc(11.5px*var(--tf,1));color:var(--mut);font-weight:650;line-height:1.2}
+#view-players #plFilter{margin:14px 0 10px}
+#playersHero.phero{padding:0;background:none;box-shadow:none;border:0;color:inherit}
+#playersList.pl-list{display:block;border-radius:22px;background:var(--h-card);box-shadow:var(--shadow);overflow:hidden}
+.pl-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 14px;border:0;background:none;color:var(--ink);text-align:left}
+.pl-row+.pl-row::before{content:'';position:absolute;top:0;left:62px;right:0;height:.5px;background:var(--line)}
+.pl-row.me{background:linear-gradient(90deg,rgba(10,107,232,.1),transparent 70%)}
+.pl-rk{flex:none;width:18px;font-size:14px;font-weight:800;color:var(--mut);text-align:center}
+.pl-row .av{flex:none;width:44px;height:44px;font-size:16px}
+.pl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pl-t b{font-size:calc(16px*var(--tf,1));font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-t b em{font-style:normal;color:var(--mut);font-weight:600;font-size:.85em}
+.pl-t small{font-size:calc(12.5px*var(--tf,1));color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-form{display:inline-flex;gap:3px;vertical-align:middle}
+.pl-form i{width:8px;height:8px;border-radius:50%;background:var(--row2)}
+.pl-form i.w{background:var(--h-ok)}.pl-form i.l{background:var(--red)}.pl-form i.d{background:var(--mut)}
+.pl-ring{flex:none;position:relative;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--h-ok) calc(var(--p)*1%),var(--row2) 0);display:grid;place-items:center}
+.pl-ring::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--h-card)}
+.pl-ring b{position:relative;font-size:12px;font-weight:850}
+.pl-cr{flex:none;min-width:40px;text-align:right}
+.pl-cr b{display:block;font-size:17px;font-weight:850;color:var(--h-blue);line-height:1}
+.pl-cr b.neg{color:var(--red)}
+.pl-cr small{font-size:10.5px;color:var(--mut);font-weight:700}
+/* profiel */
+#playersDetail .pf2{display:flex;flex-direction:column;gap:12px}
+.pf-nav{display:flex;align-items:center;gap:10px}
+.pf-nav .back{flex:none}
+.pf-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+.pf-chips::-webkit-scrollbar{display:none}
+.pf-chips button{flex:none;padding:0;border:0;border-radius:50%;background:none;opacity:.55;transition:opacity .2s,transform .2s}
+.pf-chips button.on{opacity:1;transform:scale(1.08)}
+.pf-chips .av{width:38px;height:38px;font-size:14px}
+.pf-chips button.on .av{box-shadow:0 0 0 2px var(--h-blue)}
+.pf-hero{position:relative;display:flex;align-items:center;gap:16px;padding:20px 18px;border-radius:28px;color:#fff;background:radial-gradient(circle at 100% 0%,rgba(185,244,61,.32),transparent 50%),radial-gradient(circle at 0% 100%,rgba(10,132,255,.35),transparent 55%),linear-gradient(150deg,#0B1222,#14284A);box-shadow:0 16px 34px rgba(11,18,34,.28)}
+.pf-av{position:relative;flex:none}
+.pf-av .av{width:92px;height:92px;font-size:32px;background:#EAF3FF;color:#165CA8;box-shadow:0 0 0 3px #B9F43D}
+.pf-av .gear{position:absolute;right:-4px;bottom:-2px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#fff;color:#0B1222;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.pf-av .gear svg{width:16px;height:16px}
+.pf-who{min-width:0;display:flex;flex-direction:column;gap:4px}
+.pf-who small{font-size:11px;font-weight:800;letter-spacing:.14em;color:#B9F43D}
+.pf-who h3{margin:0;font-size:calc(30px*var(--tf,1));font-weight:850;letter-spacing:-.035em;line-height:1.05;overflow-wrap:anywhere}
+.pf-rec{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pf-rec span{padding:4px 9px;border-radius:9px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:750}
+.pf-rec span.w{color:#B9F43D}.pf-rec span.l{color:#FF8A8A}
+.pf-form{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:20px;background:var(--h-card);box-shadow:var(--shadow)}
+.pf-form>span{font-size:calc(11px*var(--tf,1));font-weight:850;letter-spacing:.1em;color:var(--mut)}
+.pf-form .fd{display:flex;gap:6px}
+.pf-form .fd i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:850;color:#fff;background:var(--row2)}
+.pf-form .fd i.w{background:var(--h-ok)}.pf-form .fd i.l{background:var(--red)}.pf-form .fd i.d{background:var(--mut)}
+.pf-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--h-card);box-shadow:var(--shadow)}
+.pf-tile .pl-ring{width:52px;height:52px}
+.pf-tile .pl-ring b{font-size:13px}
+.pf-tile .tt{min-width:0;display:flex;flex-direction:column}
+.pf-tile .tt b{font-size:calc(15px*var(--tf,1));font-weight:800}
+.pf-tile .tt small{font-size:12px;color:var(--mut);font-weight:600}
+.pf-big b{font-size:calc(28px*var(--tf,1))!important;letter-spacing:-.03em;line-height:1}
+.pf-sec{margin:6px 4px 0;font-size:calc(18px*var(--tf,1));font-weight:800;letter-spacing:-.02em}
+.pf-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-duo>div{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;background:var(--h-card);box-shadow:var(--shadow);min-width:0}
+.pf-duo .av{flex:none;width:40px;height:40px;font-size:15px}
+.pf-duo .tt{min-width:0;display:flex;flex-direction:column}
+.pf-duo .tt small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pf-duo .tt b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-duo .tt em{font-style:normal;font-size:12px;color:var(--mut)}
+.pf-badges{display:flex;flex-wrap:wrap;gap:8px}
+.pf-badges span{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:var(--h-card);box-shadow:var(--shadow);font-size:13.5px;font-weight:700}
+.pf-ml{border-radius:22px;background:var(--h-card);box-shadow:var(--shadow);overflow:hidden}
+.pf-m{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px}
+.pf-m+.pf-m::before{content:'';position:absolute;top:0;left:14px;right:0;height:.5px;background:var(--line)}
+.pf-m .rs{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:850;color:#fff;background:var(--mut)}
+.pf-m .rs.w{background:var(--h-ok)}.pf-m .rs.l{background:var(--red)}
+.pf-m .tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.pf-m .tt b{font-size:14.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-m .tt small{font-size:12px;color:var(--mut)}
+.pf-m .sc{flex:none;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.pf-empty{padding:16px;border-radius:20px;background:var(--h-card);color:var(--mut);font-size:14px;text-align:center}
+#playersDetail .bio{border-radius:20px;background:var(--h-card);box-shadow:var(--shadow);border:0}
+/* beheer · seizoen */
+.ns-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ns-days button{min-height:44px;border:0;border-radius:12px;background:var(--row);color:var(--ink);font-weight:750}
+.ns-days button.on{background:var(--h-blue);color:#fff}
+.ns-pl{display:flex;flex-wrap:wrap;gap:8px}
+.ns-pl button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:3px 12px 3px 3px;border:0;border-radius:999px;background:var(--row);color:var(--mut);font-weight:700;opacity:.7}
+.ns-pl button.on{background:rgba(52,199,89,.18);color:var(--ink);opacity:1}
+.ns-pl .av{width:32px;height:32px;font-size:12px}
+.ns-sum{padding:14px;border-radius:18px;background:var(--row);font-size:14px;line-height:1.5}
+.ns-old{display:flex;flex-direction:column;gap:8px}
+.sq-head{padding-right:44px}
+.sq-head>div{min-width:0;flex:1}
+.sq-type{margin-top:10px}
+.sess-sheet .extra-row{border-radius:18px;overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -1146,6 +1364,9 @@ async function loadExt(){
  if(!st.error)(st.data||[]).forEach(r=>{if(r.key==='places')settings.places=+r.value||4;if(r.key==='time_label'&&r.value)settings.time_label=r.value;if(r.key==='credits')settings.credits=+r.value||19;if(r.key==='court'){const c=parseInt(r.value,10);settings.court=c>=1&&c<=16?c:null}if(r.key==='euro')settings.euro=+r.value||13.5;
   if(r.key==='season_year'){const y=parseInt(r.value,10);if(y>=2020&&y<=2100){SEASON_YEAR=y;settings.season_year=y}}
   if(r.key==='season_weeks'){const w=parseInt(r.value,10);if(w>=4&&w<=53)settings.season_weeks=w}
+  if(r.key==='season_weekday'){const d=parseInt(r.value,10);if(d>=0&&d<=6)settings.season_weekday=d}
+  if(r.key==='season_interval')settings.season_interval=parseInt(r.value,10)===2?2:1;
+  if(r.key==='season_start')settings.season_start=String(r.value||'');
   if(r.key==='brand_a'&&String(r.value||'').trim())settings.brand_a=String(r.value).trim();
   if(r.key==='brand_b'&&String(r.value||'').trim())settings.brand_b=String(r.value).trim();
   if(r.key==='tagline')settings.tagline=String(r.value??'')});
@@ -1229,7 +1450,7 @@ $('#osDiagnoseOpen').addEventListener('click',openOsDiag);
 
 /* ---------- Sessies ---------- */
 let lastSessionLoadStart=0;
-function nextThursdays(){const d=new Date(SEASON_YEAR,0,1,12);d.setDate(d.getDate()+(4-d.getDay()+7)%7);return Array.from({length:settings.season_weeks||34},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+7*i);return x})}
+function nextThursdays(){const wd=Number.isInteger(settings.season_weekday)?settings.season_weekday:4,iv=settings.season_interval===2?2:1,ss=String(settings.season_start||''),d=/^\d{4}-\d{2}-\d{2}$/.test(ss)&&+ss.slice(0,4)===SEASON_YEAR?new Date(ss+'T12:00:00'):new Date(SEASON_YEAR,0,1,12);d.setDate(d.getDate()+(wd-d.getDay()+7)%7);return Array.from({length:settings.season_weeks||34},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+7*iv*i);return x}).filter(x=>x.getFullYear()===SEASON_YEAR)}
 const sortSessions=a=>[...a].sort((x,y)=>String(x.session_date).localeCompare(String(y.session_date))||(x.is_extra?1:0)-(y.is_extra?1:0)||String(x.id).localeCompare(String(y.id),undefined,{numeric:true}));
 async function loadSessions(){
  const dates=nextThursdays().map(isoDate);
@@ -1849,7 +2070,7 @@ async function loadAudit(reset=false){
 /* ---------- Beheer (alleen admin) ---------- */
 const WIDE_Q='(min-width:800px) and (min-height:500px)',wideMQ=matchMedia(WIDE_Q);
 let adminView=null,adminSessId=null;
-const A_HOME=[['sessies','Sessies','Type, plekken, tijd en afgelasten','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z'],['spelers','Spelers','Toevoegen, hernoemen, activeren','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20c.8-4 4-6 8-6s7.2 2 8 6'],['credits','Credits','Saldo en handmatige correcties','M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z'],['aanmeldingen','Aanmeldingen','Namens iemand aan- of afmelden','M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],['teksten','Sarcastische teksten','Regels per situatie beheren','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z'],['meldingen','Meldingen','Pushstatus, toestellen en wachtrij','M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20a2 2 0 0 0 4 0'],['uiterlijk','Uiterlijk & seizoen','Naam, seizoensjaar en achtergrondfoto’s','M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 17 3 12 3ZM7.5 11.5h.01M10.5 7.5h.01M15 7.5h.01'],['instellingen','Instellingen','Plekken, tijd en credit-waarde','M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6'],['backup','Back-up','Alles downloaden als bestand','M12 3v12M7 11l5 5 5-5M5 21h14'],['telefoons','Accounts & codes','Persoonlijke code, e-mail en wachtwoord','M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2']];
+const A_HOME=[['seizoen','Seizoen','Nieuw seizoen, speeldag, ritme en spelers','M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2'],['sessies','Sessies','Type, plekken, tijd en afgelasten','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z'],['spelers','Spelers','Toevoegen, hernoemen, activeren','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20c.8-4 4-6 8-6s7.2 2 8 6'],['credits','Credits','Saldo en handmatige correcties','M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z'],['aanmeldingen','Aanmeldingen','Namens iemand aan- of afmelden','M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],['teksten','Sarcastische teksten','Regels per situatie beheren','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z'],['meldingen','Meldingen','Pushstatus, toestellen en wachtrij','M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20a2 2 0 0 0 4 0'],['uiterlijk','Uiterlijk & seizoen','Naam, seizoensjaar en achtergrondfoto’s','M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 17 3 12 3ZM7.5 11.5h.01M10.5 7.5h.01M15 7.5h.01'],['instellingen','Instellingen','Plekken, tijd en credit-waarde','M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6'],['backup','Back-up','Alles downloaden als bestand','M12 3v12M7 11l5 5 5-5M5 21h14'],['telefoons','Accounts & codes','Persoonlijke code, e-mail en wachtwoord','M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2']];
 const sqlNote=()=>`<div class="notice"><b>Database-uitbreiding ontbreekt</b><span>Voer het bestand <code>beheer.sql</code> één keer uit in Supabase (SQL Editor) en open de app daarna opnieuw.</span></div>`;
 const ext=()=>{if(!extReady){toast('Eerst beheer.sql uitvoeren','Zie de melding bovenaan in Beheer.');return false}return true};
 function adminNav(){return `<nav class="a-nav" aria-label="Beheeronderdelen">${A_HOME.map(([k,t,sub,ic])=>`<div class="anav-item${k===adminView?' on':''}" role="button" tabindex="0" data-anav="${k}"${k===adminView?' aria-current="page"':''}><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${sub}</small></span></div>`).join('')}</nav>`}
@@ -1864,7 +2085,7 @@ function renderAdmin(){
  if(!adminView&&wideMQ.matches)adminView='sessies';
  if(!adminView){root.innerHTML=`<div class="a-head"><button type="button" class="back" id="aHomeBack">${ICON.back}Ik</button><h2>Beheer</h2><p class="mut">Hier bepaal je de inhoud en invulling van de app.</p></div>${extReady?'':sqlNote()}<div class="agroup">${A_HOME.map(([k,t,s,ic])=>`<button type="button" class="arow" data-view="${k}"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></span><span class="at"><b>${t}</b><small>${s}</small></span>${ICON.chev}</button>`).join('')}</div>`;
   root.onclick=e=>{if(e.target.closest('#aHomeBack')){showView('view-me');void loadMe();return}const b=e.target.closest('[data-view]');if(b){adminView=b.dataset.view;renderAdmin()}};return}
- root.onclick=null;({sessies:adminSessies,spelers:adminSpelers,credits:adminCredits,aanmeldingen:adminAanmeldingen,teksten:adminTeksten,meldingen:adminMeldingen,uiterlijk:adminUiterlijk,instellingen:adminInstellingen,backup:adminBackup,telefoons:adminTelefoons})[adminView]()}
+ root.onclick=null;({seizoen:adminSeizoen,sessies:adminSessies,spelers:adminSpelers,credits:adminCredits,aanmeldingen:adminAanmeldingen,teksten:adminTeksten,meldingen:adminMeldingen,uiterlijk:adminUiterlijk,instellingen:adminInstellingen,backup:adminBackup,telefoons:adminTelefoons})[adminView]()}
 const isMissing=e=>e&&(['PGRST204','42703','PGRST205','42P01'].includes(e.code)||/column|relation|schema cache/i.test(e.message||''));
 /* Sessies */
 function adminSessies(){
@@ -2011,7 +2232,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.0.6';
+const APP_VERSION='2.1.0';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2391,6 +2612,10 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.1.0',date:'2026-12-20',title:'Sessie, match en spelers in het nieuwe jasje',items:{
+  nieuw:['Het sessiescherm is opnieuw ontworpen: je ziet de baan met wie er staat, wie op de bank zit en met één knop doe je mee of meld je af.','Bij een match staat de uitslag als scorebord bovenaan.','Spelers heeft een podium, een ranglijst met vorm en winstpercentage, en een filter per seizoen.','Elk spelersprofiel toont je vorm, je beste maatje, je lastigste tegenstander, credits en je laatste matches.','Beheer › Seizoen: start een nieuw seizoen met een andere speeldag, een ander ritme, andere tijden en andere spelers. Het oude seizoen blijft bewaard.'],
+  verbeterd:['Een volle sessie is nog duidelijker: een paarse balk in het sessiescherm en een paarse streep in de lijst.'],
+  opgelost:[]}},
  {v:'2.0.6',date:'2026-12-19',title:'Dag of nacht met één tik',items:{nieuw:[],verbeterd:['Het weergave-icoon wisselt nu alleen tussen dag en nacht.','Wisselen van weergave of tekstgrootte geeft geen melding meer.','Het menu staat nog iets lager.'],opgelost:[]}},
  {v:'2.0.5',date:'2026-12-19',title:'Melding bijwerken opgelost en menu lager',items:{nieuw:[],verbeterd:['Het menu staat lager, dichter bij de onderkant. Het versienummer staat er klein onder.'],opgelost:['De melding Nieuwe versie beschikbaar bleef staan, ook na bijwerken. Het versienummer in de pagina klopte niet.','Credits bleef op het startscherm soms op Credits laden staan.']}},
  {v:'2.0.4',date:'2026-12-19',title:'Nachtmodus en tekstgrootte op het startscherm',items:{nieuw:['Rechtsboven op het startscherm, naast je foto, staan nu een icoon voor licht of donker en een icoon voor de tekstgrootte.'],verbeterd:[],opgelost:[]}},
@@ -2764,7 +2989,7 @@ function renderHome(){
   const occ=s.cancelled?'Afgelast':full?`<b class="tl-oc">${places}/${places}${bank?` · +${bank} bank`:''}</b>`:`${n}/${places} · nog ${open} ${open===1?'plek':'plekken'}`;
   const pips=`<span class="tl-pips" aria-hidden="true">${Array.from({length:places},(_,k)=>`<i class="${k<n?(r[k]&&r[k].player_name===me&&!r[k].is_guest?'me':'on'):''}"></i>`).join('')}</span>`;
   const ctl=s.cancelled?'<span class="tl-lbl">Afgelast</span>':`<button type="button" class="hsw ${st}" role="switch" aria-checked="${!!st}" data-tog="${esc(s.id)}" aria-label="${st?'Afmelden':'Aanmelden'} ${esc(dShort(s.session_date))}" ${isGuest||!me||homePending[s.id]!==undefined?'disabled':''}><i></i></button>`;
-  html+=`<div class="tl-r ${st}${s.is_extra?' ex':''}${st?'':' out'}${s.cancelled?' cx':''}" data-row="${esc(s.id)}"><button type="button" class="tl-m" data-open="${esc(s.id)}"><span class="tl-d"><i>${esc(hDow(s.session_date))}</i><b>${hDay(s.session_date)}</b></span><span class="tl-t"><b>${s.is_extra?'<span class="tl-xt">Extra</span>':''}${s.is_extra?'Sessie':esc(kind)}${full&&!s.cancelled?'<span class="tl-vol">VOL</span>':''}</b><small>${esc(hTime(s))} · ${pips}${occ}${cm?` <span class="tl-cm" aria-label="${cm} opmerkingen">${cm}</span>`:''}</small></span></button>${ctl}</div>`});
+  html+=`<div class="tl-r ${st}${full&&!s.cancelled?' full':''}${s.is_extra?' ex':''}${st?'':' out'}${s.cancelled?' cx':''}" data-row="${esc(s.id)}"><button type="button" class="tl-m" data-open="${esc(s.id)}"><span class="tl-d"><i>${esc(hDow(s.session_date))}</i><b>${hDay(s.session_date)}</b></span><span class="tl-t"><b>${s.is_extra?'<span class="tl-xt">Extra</span>':''}${s.is_extra?'Sessie':esc(kind)}${full&&!s.cancelled?'<span class="tl-vol">VOL</span>':''}</b><small>${esc(hTime(s))} · ${pips}${occ}${cm?` <span class="tl-cm" aria-label="${cm} opmerkingen">${cm}</span>`:''}</small></span></button>${ctl}</div>`});
  if(curM)html+='</div>';
  html+=`<p class="h-foot">${st0()}</p>`;
  body.innerHTML=html}
@@ -2876,6 +3101,147 @@ async function makeSessionShareFile2(snap){
  c.restore();
  const blob=await new Promise((res,rej)=>cv.toBlob(x=>x?res(x):rej(new Error('Afbeelding maken mislukt')),'image/png'));
  return new File([blob],`padel-thursday-${isMatch?'match':'training'}-${date}.png`,{type:'image/png'})}
+
+
+/* ====================== 2.1 · persoonlijk sessiescherm ====================== */
+const SX_IC={
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+ guest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20c.7-3.6 3.5-5.5 7-5.5s6.3 1.9 7 5.5M19 8v6M16 11h6"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'};
+function sxAv(name,guest){return `<span class="av">${guest?esc(pcInitials(name)):pcPhoto(name)}</span>`}
+function renderSheet2(){
+ const s=activeSession,root=$('#sx2');if(!s||!root)return;
+ const me=meName(),places=placesFor(s),ord=[...participants].sort(byCreated),n=ord.length,full=n>=places,bank=ord.slice(places),court=ord.slice(0,places),isMatch=s.session_type==='match';
+ const myIdx=me?ord.findIndex(p=>p.player_name===me&&!p.is_guest):-1,st=myIdx<0?'':myIdx<places?'in':'res',edit=canEdit()&&!isGuest;
+ const dt=new Date(s.session_date+'T12:00:00'),court0=courtFor(s);
+ root.className='sq'+(isMatch?' match':'');
+ let h=`<div class="sq-head"><div><span class="sq-dow">${esc(dt.toLocaleDateString('nl-NL',{weekday:'long'}).toUpperCase())}${s.is_extra?' · EXTRA':''}</span><h2>${esc(dt.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))}</h2><div class="sq-meta"><span>${SX_IC.clock}${esc(String(s.time_label||settings.time_label||'').replace(/\s*uur$/,''))}</span>${court0?`<span>${SX_IC.pin}Baan ${court0}</span>`:''}${s.is_extra&&s.title?`<span>${esc(s.title)}</span>`:''}</div><button type="button" class="sq-type" data-sx="type" ${edit?'':'disabled'} aria-label="Soort sessie: ${isMatch?'Match':'Training'}${edit?'. Tik om te wijzigen':''}"><i></i>${isMatch?'Match':'Training'}${SX_IC.chev}</button></div></div>`;
+ if(s.cancelled)h+=`<div class="sq-off">Afgelast · de baan blijft vandaag leeg</div>`;
+ else if(full)h+=`<div class="sq-full" role="status"><b>VOL</b><span>${places}/${places} op de baan${bank.length?` · <em>${esc(bank.map(p=>p.player_name).join(', '))} op de bank</em>`:(isPast()?'':' · aanmelden kan nog als reserve')}</span></div>`;
+ /* mijn status */
+ if(me&&!s.cancelled){const past=isPast();let t,sub,btn='';
+  if(st==='in'){t=past?'Je speelde mee':'Jij speelt';sub=`Plek ${myIdx+1} van ${places}`;if(edit)btn=`<button type="button" class="sq-go out" data-sx="me">Afmelden</button>`}
+  else if(st==='res'){t='Jij zit op de bank';sub=`${myIdx-places+1}e reserve · je schuift door als er iemand afvalt`;if(edit)btn=`<button type="button" class="sq-go out" data-sx="me">Afmelden</button>`}
+  else{t=past?'Je deed niet mee':full?'Deze sessie is vol':'Doe je mee?';sub=past?'':full?'Zet jezelf op de bank, dan schuif je door':`Nog ${places-n} ${places-n===1?'plek':'plekken'} vrij`;if(edit)btn=full?`<button type="button" class="sq-go bank" data-sx="me">Op de bank</button>`:`<button type="button" class="sq-go" data-sx="me">Doe mee</button>`}
+  h+=`<div class="sq-me ${st}">${sxAv(me)}<div class="sq-mt"><b>${t}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${btn}</div>`}
+ /* score bij match */
+ if(isMatch&&matchData){const sc=setData.filter(x=>isCompleteSet(Number(x.team1_score),Number(x.team2_score))).sort((a,b)=>a.set_number-b.set_number);
+  if(sc.length){const a=sc.filter(x=>+x.team1_score>+x.team2_score).length,b=sc.length-a,t1=[matchData.team1_player1,matchData.team1_player2].filter(Boolean),t2=[matchData.team2_player1,matchData.team2_player2].filter(Boolean);
+   h+=`<div class="sq-score"><div class="tm${a>b?' win':''}"><small>TEAM 1</small><b>${esc(t1.join(' & '))}</b></div><div class="res"><strong>${a} – ${b}</strong><span>${esc(sc.map(x=>x.team1_score+'-'+x.team2_score).join('  '))}</span></div><div class="tm${b>a?' win':''}"><small>TEAM 2</small><b>${esc(t2.join(' & '))}</b></div></div>`}}
+ /* baan */
+ let sides;const md=matchData||{},tA=[md.team1_player1,md.team1_player2].filter(Boolean),tB=[md.team2_player1,md.team2_player2].filter(Boolean);
+ const slot=p=>p?`<button type="button" class="sq-slot${p.player_name===me&&!p.is_guest?' me':''}" data-sxp="${esc(p.id)}">${sxAv(p.player_name,p.is_guest)}<b>${esc(p.player_name)}</b>${p.is_guest?`<small>gast${p.guest_owner?' van '+esc(p.guest_owner):''}</small>`:''}</button>`:`<button type="button" class="sq-slot empty" data-sx="${edit&&!st&&me?'me':'none'}" ${edit&&!st&&me?'':'tabindex="-1"'}><span class="av">+</span><b>Vrij</b></button>`;
+ if(places===4||places===2){const per=places/2;let A,B;
+  if(isMatch&&tA.length===per&&tB.length===per&&[...tA,...tB].every(x=>court.some(p=>p.player_name===x))){A=tA.map(x=>court.find(p=>p.player_name===x));B=tB.map(x=>court.find(p=>p.player_name===x))}
+  else{const c=[...court];while(c.length<places)c.push(null);A=c.slice(0,per);B=c.slice(per)}
+  const lab=isMatch&&tA.length===per?['<span class="sq-tlab t1">TEAM 1</span>','<span class="sq-tlab t2">TEAM 2</span>']:['',''];
+  sides=`${lab[0]}<div class="sq-half${per===1?' one':''}" style="--n:${per}">${A.map(slot).join('')}</div><div class="sq-half${per===1?' one':''}" style="--n:${per}">${B.map(slot).join('')}</div>${lab[1]}`}
+ else{const c=[...court];while(c.length<places)c.push(null);sides=`<div class="sq-half one" style="--n:${Math.min(3,places)}">${c.map(slot).join('')}</div>`}
+ h+=`<div class="sq-court" aria-label="Op de baan">${sides}</div>`;
+ if(bank.length)h+=`<div class="sq-bank" aria-label="Bank"><span>BANK</span>${bank.map((p,i)=>`<button type="button" class="${p.player_name===me&&!p.is_guest?'me':''}" data-sxp="${esc(p.id)}">${sxAv(p.player_name,p.is_guest)}${esc(p.player_name)}<em>${i+1}</em></button>`).join('')}</div>`;
+ const cm=cmList(s.id).length;
+ h+=`<div class="sq-acts"><button type="button" class="sq-act" data-sx="guest" ${edit&&!s.cancelled?'':'disabled'}>${SX_IC.guest}Gast</button><button type="button" class="sq-act" data-sx="cm">${SX_IC.chat}Opmerkingen${cm?`<span class="cn">${cm}</span>`:''}</button><button type="button" class="sq-act wa" data-sx="wa">${SX_IC.wa}WhatsApp</button></div>`;
+ root.innerHTML=h}
+(function(){
+ const sh=$('.sess-sheet');if(!sh||$('#sx2'))return;const d=document.createElement('div');d.id='sx2';d.className='sq';sh.querySelector('.sess-bar').after(d);
+ d.addEventListener('click',async e=>{const t=e.target;const a=t.closest('[data-sx]'),me=meName();
+  if(a){const k=a.dataset.sx;
+   if(k==='me'&&me){await togglePlayer(me);homeSoon();return}
+   if(k==='guest'){$('#guestBtn').click();return}
+   if(k==='cm'){$('#cmRow').click();return}
+   if(k==='wa'){$('#copyPlayers').click();return}
+   if(k==='type'){const cur=activeSession.session_type==='match'?'match':'training';openSheet('Soort sessie',`<div class="sq-acts" style="grid-template-columns:1fr 1fr"><button type="button" class="sq-act" data-tp="training" style="${cur==='training'?'box-shadow:inset 0 0 0 2px #7FB800':''}"><b style="font-size:17px">Training</b><small class="mut">Gewoon lekker spelen</small></button><button type="button" class="sq-act" data-tp="match" style="${cur==='match'?'box-shadow:inset 0 0 0 2px #E5484D':''}"><b style="font-size:17px">Match</b><small class="mut">Teams en stand bijhouden</small></button></div>`,b=>{b.addEventListener('click',async ev=>{const x=ev.target.closest('[data-tp]');if(!x)return;closeSheet();await setType(x.dataset.tp);if(x.dataset.tp==='match')setTimeout(()=>$('#matchBox')?.scrollIntoView({behavior:'smooth',block:'start'}),250)})});return}
+   return}
+  const pb=t.closest('[data-sxp]');if(!pb)return;const p=participants.find(x=>String(x.id)===pb.dataset.sxp);if(!p)return;
+  const mine=p.player_name===me&&!p.is_guest,canRm=canEdit()&&!isGuest&&(isAdmin||mine||(p.is_guest&&p.guest_owner===currentPlayer));
+  const acts=[];if(!p.is_guest)acts.push(['prof','Bekijk profiel']);if(canRm)acts.push(['rm',mine?'Afmelden':p.is_guest?'Gast verwijderen':`${p.player_name} afmelden`]);
+  if(!acts.length)return;if(acts.length===1&&acts[0][0]==='prof')return sxProfile(p.player_name);
+  openSheet(p.player_name,`<div style="display:flex;flex-direction:column;gap:8px">${acts.map(([k,l])=>`<button type="button" class="btn wide ${k==='rm'?'danger':''}" data-pa="${k}">${esc(l)}</button>`).join('')}</div>`,b=>b.addEventListener('click',async ev=>{const x=ev.target.closest('[data-pa]');if(!x)return;closeSheet();if(x.dataset.pa==='prof')sxProfile(p.player_name);else{if(p.is_guest)await removeGuest(p.id);else await togglePlayer(p.player_name);homeSoon()}}))});
+})();
+async function sxProfile(name){closeSessUI();showView('view-players');await loadUnifiedPlayers();unifiedOpen(name)}
+{const _rs=renderSession;renderSession=function(){_rs.apply(this,arguments);try{renderSheet2()}catch(e){console.warn('sheet',e)}}}
+{const _rm=renderMatch;renderMatch=function(){_rm.apply(this,arguments);try{renderSheet2()}catch(e){}}}
+
+/* ====================== 2.1 · spelers ====================== */
+teamFilter='season';let plAuto=false;
+function plFlt(){const q=today();return teamFilter==='month'?x=>String(x.date).slice(0,7)===q.slice(0,7):teamFilter==='season'?x=>String(x.date).slice(0,4)===String(SEASON_YEAR):null}
+function plForm(name,matches,k=5){return matches.filter(m=>m.teams.flat().includes(name)).slice(-k).map(m=>{const sd=m.teams[0].includes(name)?0:1;return m.sets[sd]>m.sets[1-sd]?'w':m.sets[sd]<m.sets[1-sd]?'l':'d'})}
+function unifiedRender(){
+ const seg=$('#plFilter');if(seg&&!seg.dataset.v3){seg.dataset.v3='1';seg.innerHTML=`<button type="button" data-tf="season" role="radio">Seizoen</button><button type="button" data-tf="month" role="radio">Deze maand</button><button type="button" data-tf="all" role="radio">Altijd</button>`}
+ $$('#plFilter [data-tf]').forEach(b=>{const on=b.dataset.tf===teamFilter;b.classList.toggle('active',on);b.setAttribute('aria-checked',String(on))});
+ if(!plAuto&&lbData.length){plAuto=true;if(teamFilter==='season'&&!lbData.some(x=>String(x.date).slice(0,4)===String(SEASON_YEAR))){teamFilter='all';$$('#plFilter [data-tf]').forEach(b=>{const on=b.dataset.tf===teamFilter;b.classList.toggle('active',on);b.setAttribute('aria-checked',String(on))})}}
+ const {stats,matches}=lbStatsFor(plFlt()),ready=unifiedCreditsState==='ready',me=meName();
+ const rank=ALL().filter(n=>playerRows.find(p=>p.name===n)?.active!==false||stats[n].played).sort((a,b)=>stats[b].wins-stats[a].wins||(stats[b].played?stats[b].wins/stats[b].played:0)-(stats[a].played?stats[a].wins/stats[a].played:0)||stats[b].games-stats[a].games||nlSort(a,b));
+ const top=rank.slice(0,3),medal=['🥇','🥈','🥉'],ordP=[1,0,2];
+ const used=Object.values(unifiedCredits||{}).reduce((v,x)=>v+x.past+x.future,0),bal=groupBudget()-used,games=matches.reduce((v,m)=>v+m.games[0]+m.games[1],0);
+ $('#playersHero').innerHTML=(top.length&&stats[top[0]].wins>0?`<div class="pl-pod">${ordP.filter(i=>top[i]).map(i=>{const n=top[i],x=stats[n];return `<button type="button" class="p${i+1}" data-player="${esc(n)}"><span class="md">${medal[i]}</span><span class="av">${pcPhoto(n)}</span><b>${esc(n)}</b><small>${x.wins} ${x.wins===1?'zege':'zeges'}</small><span class="st">${i+1}</span></button>`}).join('')}</div>`:'')+
+  `<div class="pl-kp"><button type="button" data-info="matches"><b>${matches.length}</b><small>Matches gespeeld</small></button><button type="button" data-info="games"><b>${games}</b><small>Games gespeeld</small></button><button type="button" data-info="credits"><b>${ready?bal:'–'}</b><small>Groepscredits over</small></button></div>`;
+ $('#playersList').innerHTML=rank.map((n,i)=>{const x=stats[n],w=x.played?Math.round(x.wins/x.played*100):0,left=creditLeft(n),f=plForm(n,matches),vac=absOn(n,todayStr());
+  return `<button type="button" class="pl-row${n===me?' me':''}" data-player="${esc(n)}"><span class="pl-rk">${i+1}</span><span class="av">${pcPhoto(n)}</span><span class="pl-t"><b>${esc(n)}${n===me?' <em>· jij</em>':''}${playerRows.find(p=>p.name===n)?.active===false?' <em>· inactief</em>':''}</b><small>${x.played?`${x.wins}W ${x.losses}V${x.draws?' '+x.draws+'G':''} · ${x.sessions} ${x.sessions===1?'sessie':'sessies'}`:`${x.sessions} ${x.sessions===1?'sessie':'sessies'}`}${vac?' · 🏝️':''} ${f.length?`<span class="pl-form">${f.map(r=>`<i class="${r}"></i>`).join('')}</span>`:''}</small></span><span class="pl-ring" style="--p:${w}"><b>${w}%</b></span>${ready?`<span class="pl-cr"><b class="${left<0?'neg':''}">${left}</b><small>credits</small></span>`:''}</button>`}).join('')||'<div class="pf-empty">Nog geen spelers</div>';
+ renderMine()}
+function unifiedOpen(name){
+ if(!ALL().includes(name))return;pcSelected=name;
+ const all=lbStatsFor(plFlt()),x=all.stats[name],ever=lbStatsFor(),ready=unifiedCreditsState==='ready',left=creditLeft(name),v=unifiedCredits?.[name]||{past:0,future:0},start=startFor(name)+(creditAdj[name]||0);
+ const pct=x.played?Math.round(x.wins/x.played*100):0,sT=x.sets+x.setsAgainst,sP=sT?Math.round(x.sets/sT*100):0,gT=x.games+x.against,gP=gT?Math.round(x.games/gT*100):0;
+ const mine=all.matches.filter(m=>m.teams.flat().includes(name)),form=plForm(name,all.matches,5),awards=lbBadges(name,ever.stats),canEd=!isGuest&&(isAdmin||name===currentPlayer);
+ const pt={},op={};mine.forEach(m=>{const sd=m.teams[0].includes(name)?0:1,won=m.sets[sd]>m.sets[1-sd],lost=m.sets[sd]<m.sets[1-sd];m.teams[sd].filter(q=>q!==name).forEach(q=>{pt[q]=pt[q]||{g:0,w:0};pt[q].g++;if(won)pt[q].w++});m.teams[1-sd].forEach(q=>{op[q]=op[q]||{g:0,l:0};op[q].g++;if(lost)op[q].l++})});
+ const best=Object.entries(pt).sort((a,b)=>b[1].w-a[1].w||b[1].g-a[1].g)[0],nem=Object.entries(op).filter(e=>e[1].l>0).sort((a,b)=>b[1].l-a[1].l||b[1].g-a[1].g)[0];
+ const tot=Math.max(start,v.past+v.future,1),bl=[];for(let i=0;i<tot;i++)bl.push(i<v.past?'u':i<v.past+v.future?(i<start?'p':'x'):'l');
+ const per=teamFilter==='season'?'seizoen '+SEASON_YEAR:teamFilter==='month'?'deze maand':'altijd';
+ $('#playersHome').hidden=true;const root=$('#playersDetail');root.hidden=false;
+ root.innerHTML=`<div class="pf2"><div class="pf-nav"><button type="button" class="back" id="plBack">${ICON.back}Spelers</button><div class="pf-chips" id="chips">${ALL().slice().sort(nlSort).map(n=>`<button type="button" class="${n===name?'on':''}" data-player="${esc(n)}" aria-label="${esc(n)}"><span class="av">${pcPhoto(n)}</span></button>`).join('')}</div></div>
+ <div class="pf-hero"><div class="pf-av"><span class="av">${pcPhoto(name)}</span>${canEd?`<button type="button" class="gear" id="photoGear" aria-label="Profielfoto wijzigen">${ICON.pencil}</button>`:''}</div><div class="pf-who"><small>${esc(brandUpper())} · ${esc(per.toUpperCase())}</small><h3>${esc(name)}</h3><div class="pf-rec"><span class="w">${x.wins} gewonnen</span><span class="l">${x.losses} verloren</span>${x.draws?`<span>${x.draws} gelijk</span>`:''}<span>${x.sessions} sessies</span></div></div></div>
+ ${form.length?`<div class="pf-form"><span>VORM</span><div class="fd">${form.map(r=>`<i class="${r}">${r==='w'?'W':r==='l'?'V':'G'}</i>`).join('')}</div></div>`:''}
+ <div class="pf-tiles"><div class="pf-tile"><span class="pl-ring" style="--p:${pct}"><b>${pct}%</b></span><span class="tt"><b>Matches</b><small>${x.wins} van ${x.played} gewonnen</small></span></div><div class="pf-tile"><span class="pl-ring" style="--p:${sP}"><b>${sP}%</b></span><span class="tt"><b>Sets</b><small>${x.sets} van ${sT}</small></span></div><div class="pf-tile"><span class="pl-ring" style="--p:${gP}"><b>${gP}%</b></span><span class="tt"><b>Games</b><small>${x.games} van ${gT}</small></span></div><div class="pf-tile pf-big"><span class="tt"><b>${x.guests}</b><small>gasten meegenomen</small></span></div></div>
+ ${ready?`<div class="h-card"><span class="h-eb">Credits ${SEASON_YEAR}</span><span class="h-num"><b class="${left<0?'neg':''}">${left}</b><span>van ${start} over</span></span><span class="h-blocks" aria-hidden="true">${bl.map(c=>`<i class="${c}"></i>`).join('')}</span><span class="h-leg"><span><i class="u"></i>${v.past} gespeeld</span><span><i class="p"></i>${v.future} gepland</span><span><i class="l"></i>${Math.max(0,left)} vrij</span></span></div>`:''}
+ <section class="bio"><div class="bio-head"><span>Over mij</span>${canEd?`<button type="button" class="bio-edit" aria-label="Over mij bewerken">${ICON.pencil}</button>`:''}</div><p class="bio-text"></p><form hidden><textarea class="fld" maxlength="280" aria-label="Over mij" placeholder="Schrijf kort iets over jezelf…"></textarea><div class="bio-actions"><output></output><button type="button" class="btn small bio-cancel">Annuleren</button><button type="submit" class="btn small primary">Opslaan</button></div></form><span class="bio-status" role="status"></span></section>
+ ${best||nem?`<h3 class="pf-sec">Op de baan</h3><div class="pf-duo">${best?`<div><span class="av">${pcPhoto(best[0])}</span><span class="tt"><small>Beste maatje</small><b>${esc(best[0])}</b><em>${best[1].w} van ${best[1].g} gewonnen</em></span></div>`:'<div><span class="tt"><small>Beste maatje</small><em>Nog onbekend</em></span></div>'}${nem?`<div><span class="av">${pcPhoto(nem[0])}</span><span class="tt"><small>Lastigste tegenstander</small><b>${esc(nem[0])}</b><em>${nem[1].l}× van verloren</em></span></div>`:'<div><span class="tt"><small>Lastigste tegenstander</small><em>Nog niemand</em></span></div>'}</div>`:''}
+ <h3 class="pf-sec">Badges</h3>${awards.length?`<div class="pf-badges">${awards.map(a=>`<span title="${esc(a[2])}">${a[0]} ${esc(a[1])}</span>`).join('')}</div>`:'<div class="pf-empty">Nog geen badges. Zelfs legendes beginnen ergens.</div>'}
+ <h3 class="pf-sec">Laatste matches</h3>${mine.length?`<div class="pf-ml">${mine.slice().reverse().slice(0,8).map(m=>{const sd=m.teams[0].includes(name)?0:1,won=m.sets[sd]>m.sets[1-sd],tie=m.sets[sd]===m.sets[1-sd],mate=m.teams[sd].filter(q=>q!==name);return `<div class="pf-m"><span class="rs ${won?'w':tie?'':'l'}">${won?'W':tie?'G':'V'}</span><span class="tt"><b>${mate.length?'Met '+esc(mate.join(', '))+' · ':''}tegen ${esc(m.teams[1-sd].join(' & '))}</b><small>${esc(dLong(m.date))}</small></span><span class="sc">${esc(m.scores.map(z=>sd===0?z:z.split('-').reverse().join('-')).join('  '))}</span></div>`}).join('')}</div>`:'<div class="pf-empty">Nog geen matches met uitslag.</div>'}
+ </div>`;
+ $('#plBack').onclick=unifiedShowList;$$('#chips [data-player]').forEach(b=>b.onclick=()=>unifiedOpen(b.dataset.player));
+ bindProfileBio(name,root.querySelector('.bio'));$('#photoGear')?.addEventListener('click',()=>$('#pcPhotoInput').click());
+ const on=$('#chips .on');if(on)requestAnimationFrame(()=>on.scrollIntoView({block:'nearest',inline:'center'}));window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ====================== 2.1 · Beheer › Seizoen ====================== */
+const NS_DAYS=[[1,'ma'],[2,'di'],[3,'wo'],[4,'do'],[5,'vr'],[6,'za'],[0,'zo']],NS_FULL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+async function adminSeizoen(){
+ const wd=Number.isInteger(settings.season_weekday)?settings.season_weekday:4,iv=settings.season_interval===2?2:1,tm=parseTimeLabel(settings.time_label)||{st:1200,en:1290};
+ const st0=fmtMin(tm.st),en0=fmtMin(tm.en);
+ adminShell('Seizoen',`<div class="ns-sum"><b>Nu: seizoen ${SEASON_YEAR}</b><br>Elke ${iv===2?'twee weken op ':''}${NS_FULL[wd]} · ${esc(String(settings.time_label||'').replace(/\s*uur$/,''))} · ${settings.season_weeks||34} sessies · ${settings.places} plekken · ${settings.credits} credits per speler</div>
+ <h3 class="sec">Eerdere seizoenen</h3><div class="ns-old" id="nsOld"><p class="mut small">Laden…</p></div>
+ <h3 class="sec">Nieuw seizoen starten</h3><p class="mut small">Het huidige seizoen blijft bewaard in het archief, met alle sessies, uitslagen en credits. Spelers die niet meedoen worden op inactief gezet, niet verwijderd.</p>
+ <label class="lbl" for="nsY">Jaar</label><input class="fld" id="nsY" type="number" inputmode="numeric" min="2020" max="2100" value="${SEASON_YEAR+1}">
+ <label class="lbl" for="nsStart">Eerste speeldatum (optioneel)</label><input class="fld" id="nsStart" type="date" value="">
+ <label class="lbl">Speeldag</label><div class="ns-days" id="nsDay">${NS_DAYS.map(([k,l])=>`<button type="button" data-d="${k}" class="${k===wd?'on':''}">${l}</button>`).join('')}</div>
+ <label class="lbl">Ritme</label><div class="seg" id="nsIv"><button type="button" data-iv="1" class="${iv===1?'active':''}">Elke week</button><button type="button" data-iv="2" class="${iv===2?'active':''}">Om de week</button></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl" for="nsS">Van</label><input class="fld" id="nsS" type="time" step="1800" value="${st0}"></div><div><label class="lbl" for="nsE">Tot</label><input class="fld" id="nsE" type="time" step="1800" value="${en0}"></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div><label class="lbl" for="nsW">Sessies</label><input class="fld" id="nsW" type="number" min="4" max="53" value="${settings.season_weeks||34}"></div><div><label class="lbl" for="nsP">Plekken</label><input class="fld" id="nsP" type="number" min="2" max="12" value="${settings.places}"></div><div><label class="lbl" for="nsC">Credits</label><input class="fld" id="nsC" type="number" min="0" max="99" value="${settings.credits}"></div></div>
+ <label class="lbl">Wie doet mee?</label><div class="ns-pl" id="nsPl">${playerRows.map(p=>`<button type="button" data-n="${esc(p.name)}" class="${p.active?'on':''}">${sxAv(p.name)}${esc(p.name)}</button>`).join('')}</div>
+ <p class="mut small">Nieuwe mensen voeg je toe via Beheer › Spelers. Daarna staan ze hier ook.</p>
+ <button type="button" class="btn primary wide" id="nsGo" style="margin-top:12px">Nieuw seizoen starten</button>`);
+ const r=$('#adminBody');let day=wd,ivl=iv;
+ r.querySelector('#nsDay').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;day=+b.dataset.d;r.querySelectorAll('#nsDay button').forEach(x=>x.classList.toggle('on',x===b))};
+ r.querySelector('#nsIv').onclick=e=>{const b=e.target.closest('[data-iv]');if(!b)return;ivl=+b.dataset.iv;r.querySelectorAll('#nsIv button').forEach(x=>x.classList.toggle('active',x===b))};
+ r.querySelector('#nsPl').onclick=e=>{const b=e.target.closest('[data-n]');if(b)b.classList.toggle('on')};
+ r.querySelector('#nsGo').onclick=()=>{
+  const y=parseInt($('#nsY').value,10),w=parseInt($('#nsW').value,10),p=parseInt($('#nsP').value,10),c=parseInt($('#nsC').value,10),start=$('#nsStart').value,S=$('#nsS').value,E=$('#nsE').value;
+  const toM=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?+m[1]*60+ +m[2]:NaN},sm=toM(S),em=toM(E);
+  if(!(y>=2020&&y<=2100))return toast('Kies een jaar tussen 2020 en 2100');if(!(w>=4&&w<=53))return toast('Aantal sessies tussen 4 en 53');if(!(p>=2&&p<=12))return toast('Plekken tussen 2 en 12');if(!(c>=0))return toast('Vul de credits in');if(!(em>sm))return toast('De eindtijd ligt voor de begintijd');
+  if(start&&+start.slice(0,4)!==y)return toast('De eerste speeldatum moet in '+y+' liggen');
+  const who=[...r.querySelectorAll('#nsPl button')].map(b=>[b.dataset.n,b.classList.contains('on')]),act=who.filter(x=>x[1]).map(x=>x[0]);if(act.length<2)return toast('Kies minstens twee spelers');
+  const t=timeLabel(sm,em);
+  openSheet('Nieuw seizoen starten?',`<div class="ns-sum"><b>Seizoen ${y}</b><br>Elke ${ivl===2?'twee weken op ':''}${NS_FULL[day]} · ${esc(t.replace(/\s*uur$/,''))}<br>${w} sessies vanaf ${esc(start?dShort(start):'de eerste '+NS_FULL[day]+' van '+y)} · ${p} plekken · ${c} credits<br>${act.length} spelers: ${esc(act.join(', '))}</div><p class="mut small">Seizoen ${SEASON_YEAR} blijft in het archief staan. De app herlaadt daarna.</p><button type="button" class="btn primary wide" id="nsOk">Ja, start seizoen ${y}</button>`,b=>b.querySelector('#nsOk').onclick=async ev=>{ev.target.disabled=true;
+   const {error}=await db.from('padel_settings').upsert([{key:'season_year',value:String(y)},{key:'season_weeks',value:String(w)},{key:'season_weekday',value:String(day)},{key:'season_interval',value:String(ivl)},{key:'season_start',value:start||''},{key:'time_label',value:t},{key:'places',value:String(p)},{key:'credits',value:String(c)}],{onConflict:'key'});
+   if(error){ev.target.disabled=false;toast('Opslaan mislukt',quip('error'));console.warn(error);return}
+   for(const [n,on] of who){const row=playerRows.find(q=>q.name===n);if(row&&row.active!==on){const r2=await db.from('padel_players').update({active:on}).eq('name',n);if(r2.error)console.warn(r2.error)}}
+   toast('Seizoen '+y+' gestart','De app herlaadt.');setTimeout(()=>location.reload(),900)})};
+ try{const {data}=await db.from('sessions').select('session_date,is_extra,cancelled').lt('session_date',`${SEASON_YEAR}-01-01`).range(0,4999);const by={};(data||[]).forEach(s=>{const yy=String(s.session_date).slice(0,4);by[yy]=by[yy]||{n:0,x:0};if(!s.cancelled){by[yy].n++;if(s.is_extra)by[yy].x++}});
+  const ys=Object.keys(by).sort().reverse();$('#nsOld').innerHTML=ys.length?`<div class="agroup">${ys.map(yy=>`<button type="button" class="arow" data-old="${yy}"><span class="at"><b>Seizoen ${yy}</b><small>${by[yy].n} sessies${by[yy].x?` · waarvan ${by[yy].x} extra`:''} · bewaard in het archief</small></span>${ICON.chev}</button>`).join('')}</div>`:'<p class="mut small">Nog geen eerdere seizoenen.</p>';
+  $('#nsOld').onclick=e=>{if(e.target.closest('[data-old]'))showView('view-history')}}catch{$('#nsOld').innerHTML='<p class="mut small">Kon eerdere seizoenen niet laden.</p>'}}
 
 </script>
 <script src="./padel-badge.js" defer></script>
