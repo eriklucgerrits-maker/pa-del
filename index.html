@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F7">
-<meta name="app-version" content="2.1.1">
+<meta name="app-version" content="2.1.2">
 <script>(function(){var t=null,z=null;try{t=localStorage.getItem("padel_theme");z=localStorage.getItem("padel_ts")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t);if(z==="l"||z==="xl")document.documentElement.setAttribute("data-ts",z)})();</script>
 <script>(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m===12||m<=2?"winter":m<=5?"lente":m<=8?"zomer":"herfst")})();</script>
 <title>Padel Thursday</title>
@@ -2284,7 +2284,7 @@ function adminInstellingen(){
 
 
 /* ====================== Ronde 4: robuustheid, back-up, tekstgrootte, update-melding ====================== */
-const APP_VERSION='2.1.1';
+const APP_VERSION='2.1.2';
 let rtLost=false;
 const liveText=()=>isGuest?'Live verbonden \u00B7 Gastmodus (alleen lezen)':isAdmin?'Live verbonden \u00B7 Adminmodus':(currentPlayer?'Live verbonden \u00B7 '+currentPlayer:'Live verbonden \u00B7 Groepsaccount');
 function realtimeStatus(st){
@@ -2664,6 +2664,7 @@ $('#cmRow').addEventListener('click',()=>openComments(activeSession?.id));
 
 /* ---------- Wat is nieuw ---------- */
 const RELEASES=[
+ {v:'2.1.2',date:'2026-12-20',title:'Popups wegvegen',items:{nieuw:['Elk popup-scherm sluit je nu ook door het naar beneden te trekken. Dat werkt overal waar een scherm van onderaf opent, naast het kruisje.'],verbeterd:[],opgelost:[]}},
  {v:'2.1.1',date:'2026-12-20',title:'Rustiger sessiescherm',items:{nieuw:[],verbeterd:['Het sessiescherm is compacter: je status in één regel, de spelers in een overzichtelijk lijstje en VOL als paars label.','Bij een gespeelde match zie je bovenaan de uitslag met de sets en de teams, zonder Afmelden-knop.'],opgelost:[]}},
  {v:'2.1.0',date:'2026-12-20',title:'Sessie, match en spelers in het nieuwe jasje',items:{
   nieuw:['Het sessiescherm is opnieuw ontworpen: je ziet de baan met wie er staat, wie op de bank zit en met één knop doe je mee of meld je af.','Bij een match staat de uitslag als scorebord bovenaan.','Spelers heeft een podium, een ranglijst met vorm en winstpercentage, en een filter per seizoen.','Elk spelersprofiel toont je vorm, je beste maatje, je lastigste tegenstander, credits en je laatste matches.','Beheer › Seizoen: start een nieuw seizoen met een andere speeldag, een ander ritme, andere tijden en andere spelers. Het oude seizoen blijft bewaard.'],
@@ -3068,10 +3069,7 @@ function closeSessUI(){const o=$('#sessOv');if(!o||o.hidden)return;o.classList.r
  top&&top.addEventListener('click',click);body&&body.addEventListener('click',click);
  if(ov){$('#sessX').addEventListener('click',closeSessUI);ov.addEventListener('click',e=>{if(e.target===ov)closeSessUI()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden&&!document.getElementById('sheetOv'))closeSessUI()});
-  const bar=ov.querySelector('.sess-bar'),sh=ov.querySelector('.sess-sheet');let y0=null,dy=0;
-  bar.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},{passive:true});
-  bar.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translateY(${dy}px)`},{passive:true});
-  bar.addEventListener('touchend',()=>{sh.style.transition='';sh.style.transform='';if(dy>90)closeSessUI();y0=null})}
+  }
  addEventListener('online',homeSoon);addEventListener('offline',homeSoon);
  setInterval(()=>{if($('#week')?.classList.contains('active')&&!document.hidden)homeSoon()},60000);
 })();
@@ -3324,6 +3322,42 @@ function renderSheet2(){
  const cm=cmList(s.id).length,showGuest=!past&&!s.cancelled;
  h+=`<div class="sq-acts${showGuest?'':' two'}">${showGuest?`<button type="button" class="sq-act" data-sx="guest" ${edit?'':'disabled'}>${SX_IC.guest}Gast</button>`:''}<button type="button" class="sq-act" data-sx="cm">${SX_IC.chat}Opmerkingen${cm?`<span class="cn">${cm}</span>`:''}</button><button type="button" class="sq-act wa" data-sx="wa">${SX_IC.wa}WhatsApp</button></div>`;
  root.innerHTML=h}
+
+
+/* ====================== 2.1.2 · popups sluiten door naar beneden te trekken ====================== */
+function attachPull(sheet,ov,close,baseAlpha){
+ if(!sheet||!ov||sheet._pull)return;sheet._pull=true;
+ const HANDLE='.sess-bar,.sheet-grab,.sheet-head';
+ let y0=0,x0=0,yl=0,tl=0,v=0,drag=false,live=false,handle=false,dy=0,h=1;
+ const bottom=()=>getComputedStyle(ov).alignItems==='flex-end';
+ const alpha=baseAlpha??.4;
+ const paint=d=>{sheet.style.transform=d>0?`translateY(${d}px)`:'';ov.style.background=`rgba(0,0,0,${(alpha*(1-Math.min(1,d/(h*.9)))).toFixed(3)})`};
+ const reset=()=>{sheet.style.transition='';sheet.style.transform='';ov.style.background='';ov.style.transition=''};
+ sheet.addEventListener('touchstart',e=>{
+  live=false;drag=false;if(e.touches.length!==1||!bottom())return;
+  const t=e.target;if(t.closest&&t.closest('textarea,[data-no-pull]'))return;
+  y0=yl=e.touches[0].clientY;x0=e.touches[0].clientX;tl=e.timeStamp;v=0;dy=0;h=sheet.getBoundingClientRect().height||600;
+  handle=!!(t.closest&&t.closest(HANDLE));live=true},{passive:true});
+ sheet.addEventListener('touchmove',e=>{
+  if(!live)return;const p=e.touches[0],y=p.clientY,top=sheet.scrollTop<=0;
+  if(!drag){
+   if(!handle&&!top){y0=y;x0=p.clientX;return}                 /* eerst gewoon scrollen tot de bovenkant */
+   const d=y-y0;if(Math.abs(p.clientX-x0)>Math.abs(d)&&Math.abs(d)<24)return;
+   if(d>8&&Math.abs(d)>Math.abs(p.clientX-x0)){drag=true;y0=y;sheet.style.transition='none';ov.style.transition='none'}
+   else return}
+  dy=Math.max(0,y-y0);const dt=e.timeStamp-tl;if(dt>0)v=(y-yl)/dt;yl=y;tl=e.timeStamp;
+  if(e.cancelable)e.preventDefault();paint(dy)},{passive:false});
+ const end=()=>{
+  if(!live)return;live=false;if(!drag)return;drag=false;
+  const far=dy>Math.min(150,h*.25),flick=v>.45&&dy>24;
+  if(far||flick){sheet.style.transition='transform .22s cubic-bezier(.4,0,1,1)';ov.style.transition='background .22s';sheet.style.transform=`translateY(${h+24}px)`;ov.style.background='rgba(0,0,0,0)';
+   setTimeout(()=>{close();setTimeout(reset,400)},200)}
+  else{sheet.style.transition='transform .28s cubic-bezier(.2,.9,.3,1)';ov.style.transition='background .28s';sheet.style.transform='';ov.style.background='';setTimeout(reset,300)}};
+ sheet.addEventListener('touchend',end);sheet.addEventListener('touchcancel',end)}
+/* sheets uit openSheet() */
+{const _os=openSheet;openSheet=function(){const o=_os.apply(this,arguments);try{attachPull(o.querySelector('.sheet'),o,()=>closeSheet(),.42)}catch(e){console.warn('pull',e)}return o}}
+/* sessiescherm */
+(function(){const ov=$('#sessOv');if(!ov)return;attachPull(ov.querySelector('.sess-sheet'),ov,()=>closeSessUI(),.4)})();
 
 </script>
 <script src="./padel-badge.js" defer></script>
